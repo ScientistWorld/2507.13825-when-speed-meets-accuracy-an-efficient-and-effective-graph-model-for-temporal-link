@@ -1,5 +1,5 @@
 action: submit
-gpus: 1
-test: false
-milestone: none
-notes: "Run the official EAGLE Structure, Time, and Hybrid pipeline on the verified Wikipedia dataset, then parse outputs into scoring/scores.json."
+gpus: 0
+test: true
+milestone: core_claim
+notes: "Verify the fixed evaluator and score comparison cleanly from the completed EAGLE Wikipedia artifacts."

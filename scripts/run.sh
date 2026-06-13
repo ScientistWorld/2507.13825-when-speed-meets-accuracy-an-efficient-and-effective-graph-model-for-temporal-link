@@ -13,4 +13,5 @@ set -euo pipefail
 
 cd /home/user
 
-bash scripts/method.sh wikipedia
+bash scripts/evaluate.sh wikipedia
+python validate.py --compare

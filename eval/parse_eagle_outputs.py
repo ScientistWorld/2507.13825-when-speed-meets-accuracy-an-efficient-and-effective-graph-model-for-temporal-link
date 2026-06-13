@@ -9,11 +9,12 @@ import re
 from pathlib import Path
 
 
+NUM = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 HYBRID_RE = re.compile(
-    r"Test:\s*ap:\s*([0-9.]+),\s*mrr:\s*([0-9.]+),\s*hr@10:\s*([0-9.]+)"
+    rf"Test:\s*ap:\s*({NUM}),\s*mrr:\s*({NUM}),\s*hr@10:\s*({NUM})"
 )
 MEM_RE = re.compile(
-    r"memory_train:\s*([0-9.eE+-]+).*memory_test:\s*([0-9.eE+-]+)"
+    rf"memory_train:\s*({NUM}).*memory_test:\s*({NUM})"
 )
 
 

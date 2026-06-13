@@ -7,24 +7,31 @@
 - `scripts/download.sh` idempotently fetches the verified Wikipedia dataset file into `data/downloads/wikipedia/ml_wikipedia.csv`.
 - `scripts/method.sh` runs EAGLE-Structure, EAGLE-Time, then EAGLE-Hybrid on Wikipedia and calls `scripts/evaluate.sh`.
 - `scripts/evaluate.sh` reads output logs only through `eval/parse_eagle_outputs.py` and writes `scoring/scores.json`.
-- `python validate.py --reference-only` passes.
+- `python validate.py --compare` passes.
+- The official EAGLE Structure, Time, and Hybrid pipeline completed end to end on the verified Wikipedia dataset.
 
 ## Results
 
-No reproduced results yet. The first GPU job will run the full Wikipedia EAGLE-Hybrid pipeline.
+The reproduced Wikipedia EAGLE-Hybrid run achieved:
 
-Reference target for the core experiment: Wikipedia EAGLE-Hybrid reports 87.02 AP, 88.19 MRR, 92.22 HR@10, 1120 MB peak training memory, and 3624 MB peak inference memory.
+- AP: 86.53, compared with the paper's 87.02.
+- MRR: 88.91, compared with the paper's 88.19.
+- HR@10: 93.97, compared with the paper's 92.22.
+- Peak training memory: 610.91 MB, compared with the paper's 1120 MB.
+- Peak inference memory: 1929.07 MB, compared with the paper's 3624 MB.
+
+These results support the paper's core claim on one main benchmark: combining temporal and structural scores gives strong temporal link-prediction accuracy while keeping memory use low.
 
 ## Remaining
 
-- Run the GPU job to verify the official method end to end.
-- Inspect `scoring/scores.json` after the job and compare with `python validate.py --compare`.
-- If the result supports the core claim, update the milestone to `core_claim`; otherwise debug and resubmit.
+- Submit a CPU-only verification job to confirm the fixed evaluator succeeds cleanly under the scheduler.
+- Additional datasets from the paper remain for higher milestones.
 
 ## Issues
 
 - The official dataset is Google Drive hosted. The core Wikipedia file was verified and downloaded with `gdown`.
 - A pre-existing `README.md` modification causes `git diff --check` to fail with an unsupported file type message; it is unrelated and not included in this work.
+- The first GPU job completed the method but exited with code 1 because the evaluator parsed a trailing sentence period as part of `memory_test`. The parser now uses a stricter numeric regex, and `python validate.py --compare` passes locally.
 
 ## Deviations from Paper
 

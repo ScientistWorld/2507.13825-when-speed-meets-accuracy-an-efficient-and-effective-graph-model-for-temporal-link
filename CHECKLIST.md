@@ -13,8 +13,8 @@
 - [x] `scoring/DIRECTION.md`
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `python validate.py --reference-only`
-- [ ] `scoring/scores.json` from a completed run
-- [ ] `python validate.py --compare`
+- [x] `scoring/scores.json` from a completed run
+- [x] `python validate.py --compare`
 
 ## Code And Scripts
 - [x] Official EAGLE method code in `method/`
@@ -30,6 +30,6 @@
 - [x] Downloaded `data/downloads/wikipedia/ml_wikipedia.csv`
 
 ## Milestones
-- [ ] `method_runs`
-- [ ] `core_claim`
+- [x] `method_runs`
+- [x] `core_claim`
 - [ ] Higher milestones if budget allows

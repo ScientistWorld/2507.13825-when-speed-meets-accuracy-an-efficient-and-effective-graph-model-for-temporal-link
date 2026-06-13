@@ -1,0 +1,15 @@
+{
+  "experiments": {
+    "wikipedia_link_prediction": {
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 86.53,
+          "mrr": 88.91,
+          "hr_at_10": 93.97,
+          "train_peak_mem_mb": 610.912109375,
+          "infer_peak_mem_mb": 1929.0732421875
+        }
+      }
+    }
+  }
+}
