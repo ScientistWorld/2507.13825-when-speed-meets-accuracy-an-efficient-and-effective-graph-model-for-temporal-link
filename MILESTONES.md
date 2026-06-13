@@ -23,5 +23,10 @@
 - Added the official Reddit preprocessed CSV and reference targets for an expansion run.
 - Updated the method wrapper to use the official per-dataset hyperparameter files.
 
+### [2026-06-13 04:00] - core_claim
+- The first Reddit expansion job reached the scheduler timeout after completing official structure/time stages and hybrid validation search.
+- Confirmed Reddit caches are present for structure and time scores.
+- Added stage-selective method execution and a hybrid resume option using the previously validated `yita=1e-5`, then prepared a retry for the final Reddit hybrid test.
+
 ## Stop Justification
 - Not stopped. A GPU job is being submitted for the Reddit expansion experiment.

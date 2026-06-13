@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run the official EAGLE pipeline on Reddit with the verified preprocessed CSV and per-dataset hyperparameters to expand beyond the core Wikipedia reproduction."
+notes: "Resume Reddit expansion from cached official structure/time outputs; run only EAGLE-Hybrid test with the prior validated yita=1e-5 and evaluate scores."

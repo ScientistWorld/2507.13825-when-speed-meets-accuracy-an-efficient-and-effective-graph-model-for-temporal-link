@@ -19,6 +19,12 @@ parser.add_argument(
     choices=["Contacts", "lastfm", "wikipedia", "reddit", "superuser", "askubuntu", "wikitalk"]
 )
 parser.add_argument("--gpu", type=int, default=0)
+parser.add_argument(
+    "--yita",
+    type=float,
+    default=None,
+    help="Optional validated hybrid mixing weight. If omitted, search on validation as in the paper.",
+)
 args = parser.parse_args()
 
 DATA = args.dataset_name
@@ -234,15 +240,19 @@ device = torch.device(f'cuda:{args.gpu}')
 k_list=[10]
 yita_list = np.concatenate([np.array([1e-6, 2e-6, 3e-6, 5e-6, 8e-6]) * 10**i for i in range(0, 7)])
 
-best_yita = 0
-best_val_ap = 0
-for yita in yita_list:
-    val_ap = mix_scores('Val', val_data, bs, val_time_pos_score, val_time_neg_score, val_structure_score, val_delta_times_list, val_all_inds_list, 1, time_topk, yita=yita, device=device, k_list=k_list)
+if args.yita is not None:
+    best_yita = args.yita
+    print(f"\nBest yita: {best_yita} (provided from prior validation run)\n")
+else:
+    best_yita = 0
+    best_val_ap = 0
+    for yita in yita_list:
+        val_ap = mix_scores('Val', val_data, bs, val_time_pos_score, val_time_neg_score, val_structure_score, val_delta_times_list, val_all_inds_list, 1, time_topk, yita=yita, device=device, k_list=k_list)
 
-    if val_ap > best_val_ap:
-        best_val_ap = val_ap
-        best_yita = yita
+        if val_ap > best_val_ap:
+            best_val_ap = val_ap
+            best_yita = yita
 
-print(f"\nBest yita: {best_yita}\n")
+    print(f"\nBest yita: {best_yita}\n")
 
 _ = mix_scores('Test', test_data, bs, test_time_pos_score, test_time_neg_score, test_structure_score, test_delta_times_list, test_all_inds_list, 99, time_topk, yita=best_yita, device=device, k_list=k_list)

@@ -4,7 +4,12 @@
 # This script trains/runs the paper's method using code in method/.
 #
 # Usage:
-#   bash scripts/method.sh
+#   bash scripts/method.sh [dataset]
+#
+# Environment:
+#   EAGLE_STAGES=structure,time,hybrid  Comma-separated official stages to run.
+#   EAGLE_HYBRID_YITA=<float>          Optional previously validated yita for
+#                                      resuming the hybrid test stage.
 
 set -euo pipefail
 
@@ -13,6 +18,7 @@ cd /home/user
 DATASET="${1:-wikipedia}"
 EPOCHS="${EAGLE_MAX_EPOCHS:-100}"
 GPU_ID="${EAGLE_GPU_ID:-0}"
+STAGES=",${EAGLE_STAGES:-structure,time,hybrid},"
 PARAM_FILE="method/EAGLE_upstream/link_prediction/hybrid_best_param/${DATASET}.json"
 
 mkdir -p outputs/eagle/"${DATASET}"
@@ -58,30 +64,38 @@ ln -s "/home/user/data/downloads/${DATASET}" "method/EAGLE_upstream/data/${DATAS
 
 cd /home/user/method/EAGLE_upstream/link_prediction
 
-python train_structure.py \
-  --dataset_name "${DATASET}" \
-  --topk "${STRUCT_TOPK}" \
-  --alpha "${STRUCT_ALPHA}" \
-  --beta "${STRUCT_BETA}" \
-  --sim mul_wo_norm \
-  --gpu "${GPU_ID}" \
-  2>&1 | tee "/home/user/outputs/eagle/${DATASET}/structure.log"
+if [[ "${STAGES}" == *",structure,"* ]]; then
+  python train_structure.py \
+    --dataset_name "${DATASET}" \
+    --topk "${STRUCT_TOPK}" \
+    --alpha "${STRUCT_ALPHA}" \
+    --beta "${STRUCT_BETA}" \
+    --sim mul_wo_norm \
+    --gpu "${GPU_ID}" \
+    2>&1 | tee "/home/user/outputs/eagle/${DATASET}/structure.log"
+fi
 
-python train_time.py \
-  --dataset_name "${DATASET}" \
-  --topk "${TIME_TOPK}" \
-  --topk_sample_flag "${TIME_FLAG}" \
-  --lr "${TIME_LR}" \
-  --weight_decay "${TIME_WD}" \
-  --batch_size "${TIME_BS}" \
-  --num_epochs "${EPOCHS}" \
-  --gpu "${GPU_ID}" \
-  2>&1 | tee "/home/user/outputs/eagle/${DATASET}/time.log"
+if [[ "${STAGES}" == *",time,"* ]]; then
+  python train_time.py \
+    --dataset_name "${DATASET}" \
+    --topk "${TIME_TOPK}" \
+    --topk_sample_flag "${TIME_FLAG}" \
+    --lr "${TIME_LR}" \
+    --weight_decay "${TIME_WD}" \
+    --batch_size "${TIME_BS}" \
+    --num_epochs "${EPOCHS}" \
+    --gpu "${GPU_ID}" \
+    2>&1 | tee "/home/user/outputs/eagle/${DATASET}/time.log"
+fi
 
-python train_hybrid.py \
-  --dataset_name "${DATASET}" \
-  --gpu "${GPU_ID}" \
-  2>&1 | tee "/home/user/outputs/eagle/${DATASET}/hybrid.log"
+if [[ "${STAGES}" == *",hybrid,"* ]]; then
+  HYBRID_ARGS=(--dataset_name "${DATASET}" --gpu "${GPU_ID}")
+  if [ -n "${EAGLE_HYBRID_YITA:-}" ]; then
+    HYBRID_ARGS+=(--yita "${EAGLE_HYBRID_YITA}")
+  fi
+  python train_hybrid.py "${HYBRID_ARGS[@]}" \
+    2>&1 | tee "/home/user/outputs/eagle/${DATASET}/hybrid.log"
+fi
 
 cd /home/user
 bash scripts/evaluate.sh "${DATASET}"
