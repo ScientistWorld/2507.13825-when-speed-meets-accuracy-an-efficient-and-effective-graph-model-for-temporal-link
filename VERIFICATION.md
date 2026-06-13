@@ -1,17 +1,20 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace entered final verification at `near_complete`. The claimed milestone is justified: the reproduction implements the official EAGLE link-prediction pipeline, scores EAGLE-Hybrid on all seven main datasets, and `python validate.py --compare` passes. The scoring includes ranking quality and memory-use constraints, so the gym is not measuring only the benefit side of the paper's claim.
+The workspace entered this final verification at `near_complete`, and that milestone is justified. The reproduction implements the paper's EAGLE link-prediction pipeline, scores the reproduced method on all seven main temporal link-prediction datasets, and keeps both effectiveness metrics and memory constraints in the scoring contract.
+
+The strict method-agnostic files are suitable for from-scratch agents: `briefing/problem.md`, `briefing/evaluation.md`, and `scoring/EXPERIMENTS.md` describe the task, protocol, metrics, and experiment intent without revealing the paper's architecture or algorithm. The higher-level constraint and direction files define the temporal graph setting and resource-scaling boundaries without exposing implementation details.
 
 ## Issues Found
-- Minor: some method-agnostic documentation was stale or mildly leaky. `briefing/problem.md` and `briefing/evaluation.md` emphasized the earlier Wikipedia-only state, and `scoring/EXPERIMENTS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` included paper-method phrasing.
-- Minor: tracked root/system artifacts are overlaid by read-only mounts in this verification container. `README.md` and `manifest.json` are mounted from `/dev/null`, and `trajectory/` is mounted read-only from an empty system directory, so those tracked files cannot be restored from inside this turn.
+- Minor, external to the gym files: three tracked root/system paths are overlaid by platform mounts in this verification container. `README.md` and `manifest.json` are read-only character-device mounts, and `trajectory/` is mounted read-only from an empty system directory. This leaves `git status` dirty and prevents a full-root `git diff`, but the reproduction, scoring, environment, data, and documentation files are clean when those mounted system artifacts are excluded.
+- Minor: `scripts/evaluate.sh` defaults to the reproduced method's artifact path when called with no arguments. This is acceptable because it also supports a method-neutral `<outputs-dir>/metrics.json` contract and a caller-specified method name; train/test evaluators enumerate methods under `outputs/` instead of hardcoding one method.
 
 ## Fixes Applied
-- Updated method-agnostic docs to describe all seven scored datasets, the reusable artifact contract, and high-level experiment goals without paper architecture or implementation details.
-- Verified all seven `scripts/download.sh` URLs resolve successfully to binary Google Drive download responses and that committed code does not depend on `shared/` paths.
-- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`.
-- Cleaned generated cache/probe files from `tmp/` and Python cache directories.
+- No code or scoring changes were needed in this final pass.
+- Re-ran `bash scripts/evaluate.sh wikipedia`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare --post-design`; all passed.
+- Verified all seven `scripts/download.sh` URLs resolve with `curl -I -L --max-time 15` to binary download responses with expected content lengths.
+- Verified no committed method, evaluator, baseline, data, script, scoring, briefing, or environment file depends on `/home/user/shared` or `shared/` paths.
+- Spot-checked the paper's Table 3 and Table 4 against `scoring/reference.json`; headline effectiveness and memory values match the published numbers used for the gym.
 
 ## Final Judgment
 The workspace is ready as a research gym for both improve and from-scratch modes. Problem and evaluation docs are method-agnostic, evaluation reads artifacts rather than method code, train/test scoring enumerates methods and preserves method keys, and scoring captures both link-prediction quality and memory constraints. The only unresolved cleanliness issue is outside normal repo control: root system artifacts are hidden by read-only mounts in this container.
