@@ -13,4 +13,5 @@ set -euo pipefail
 
 cd /home/user
 
-bash scripts/reproduce.sh
+bash scripts/method.sh lastfm
+python validate.py --compare

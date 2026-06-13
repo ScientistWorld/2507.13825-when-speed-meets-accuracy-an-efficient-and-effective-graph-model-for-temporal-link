@@ -7,3 +7,7 @@ Tests whether a method ranks future observed Wikipedia interactions above sample
 ## reddit_link_prediction
 
 Tests whether a method ranks future observed Reddit interactions above sampled negative destinations under the same chronological link-prediction protocol. This adds a larger and more active interaction graph, so a method must generalize beyond the single Wikipedia setting.
+
+## lastfm_link_prediction
+
+Tests whether a method ranks future user-song interactions in LastFM above sampled negative destinations under the paper's chronological protocol. This dataset stresses a bipartite recommendation-style graph where the paper reports a large gain from structural influence.

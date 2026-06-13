@@ -30,6 +30,8 @@
 - [x] Downloaded `data/downloads/wikipedia/ml_wikipedia.csv`
 - [x] Verified official Reddit CSV URL
 - [x] Downloaded `data/downloads/reddit/ml_reddit.csv`
+- [x] Verified official LastFM CSV URL
+- [x] Downloaded `data/downloads/lastfm/ml_lastfm.csv`
 
 ## Milestones
 - [x] `method_runs`

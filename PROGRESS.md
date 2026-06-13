@@ -36,7 +36,8 @@ Together, Wikipedia and Reddit support the core claim on two official datasets, 
 
 ## Remaining
 
-- Additional datasets from the paper remain for higher milestones: Contacts, LastFM, Superuser, AskUbuntu, and Wikitalk.
+- Additional datasets from the paper remain for higher milestones: Contacts, Superuser, AskUbuntu, and Wikitalk.
+- LastFM has been added to the benchmark definition and downloaded from the official EAGLE Drive file. A GPU job is being submitted to run the official EAGLE pipeline on it.
 
 ## Issues
 
