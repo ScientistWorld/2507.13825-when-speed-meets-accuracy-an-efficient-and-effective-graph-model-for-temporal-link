@@ -10,6 +10,17 @@
           "infer_peak_mem_mb": 1929.0732421875
         }
       }
+    },
+    "reddit_link_prediction": {
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 76.32,
+          "mrr": 85.49,
+          "hr_at_10": 93.78999999999999,
+          "train_peak_mem_mb": 6112.89013671875,
+          "infer_peak_mem_mb": 10462.03515625
+        }
+      }
     }
   }
 }
