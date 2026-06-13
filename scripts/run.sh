@@ -13,5 +13,5 @@ set -euo pipefail
 
 cd /home/user
 
-bash scripts/method.sh lastfm
+bash scripts/method.sh askubuntu
 python validate.py --compare

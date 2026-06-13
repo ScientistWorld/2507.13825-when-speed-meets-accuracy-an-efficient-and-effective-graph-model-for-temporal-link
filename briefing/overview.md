@@ -13,4 +13,5 @@ The paper studies temporal link prediction in dynamic graphs and asks whether co
 
 - On Wikipedia link prediction, EAGLE-Hybrid reports 87.02 AP, 88.19 MRR, and 92.22 HR@10.
 - On LastFM link prediction, EAGLE-Hybrid reports 31.54 AP, 48.11 MRR, and 67.52 HR@10.
+- On AskUbuntu link prediction, EAGLE-Hybrid reports 72.80 AP, 79.82 MRR, and 87.72 HR@10.
 - On the same setting, EAGLE-Hybrid reports 1120 MB peak training memory and 3624 MB peak inference memory.

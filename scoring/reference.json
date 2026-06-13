@@ -2,7 +2,7 @@
   "experiments": {
     "wikipedia_link_prediction": {
       "description": "Temporal link prediction on Wikipedia with 70/15/15 chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
-      "weight": 0.34,
+      "weight": 0.25,
       "primary_metric": "ap",
       "metrics": {
         "ap": {"higher_is_better": true, "coefficient": 1.0},
@@ -56,7 +56,7 @@
     },
     "reddit_link_prediction": {
       "description": "Temporal link prediction on Reddit with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.33,
+      "weight": 0.25,
       "primary_metric": "ap",
       "metrics": {
         "ap": {"higher_is_better": true, "coefficient": 1.0},
@@ -100,7 +100,7 @@
     },
     "lastfm_link_prediction": {
       "description": "Temporal link prediction on LastFM with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.33,
+      "weight": 0.25,
       "primary_metric": "ap",
       "metrics": {
         "ap": {"higher_is_better": true, "coefficient": 1.0},
@@ -145,6 +145,56 @@
           "ap": 31.54,
           "mrr": 48.11,
           "hr_at_10": 67.52
+        }
+      }
+    },
+    "askubuntu_link_prediction": {
+      "description": "Temporal link prediction on AskUbuntu with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
+      "weight": 0.25,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {"higher_is_better": true, "coefficient": 1.0},
+        "mrr": {"higher_is_better": true, "coefficient": 0.5},
+        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
+        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
+        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "TGN": {
+          "type": "baseline",
+          "ap": 69.10,
+          "mrr": 73.15,
+          "hr_at_10": 84.45
+        },
+        "GraphMixer": {
+          "type": "baseline",
+          "ap": 71.92,
+          "mrr": 76.91,
+          "hr_at_10": 86.54
+        },
+        "DyGFormer": {
+          "type": "baseline",
+          "ap": 69.55,
+          "mrr": 74.80,
+          "hr_at_10": 85.29
+        },
+        "EAGLE_Time": {
+          "type": "proposed",
+          "ap": 72.58,
+          "mrr": 79.44,
+          "hr_at_10": 87.60
+        },
+        "EAGLE_Structure": {
+          "type": "proposed",
+          "ap": 48.37,
+          "mrr": 57.58,
+          "hr_at_10": 67.55
+        },
+        "EAGLE_Hybrid": {
+          "type": "proposed",
+          "ap": 72.80,
+          "mrr": 79.82,
+          "hr_at_10": 87.72
         }
       }
     }

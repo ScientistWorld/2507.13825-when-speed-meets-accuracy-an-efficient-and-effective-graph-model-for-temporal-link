@@ -35,3 +35,15 @@ Secondary metrics: `mrr` and `hr_at_10` (higher is better).
 Constraint metrics: `train_peak_mem_mb` and `infer_peak_mem_mb` when reproduced. The paper reports LastFM effectiveness in Table 3 but not LastFM memory in Table 4.
 
 Run with `bash scripts/method.sh lastfm` or evaluate existing artifacts with `bash scripts/evaluate.sh lastfm`.
+
+## Expansion: askubuntu_link_prediction
+
+Tests temporal link prediction on the AskUbuntu dynamic interaction graph under the same chronological split and negative-sampling protocol.
+
+Primary metric: `ap` (higher is better).
+
+Secondary metrics: `mrr` and `hr_at_10` (higher is better).
+
+Constraint metrics: `train_peak_mem_mb` and `infer_peak_mem_mb` when reproduced. The paper reports AskUbuntu effectiveness in Table 3 but not AskUbuntu memory in Table 4.
+
+Run with `bash scripts/method.sh askubuntu` or evaluate existing artifacts with `bash scripts/evaluate.sh askubuntu`.

@@ -11,3 +11,7 @@ Tests whether a method ranks future observed Reddit interactions above sampled n
 ## lastfm_link_prediction
 
 Tests whether a method ranks future user-song interactions in LastFM above sampled negative destinations under the paper's chronological protocol. This dataset stresses a bipartite recommendation-style graph where the paper reports a large gain from structural influence.
+
+## askubuntu_link_prediction
+
+Tests whether a method ranks future AskUbuntu interactions above sampled negative destinations under the paper's chronological protocol. This dataset stresses a question-answer community graph where recent interaction patterns are especially important in the paper's reported results.

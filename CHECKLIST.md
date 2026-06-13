@@ -32,6 +32,8 @@
 - [x] Downloaded `data/downloads/reddit/ml_reddit.csv`
 - [x] Verified official LastFM CSV URL
 - [x] Downloaded `data/downloads/lastfm/ml_lastfm.csv`
+- [x] Verified official AskUbuntu CSV URL
+- [x] Downloaded `data/downloads/askubuntu/ml_askubuntu.csv`
 
 ## Milestones
 - [x] `method_runs`

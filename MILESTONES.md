@@ -8,5 +8,7 @@
 - Verified the official EAGLE link-prediction reproduction on Wikipedia and Reddit.
 - `python validate.py --compare` passes with scores close to the paper's EAGLE-Hybrid results on both datasets.
 
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+### [2026-06-13 05:58] - core_claim_plus
+- Completed the official EAGLE-Hybrid LastFM expansion run.
+- `python validate.py --compare` passes with Wikipedia, Reddit, and LastFM reproduced scores.
+- Added verified AskUbuntu data and benchmark metadata for a fourth official dataset run.

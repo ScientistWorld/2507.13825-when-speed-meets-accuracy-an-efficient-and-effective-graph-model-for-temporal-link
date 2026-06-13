@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Audit passed; extending the official EAGLE reproduction to LastFM with one GPU."
+notes: "LastFM completed and validated; extending the official EAGLE reproduction to AskUbuntu with one GPU."
