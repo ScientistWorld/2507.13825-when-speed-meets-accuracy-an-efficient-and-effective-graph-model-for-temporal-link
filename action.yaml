@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: majority
-notes: "Validated official EAGLE reproduction on five datasets. SuperUser is a documented one-epoch time-model expansion after full training exceeded the scheduler window."
+action: pending
+gpus: 1
+test: false
+milestone: secondary_claims
+notes: ""

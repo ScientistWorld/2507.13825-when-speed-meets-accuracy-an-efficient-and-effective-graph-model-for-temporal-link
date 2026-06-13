@@ -144,4 +144,7 @@ The standard evaluator is `scripts/evaluate.sh`. It reads method artifacts from 
 
 # Reproduction Milestones
 
-**Current: majority**
+**Current: secondary_claims**
+
+## Stop Justification
+- Completed at milestone `secondary_claims`.
