@@ -20,11 +20,14 @@
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+DATASET="${1:-wikipedia}"
+python eval/parse_eagle_outputs.py \
+  --dataset "${DATASET}" \
+  --outputs-dir "outputs/eagle/${DATASET}" \
+  --scores scoring/scores.json

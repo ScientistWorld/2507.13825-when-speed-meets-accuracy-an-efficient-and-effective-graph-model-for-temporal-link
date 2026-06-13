@@ -1,14 +1,15 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+- **Paper ID:** 2507.13825
+- **Title:** When Speed meets Accuracy: an Efficient and Effective Graph Model for Temporal Link Prediction
+- **Domain:** Temporal graphs / link prediction
+- **TL;DR:** EAGLE combines recent temporal neighbors with temporal personalized PageRank structure to predict future links accurately with lightweight computation.
 
 ## Short Summary
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+The paper studies temporal link prediction in dynamic graphs and asks whether complex temporal GNN architectures are necessary. It proposes EAGLE, which combines short-term recency and long-term structural influence with a simple adaptive hybrid score. The main experiments show competitive or better AP, MRR, and HR@10 than temporal GNN baselines while using much less time and memory.
 
 ## Key Results
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+- On Wikipedia link prediction, EAGLE-Hybrid reports 87.02 AP, 88.19 MRR, and 92.22 HR@10.
+- On the same setting, EAGLE-Hybrid reports 1120 MB peak training memory and 3624 MB peak inference memory.

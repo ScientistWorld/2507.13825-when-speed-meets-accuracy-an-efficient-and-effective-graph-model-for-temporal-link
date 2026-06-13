@@ -1,0 +1,58 @@
+{
+  "experiments": {
+    "wikipedia_link_prediction": {
+      "description": "Temporal link prediction on Wikipedia with 70/15/15 chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
+      "weight": 1.0,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {"higher_is_better": true, "coefficient": 1.0},
+        "mrr": {"higher_is_better": true, "coefficient": 0.5},
+        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
+        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
+        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "DyGFormer": {
+          "type": "baseline",
+          "ap": 86.96,
+          "mrr": 87.79,
+          "hr_at_10": 92.61,
+          "train_peak_mem_mb": 1544,
+          "infer_peak_mem_mb": 3880
+        },
+        "Zebra": {
+          "type": "baseline",
+          "ap": 82.32,
+          "mrr": 85.56,
+          "hr_at_10": 92.10,
+          "train_peak_mem_mb": 724,
+          "infer_peak_mem_mb": 2045
+        },
+        "EAGLE_Time": {
+          "type": "proposed",
+          "ap": 69.18,
+          "mrr": 72.75,
+          "hr_at_10": 84.59,
+          "train_peak_mem_mb": 1120,
+          "infer_peak_mem_mb": 3624
+        },
+        "EAGLE_Structure": {
+          "type": "proposed",
+          "ap": 86.08,
+          "mrr": 88.09,
+          "hr_at_10": 92.04,
+          "train_peak_mem_mb": 340,
+          "infer_peak_mem_mb": 560
+        },
+        "EAGLE_Hybrid": {
+          "type": "proposed",
+          "ap": 87.02,
+          "mrr": 88.19,
+          "hr_at_10": 92.22,
+          "train_peak_mem_mb": 1120,
+          "infer_peak_mem_mb": 3624
+        }
+      }
+    }
+  }
+}

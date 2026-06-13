@@ -1,15 +1,11 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The core experiment is `wikipedia_link_prediction`.
 
-## Metrics
+Metrics:
+- `ap`: average precision over positive and negative edge scores.
+- `mrr`: mean reciprocal rank of the true destination among one positive and 99 negative candidates.
+- `hr_at_10`: hit ratio at 10 for the true destination.
+- `train_peak_mem_mb` and `infer_peak_mem_mb`: peak GPU memory reported by the method run. These are constraint metrics reflecting the paper's efficiency claim.
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The standard evaluator is `scripts/evaluate.sh`. It reads method artifacts from `outputs/eagle/<dataset>/` and writes `scoring/scores.json`; it does not import or call code from `method/`.

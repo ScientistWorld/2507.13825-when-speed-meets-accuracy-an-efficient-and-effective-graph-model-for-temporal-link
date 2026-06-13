@@ -1,17 +1,7 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+The task is transductive temporal link prediction on a continuous-time dynamic graph. The input is a chronologically ordered stream of interactions `(source, destination, timestamp, edge_id, label)`. Given historical interactions before a test timestamp, a method must score the observed positive destination for each source against sampled negative destinations.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The core benchmark in this workspace uses the Wikipedia temporal interaction dataset from the paper's link-prediction experiments. Interactions are split chronologically into 70% train, 15% validation, and 15% test. During test evaluation, each positive edge is ranked against 99 sampled negative destinations.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Success means assigning higher scores to future observed links than to negative candidates while keeping the method lightweight enough to preserve the paper's efficiency claim.

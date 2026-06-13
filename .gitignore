@@ -70,6 +70,18 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+method/EAGLE_upstream/data/*
+!method/EAGLE_upstream/data/README.md
+method/EAGLE_upstream/link_prediction/data/
+method/EAGLE_upstream/link_prediction/log_learn_structure/
+method/EAGLE_upstream/link_prediction/log_learn_time/
+method/EAGLE_upstream/link_prediction/structure_score_cache/
+method/EAGLE_upstream/link_prediction/time_score_cache/
+method/EAGLE_upstream/link_prediction/time_processed_data/
+method/EAGLE_upstream/link_prediction/saved_checkpoints/
+method/EAGLE_upstream/link_prediction/saved_time_models/
+method/EAGLE_upstream/link_prediction/__pycache__/
+method/EAGLE_upstream/link_prediction/utils/__pycache__/
 .venv/
 venv/
 env/
@@ -80,6 +92,7 @@ shared/
 
 # Credentials — never commit
 .git-credentials
+.git-shims/
 .env
 .envrc
 .claude/

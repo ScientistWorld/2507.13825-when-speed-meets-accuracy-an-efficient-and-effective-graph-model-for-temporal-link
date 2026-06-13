@@ -2,36 +2,30 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete for the core link-prediction claim.
+- Official EAGLE code is present in `method/EAGLE_upstream`.
+- `scripts/download.sh` idempotently fetches the verified Wikipedia dataset file into `data/downloads/wikipedia/ml_wikipedia.csv`.
+- `scripts/method.sh` runs EAGLE-Structure, EAGLE-Time, then EAGLE-Hybrid on Wikipedia and calls `scripts/evaluate.sh`.
+- `scripts/evaluate.sh` reads output logs only through `eval/parse_eagle_outputs.py` and writes `scoring/scores.json`.
+- `python validate.py --reference-only` passes.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced results yet. The first GPU job will run the full Wikipedia EAGLE-Hybrid pipeline.
+
+Reference target for the core experiment: Wikipedia EAGLE-Hybrid reports 87.02 AP, 88.19 MRR, 92.22 HR@10, 1120 MB peak training memory, and 3624 MB peak inference memory.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the GPU job to verify the official method end to end.
+- Inspect `scoring/scores.json` after the job and compare with `python validate.py --compare`.
+- If the result supports the core claim, update the milestone to `core_claim`; otherwise debug and resubmit.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The official dataset is Google Drive hosted. The core Wikipedia file was verified and downloaded with `gdown`.
+- A pre-existing `README.md` modification causes `git diff --check` to fail with an unsupported file type message; it is unrelated and not included in this work.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The first reproduction targets one main dataset, Wikipedia, rather than all seven link-prediction datasets. The algorithm, split, negative sampling count, and hyperparameters follow the paper's official implementation for this dataset.
