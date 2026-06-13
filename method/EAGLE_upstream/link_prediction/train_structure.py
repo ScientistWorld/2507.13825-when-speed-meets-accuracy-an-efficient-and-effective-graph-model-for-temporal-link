@@ -133,12 +133,7 @@ def cal_tppr_stats(mode, tppr_finder, data, neg_edge_sampler, filepath, DATA, bs
                 negatives_batch = pickle.load(f)
         else:
             negatives_batch = neg_edge_sampler.sample(destinations_batch)
-
             negatives_batch = move_to_cpu(negatives_batch)
-
-            os.makedirs(os.path.dirname(neg_filepath), exist_ok=True)
-            with open(neg_filepath, "wb") as f:
-                pickle.dump(negatives_batch, f)
         
         if isinstance(negatives_batch, torch.Tensor):
             negatives_batch = negatives_batch.cpu().numpy()

@@ -26,5 +26,10 @@
 - The WikiTalk structure recovery job was killed before score files were written and advanced the train-negative cache only to batch 15,452.
 - Added a consolidated memory-mapped negative matrix and progress marker to make WikiTalk structure recovery cumulative across scheduler kills instead of rereading all per-batch pickle files on every retry.
 
+### [2026-06-13 11:22] - near_complete
+- The next WikiTalk structure recovery advanced the consolidated train-negative matrix to batch 22,780 of 27,416 before Hive heartbeat writes failed with disk quota errors.
+- Removed 22,780 superseded generated per-batch pickle cache files after confirming the consolidated matrix progress marker matched the file count.
+- Disabled future per-batch negative pickle writes for the consolidated-cache path while preserving the official EAGLE negative sampling and T-PPR score computation.
+
 ## Stop Justification
-- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, is in staged recovery after a scheduler kill.
+- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, is in staged recovery after scheduler and infrastructure kills.

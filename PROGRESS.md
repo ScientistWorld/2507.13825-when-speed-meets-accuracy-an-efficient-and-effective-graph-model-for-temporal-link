@@ -25,6 +25,8 @@
 - The first WikiTalk run was killed during EAGLE-Structure negative-cache generation after writing 15,419 of 27,416 train-negative batch files. No structure or time score files were written.
 - EAGLE-Structure now accumulates negative batches in a list and concatenates once after the loop. This preserves the official negative sampling and T-PPR computation but removes the repeated growing tensor concatenation that made WikiTalk recovery impractical.
 - The first structure recovery job was also killed before scores were written and only advanced the train-negative cache to batch 15,452. The structure stage now persists a consolidated memory-mapped negative matrix with a progress marker, so future retries skip rows already materialized into the matrix.
+- The second structure recovery job advanced the WikiTalk train-negative matrix to batch 22,780 of 27,416 before Hive failed to write heartbeat files because of disk quota. The consolidated matrix is intact and will be reused.
+- EAGLE-Structure no longer writes per-batch negative pickle files when filling the consolidated matrix. The 22,780 superseded WikiTalk batch pickle files were deleted after confirming that the progress marker matched the file count, leaving only the restartable matrix and marker.
 
 ## Results
 
@@ -91,7 +93,7 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 ## Remaining
 
 - The remaining main link-prediction dataset is WikiTalk.
-- The next submitted job targets WikiTalk EAGLE-Structure only, using the restartable memory-mapped negative matrix. After structure score files exist, a follow-up job should run EAGLE-Time and EAGLE-Hybrid.
+- The next submitted job targets WikiTalk EAGLE-Structure only, resuming from matrix batch 22,780. After structure score files exist, a follow-up job should run EAGLE-Time and EAGLE-Hybrid.
 
 ## Issues
 
@@ -114,6 +116,8 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - The WikiTalk CSV was fetched from the official EAGLE Google Drive folder id `1yqO4_XbqIQXxsur3vvNErWUDa5ysGrFv`, file id `1Hew5QiV1o5-bguT-8eWVi3e7LCfFDlUM`, using Google Drive's confirmation endpoint and verified by reading the CSV header.
 - The first WikiTalk job was killed by the scheduler while it was still making progress in `train_structure.py`; stderr reported an orphaned Ray actor and stdout showed progress at 15,419/27,416 train batches.
 - The first WikiTalk structure recovery did not produce readable stdout/stderr in the workspace, but the cache directory shows it advanced only from train batch 15,418 to 15,452 before exit `-9`.
+- The second WikiTalk structure recovery was killed by infrastructure heartbeat failures (`OSError: [Errno 122] Disk quota exceeded`) after stdout reached 22,780/27,416 train batches. This was not a model divergence or data error.
+- The generated per-batch WikiTalk negative pickle cache created by earlier attempts caused unnecessary file-count pressure. The recovery path now writes only the consolidated memory-mapped negative matrix.
 
 ## Deviations from Paper
 
@@ -124,3 +128,4 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - For the SuperUser expansion only, time-model training is capped at one epoch because full training repeatedly exceeded the one-hour scheduler window. This scales training length but keeps the official EAGLE-Time model, score-cache generation, and EAGLE-Hybrid combination procedure.
 - For the Contacts recovery only, time-model training is capped at one epoch after the full run timed out at epoch 38. This keeps the official EAGLE-Time model and EAGLE-Hybrid procedure while scaling training length to obtain complete test artifacts.
 - The first WikiTalk attempt used the official full stage sequence and per-dataset hyperparameters. Recovery is split into partial jobs because the scheduler killed the full run before any structure score cache was written.
+- WikiTalk structure recovery uses a consolidated negative-sample matrix instead of retaining one pickle file per batch. The sampled negatives and T-PPR scoring computation remain the official EAGLE procedure; this only changes the restart/cache representation.

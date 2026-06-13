@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: near_complete
-notes: "Retry WikiTalk structure recovery with restartable memory-mapped negative cache progress so scheduler kills do not force rereading all batch pickle files."
+notes: "Continue WikiTalk structure recovery from memory-map batch 22780 after deleting superseded per-batch cache files and disabling future per-batch pickle writes."
