@@ -9,14 +9,14 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.264 GB for the Wikipedia, Reddit, LastFM, AskUbuntu, SuperUser, and Contacts link-prediction CSVs.
-# Estimated disk usage after extraction: 0.264 GB.
+# Estimated total download size: 0.594 GB for the Wikipedia, Reddit, LastFM, AskUbuntu, SuperUser, Contacts, and WikiTalk link-prediction CSVs.
+# Estimated disk usage after extraction: 0.594 GB.
 
 set -euo pipefail
 
 cd /home/user
 
-mkdir -p data/downloads/wikipedia data/downloads/reddit data/downloads/lastfm data/downloads/askubuntu data/downloads/superuser data/downloads/Contacts
+mkdir -p data/downloads/wikipedia data/downloads/reddit data/downloads/lastfm data/downloads/askubuntu data/downloads/superuser data/downloads/Contacts data/downloads/wikitalk
 
 # Official EAGLE Google Drive folder:
 # https://drive.google.com/drive/folders/1pV3sKQyK-N5wvinwo6l7DuM26-hPBTPO
@@ -54,4 +54,11 @@ fi
 if [ ! -s data/downloads/Contacts/ml_Contacts.csv ]; then
   curl -L "https://drive.google.com/uc?id=1A7ovcQSekz44IDjV6qjIOH2gjvgYIozY" \
     -o data/downloads/Contacts/ml_Contacts.csv
+fi
+
+# Verified file: wikitalk/ml_wikitalk.csv, id 1Hew5QiV1o5-bguT-8eWVi3e7LCfFDlUM.
+# This file is large enough to require Google Drive's confirmation endpoint.
+if [ ! -s data/downloads/wikitalk/ml_wikitalk.csv ]; then
+  curl -L "https://drive.usercontent.google.com/download?id=1Hew5QiV1o5-bguT-8eWVi3e7LCfFDlUM&export=download&confirm=t" \
+    -o data/downloads/wikitalk/ml_wikitalk.csv
 fi

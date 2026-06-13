@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: majority
-notes: "Recover Contacts after timeout: reuse completed structure/time preprocessing caches, run official EAGLE-Time for one epoch, then EAGLE-Hybrid and validation."
+milestone: near_complete
+notes: "Run the final main-table benchmark, WikiTalk, using official EAGLE structure, time, and hybrid stages with verified data already downloaded."

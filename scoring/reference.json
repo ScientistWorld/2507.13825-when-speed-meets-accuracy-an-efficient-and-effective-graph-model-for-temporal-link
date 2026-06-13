@@ -2,14 +2,29 @@
   "experiments": {
     "wikipedia_link_prediction": {
       "description": "Temporal link prediction on Wikipedia with 70/15/15 chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
-      "weight": 0.2,
+      "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
-        "ap": {"higher_is_better": true, "coefficient": 1.0},
-        "mrr": {"higher_is_better": true, "coefficient": 0.5},
-        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
-        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
-        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "mrr": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "hr_at_10": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "train_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "infer_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
       },
       "results": {
         "DyGFormer": {
@@ -24,7 +39,7 @@
           "type": "baseline",
           "ap": 82.32,
           "mrr": 85.56,
-          "hr_at_10": 92.10,
+          "hr_at_10": 92.1,
           "train_peak_mem_mb": 724,
           "infer_peak_mem_mb": 2045
         },
@@ -56,14 +71,29 @@
     },
     "reddit_link_prediction": {
       "description": "Temporal link prediction on Reddit with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.16,
+      "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
-        "ap": {"higher_is_better": true, "coefficient": 1.0},
-        "mrr": {"higher_is_better": true, "coefficient": 0.5},
-        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
-        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
-        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "mrr": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "hr_at_10": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "train_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "infer_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
       },
       "results": {
         "DyGFormer": {
@@ -100,14 +130,29 @@
     },
     "lastfm_link_prediction": {
       "description": "Temporal link prediction on LastFM with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.16,
+      "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
-        "ap": {"higher_is_better": true, "coefficient": 1.0},
-        "mrr": {"higher_is_better": true, "coefficient": 0.5},
-        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
-        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
-        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "mrr": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "hr_at_10": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "train_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "infer_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
       },
       "results": {
         "TGAT": {
@@ -120,7 +165,7 @@
           "type": "baseline",
           "ap": 17.73,
           "mrr": 28.05,
-          "hr_at_10": 43.60
+          "hr_at_10": 43.6
         },
         "Zebra": {
           "type": "baseline",
@@ -138,7 +183,7 @@
           "type": "proposed",
           "ap": 31.49,
           "mrr": 48.05,
-          "hr_at_10": 67.40
+          "hr_at_10": 67.4
         },
         "EAGLE_Hybrid": {
           "type": "proposed",
@@ -150,19 +195,34 @@
     },
     "askubuntu_link_prediction": {
       "description": "Temporal link prediction on AskUbuntu with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.16,
+      "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
-        "ap": {"higher_is_better": true, "coefficient": 1.0},
-        "mrr": {"higher_is_better": true, "coefficient": 0.5},
-        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
-        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
-        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "mrr": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "hr_at_10": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "train_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "infer_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
       },
       "results": {
         "TGN": {
           "type": "baseline",
-          "ap": 69.10,
+          "ap": 69.1,
           "mrr": 73.15,
           "hr_at_10": 84.45
         },
@@ -175,14 +235,14 @@
         "DyGFormer": {
           "type": "baseline",
           "ap": 69.55,
-          "mrr": 74.80,
+          "mrr": 74.8,
           "hr_at_10": 85.29
         },
         "EAGLE_Time": {
           "type": "proposed",
           "ap": 72.58,
           "mrr": 79.44,
-          "hr_at_10": 87.60
+          "hr_at_10": 87.6
         },
         "EAGLE_Structure": {
           "type": "proposed",
@@ -192,7 +252,7 @@
         },
         "EAGLE_Hybrid": {
           "type": "proposed",
-          "ap": 72.80,
+          "ap": 72.8,
           "mrr": 79.82,
           "hr_at_10": 87.72
         }
@@ -200,14 +260,29 @@
     },
     "superuser_link_prediction": {
       "description": "Temporal link prediction on SuperUser with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.16,
+      "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
-        "ap": {"higher_is_better": true, "coefficient": 1.0},
-        "mrr": {"higher_is_better": true, "coefficient": 0.5},
-        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
-        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
-        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "mrr": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "hr_at_10": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "train_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "infer_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
       },
       "results": {
         "TGAT": {
@@ -218,15 +293,15 @@
         },
         "TGN": {
           "type": "baseline",
-          "ap": 67.50,
-          "mrr": 72.20,
+          "ap": 67.5,
+          "mrr": 72.2,
           "hr_at_10": 81.14
         },
         "Zebra": {
           "type": "baseline",
           "ap": 68.24,
           "mrr": 74.45,
-          "hr_at_10": 82.10
+          "hr_at_10": 82.1
         },
         "EAGLE_Time": {
           "type": "proposed",
@@ -250,19 +325,34 @@
     },
     "contacts_link_prediction": {
       "description": "Temporal link prediction on Contacts with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
-      "weight": 0.16,
+      "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
-        "ap": {"higher_is_better": true, "coefficient": 1.0},
-        "mrr": {"higher_is_better": true, "coefficient": 0.5},
-        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
-        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
-        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "mrr": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "hr_at_10": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "train_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "infer_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
       },
       "results": {
         "TGAT": {
           "type": "baseline",
-          "ap": 42.30,
+          "ap": 42.3,
           "mrr": 68.19,
           "hr_at_10": 96.28,
           "train_peak_mem_mb": 7056,
@@ -279,14 +369,14 @@
         "EAGLE_Time": {
           "type": "proposed",
           "ap": 14.61,
-          "mrr": 60.70,
+          "mrr": 60.7,
           "hr_at_10": 78.24,
           "train_peak_mem_mb": 4223,
           "infer_peak_mem_mb": 5012
         },
         "EAGLE_Structure": {
           "type": "proposed",
-          "ap": 54.20,
+          "ap": 54.2,
           "mrr": 78.51,
           "hr_at_10": 98.18,
           "train_peak_mem_mb": 675,
@@ -299,6 +389,75 @@
           "hr_at_10": 98.25,
           "train_peak_mem_mb": 4223,
           "infer_peak_mem_mb": 5012
+        }
+      }
+    },
+    "wikitalk_link_prediction": {
+      "description": "Temporal link prediction on WikiTalk with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
+      "weight": 0.16,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "mrr": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "hr_at_10": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "train_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "infer_peak_mem_mb": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "TGAT": {
+          "type": "baseline",
+          "ap": 58.03,
+          "mrr": 61.88,
+          "hr_at_10": 70.33,
+          "train_peak_mem_mb": 14994,
+          "infer_peak_mem_mb": 16045
+        },
+        "Zebra": {
+          "type": "baseline",
+          "ap": 61.23,
+          "mrr": 64.43,
+          "hr_at_10": 74.78,
+          "train_peak_mem_mb": 2224,
+          "infer_peak_mem_mb": 2308
+        },
+        "EAGLE_Time": {
+          "type": "proposed",
+          "ap": 66.71,
+          "mrr": 78.04,
+          "hr_at_10": 89.34,
+          "train_peak_mem_mb": 5129,
+          "infer_peak_mem_mb": 6067
+        },
+        "EAGLE_Structure": {
+          "type": "proposed",
+          "ap": 46.63,
+          "mrr": 58.61,
+          "hr_at_10": 69.95,
+          "train_peak_mem_mb": 980,
+          "infer_peak_mem_mb": 1528
+        },
+        "EAGLE_Hybrid": {
+          "type": "proposed",
+          "ap": 67.34,
+          "mrr": 79.15,
+          "hr_at_10": 90.28,
+          "train_peak_mem_mb": 5129,
+          "infer_peak_mem_mb": 6067
         }
       }
     }

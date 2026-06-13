@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: majority**
+**Current: near_complete**
 
 ## Progress Log
 
@@ -13,5 +13,9 @@
 - Contacts full run timed out during EAGLE-Time epoch 38 after completing EAGLE-Structure and writing cached time preprocessing artifacts.
 - Prepared a recovery job that reuses those caches and caps Contacts EAGLE-Time training to one epoch so test score generation and EAGLE-Hybrid can finish.
 
+### [2026-06-13 10:10] - near_complete
+- Contacts recovery completed successfully and wrote `contacts_link_prediction` to `scoring/scores.json`.
+- Reproduced six of seven main temporal link-prediction datasets and added the verified WikiTalk dataset/reference entry for the final expansion run.
+
 ## Stop Justification
-- Completed five of seven main link-prediction datasets, which exceeds half of the paper's reported main-table results.
+- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, is staged for the next submitted job.

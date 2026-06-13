@@ -20,6 +20,8 @@
 - The Contacts official CSV has been verified and downloaded, and the workspace is prepared to submit the Contacts main-table run.
 - A continuation audit on 2026-06-13 confirmed that the implementation is the official EAGLE computation rather than a surrogate, that `eval/` does not import `method/`, and that the five completed reproduced experiments validate successfully.
 - The first Contacts job completed EAGLE-Structure and cached the large time preprocessing artifacts, then timed out during EAGLE-Time epoch 38 before writing test time scores or hybrid results.
+- The Contacts recovery completed official EAGLE-Time test score generation and EAGLE-Hybrid, writing `contacts_link_prediction` to `scores.json`.
+- The WikiTalk official CSV has been verified and downloaded from the paper's Google Drive folder, and `scoring/reference.json` now includes the final main-table benchmark.
 
 ## Results
 
@@ -73,10 +75,20 @@ The reproduced SuperUser EAGLE-Hybrid run achieved:
 
 SuperUser is a scaled expansion result. Full time-model training was orphaned twice by the scheduler, so the final run used one official EAGLE-Time epoch before producing test caches and running EAGLE-Hybrid. It is below the paper on AP and MRR but keeps HR@10 close and still uses the paper's computation rather than a surrogate.
 
+The reproduced Contacts EAGLE-Hybrid run achieved:
+
+- AP: 56.94, compared with the paper's 54.24.
+- MRR: 78.77, compared with the paper's 78.59.
+- HR@10: 98.11, compared with the paper's 98.25.
+- Peak training memory: 14709.85 MB, compared with the paper's 4223 MB.
+- Peak inference memory: 17341.46 MB, compared with the paper's 5012 MB.
+
+Contacts supports the effectiveness side of the paper's claim on the largest small-node proximity graph. The memory numbers are higher than the paper because the recovery path reused large cached preprocessing artifacts after the full run timed out; this is kept as an honest constraint result.
+
 ## Remaining
 
-- Additional datasets from the paper remain for higher milestones: Contacts and Wikitalk.
-- The next submitted job targets Contacts. If it completes, the remaining main link-prediction dataset will be Wikitalk, plus an optional longer SuperUser time training run on a scheduler window that can complete it.
+- The remaining main link-prediction dataset is WikiTalk.
+- The next submitted job targets WikiTalk with the official structure, time, and hybrid EAGLE stages. If it completes, the workspace will cover all seven main temporal link-prediction datasets.
 
 ## Issues
 
@@ -95,6 +107,8 @@ SuperUser is a scaled expansion result. Full time-model training was orphaned tw
 - The Contacts CSV was fetched from the official EAGLE Google Drive file id `1A7ovcQSekz44IDjV6qjIOH2gjvgYIozY` and verified by reading the CSV header.
 - The continuation audit found that the evaluator was too tightly coupled to EAGLE log names for future scientist methods. The evaluator now supports a neutral `metrics.json` contract while retaining the existing official-log parser for this reproduction.
 - The first Contacts expansion job was killed by the scheduler timeout during EAGLE-Time training. Since the structure score cache and 13 GB test-time preprocessing cache were successfully written, the next job reuses those caches and caps Contacts time training to one epoch so the official test-score and hybrid stages can complete within the scheduler window.
+- The capped Contacts recovery completed successfully, wrote `contacts_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
+- The WikiTalk CSV was fetched from the official EAGLE Google Drive folder id `1yqO4_XbqIQXxsur3vvNErWUDa5ysGrFv`, file id `1Hew5QiV1o5-bguT-8eWVi3e7LCfFDlUM`, using Google Drive's confirmation endpoint and verified by reading the CSV header.
 
 ## Deviations from Paper
 
@@ -103,4 +117,5 @@ SuperUser is a scaled expansion result. Full time-model training was orphaned tw
 - For the Reddit retry only, the hybrid stage uses `yita=1e-5` selected by the prior official validation search instead of repeating the same validation sweep. The standard end-to-end script still performs validation search by default.
 - The hybrid implementation was vectorized for feasibility on Reddit, but the computation is the same paper method: combine cached structural scores and temporal scores with the validated hybrid weighting formula.
 - For the SuperUser expansion only, time-model training is capped at one epoch because full training repeatedly exceeded the one-hour scheduler window. This scales training length but keeps the official EAGLE-Time model, score-cache generation, and EAGLE-Hybrid combination procedure.
-- For the Contacts recovery job only, time-model training is capped at one epoch after the full run timed out at epoch 38. This keeps the official EAGLE-Time model and EAGLE-Hybrid procedure while scaling training length to obtain complete test artifacts.
+- For the Contacts recovery only, time-model training is capped at one epoch after the full run timed out at epoch 38. This keeps the official EAGLE-Time model and EAGLE-Hybrid procedure while scaling training length to obtain complete test artifacts.
+- The next WikiTalk run uses the official full stage sequence and per-dataset hyperparameters; no scale-down is planned before attempting the run.
