@@ -7,6 +7,7 @@
 - `scripts/download.sh` idempotently fetches the verified Wikipedia dataset file into `data/downloads/wikipedia/ml_wikipedia.csv`.
 - `scripts/method.sh` runs EAGLE-Structure, EAGLE-Time, then EAGLE-Hybrid on Wikipedia and calls `scripts/evaluate.sh`.
 - `scripts/evaluate.sh` reads output logs only through `eval/parse_eagle_outputs.py` and writes `scoring/scores.json`.
+- `scripts/evaluate.sh` now also accepts a method-neutral `metrics.json` artifact in an arbitrary output directory, so future methods do not need to mimic EAGLE log filenames.
 - `python validate.py --compare` passes.
 - The official EAGLE Structure, Time, and Hybrid pipeline completed end to end on the verified Wikipedia dataset.
 - The Reddit expansion run completed official EAGLE-Structure and EAGLE-Time, wrote their score caches, and completed the official EAGLE-Hybrid validation search with best `yita=1e-5`.
@@ -17,6 +18,7 @@
 - The SuperUser official CSV has been verified and downloaded.
 - The SuperUser expansion run completed the official EAGLE-Structure stage and a one-epoch EAGLE-Time plus EAGLE-Hybrid recovery, writing `superuser_link_prediction` to `scores.json`.
 - The Contacts official CSV has been verified and downloaded, and the workspace is prepared to submit the Contacts main-table run.
+- A continuation audit on 2026-06-13 confirmed that the implementation is the official EAGLE computation rather than a surrogate, that `eval/` does not import `method/`, and that the five completed reproduced experiments validate successfully.
 
 ## Results
 
@@ -90,6 +92,7 @@ SuperUser is a scaled expansion result. Full time-model training was orphaned tw
 - The second SuperUser job reran time plus hybrid but was also orphaned after epoch 2. The next job keeps the official EAGLE computation but caps the SuperUser time model to one epoch so test score caches and hybrid scores can be produced within the scheduler window.
 - The capped SuperUser recovery completed successfully, wrote `superuser_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The Contacts CSV was fetched from the official EAGLE Google Drive file id `1A7ovcQSekz44IDjV6qjIOH2gjvgYIozY` and verified by reading the CSV header.
+- The continuation audit found that the evaluator was too tightly coupled to EAGLE log names for future scientist methods. The evaluator now supports a neutral `metrics.json` contract while retaining the existing official-log parser for this reproduction.
 
 ## Deviations from Paper
 

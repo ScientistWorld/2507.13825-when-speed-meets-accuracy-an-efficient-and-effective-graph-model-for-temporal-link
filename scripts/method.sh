@@ -98,4 +98,4 @@ if [[ "${STAGES}" == *",hybrid,"* ]]; then
 fi
 
 cd /home/user
-bash scripts/evaluate.sh "${DATASET}"
+bash scripts/evaluate.sh "${DATASET}" "outputs/eagle/${DATASET}" "EAGLE_Hybrid"
