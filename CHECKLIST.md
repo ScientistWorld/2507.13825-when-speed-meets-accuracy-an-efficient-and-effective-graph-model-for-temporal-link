@@ -38,10 +38,13 @@
 - [x] Downloaded `data/downloads/superuser/ml_superuser.csv`
 - [x] Verified official Contacts CSV URL
 - [x] Downloaded `data/downloads/Contacts/ml_Contacts.csv`
+- [x] Verified official WikiTalk CSV URL
+- [x] Downloaded `data/downloads/wikitalk/ml_wikitalk.csv`
 
 ## Milestones
 - [x] `method_runs`
 - [x] `core_claim`
 - [x] `core_claim_plus`
 - [x] `majority`
-- [ ] Higher milestones if budget allows
+- [x] `near_complete`
+- [ ] `full`

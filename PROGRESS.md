@@ -31,6 +31,7 @@
 - EAGLE-Time now reuses the consolidated negative matrices written during structure preprocessing and avoids creating new per-batch negative pickle files. This keeps the time-stage cache representation compatible with the structure stage while reducing file-count pressure.
 - The WikiTalk time-plus-hybrid recovery completed one EAGLE-Time epoch and wrote the validation/test time score caches. The time-only 99-negative test metrics were AP 59.93, MRR 74.92, and HR@10 84.77.
 - The same job completed the hybrid validation sweep, selecting `yita=0.008`, then timed out during hybrid test at batch 3,675 of 5,875. The next job skips completed time training and validation and resumes by running hybrid test with the selected weight.
+- The WikiTalk hybrid-only recovery completed the full 5,875-batch test pass with the validation-selected `yita=0.008` and wrote `wikitalk_link_prediction` to `scoring/scores.json`.
 
 ## Results
 
@@ -94,10 +95,20 @@ The reproduced Contacts EAGLE-Hybrid run achieved:
 
 Contacts supports the effectiveness side of the paper's claim on the largest small-node proximity graph. The memory numbers are higher than the paper because the recovery path reused large cached preprocessing artifacts after the full run timed out; this is kept as an honest constraint result.
 
+The reproduced WikiTalk EAGLE-Hybrid run achieved:
+
+- AP: 66.12, compared with the paper's 67.34.
+- MRR: 75.19, compared with the paper's 79.15.
+- HR@10: 89.43, compared with the paper's 90.28.
+- Peak training memory: 9224.58 MB, compared with the paper's 5129 MB.
+- Peak inference memory: 11664.45 MB, compared with the paper's 6067 MB.
+
+WikiTalk completes the seven main temporal link-prediction targets in this gym. Effectiveness is close to the paper on AP and HR@10; memory is higher because the recovery path retained large preprocessing caches, and the recorded score keeps that constraint visible.
+
 ## Remaining
 
-- The remaining main link-prediction dataset is WikiTalk.
-- The next submitted job targets WikiTalk EAGLE-Hybrid only, using completed structure/time caches and the validation-selected `yita=0.008`. If it finishes, `scripts/evaluate.sh` should write the final `wikitalk_link_prediction` entry to `scoring/scores.json`.
+- All seven main link-prediction targets in `scoring/TARGETS.md` now have reproduced EAGLE-Hybrid entries in `scoring/scores.json`.
+- Higher coverage would require reproducing additional paper rows such as all EAGLE-Time, EAGLE-Structure, and external baseline results, which is outside the remaining practical budget.
 
 ## Issues
 
@@ -124,6 +135,7 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - The generated per-batch WikiTalk negative pickle cache created by earlier attempts caused unnecessary file-count pressure. The recovery path now writes only the consolidated memory-mapped negative matrix.
 - The successful WikiTalk structure recovery wrote `structure_score_cache/wikitalk/{train,val,test}_topk_100_alpha_0.5_beta_0.5_mul_wo_norm` and produced the paper-scale 99-negative test evaluation.
 - The WikiTalk time-plus-hybrid recovery timed out after one-hour scheduler limit while hybrid test was still progressing. It wrote `time_score_cache/wikitalk/{val,test}_topk_30_flag_last_lr_0.001_wd_0.0_bs_200` before timeout.
+- The WikiTalk hybrid-only recovery completed successfully, wrote `wikitalk_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 
 ## Deviations from Paper
 
@@ -135,5 +147,5 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - For the Contacts recovery only, time-model training is capped at one epoch after the full run timed out at epoch 38. This keeps the official EAGLE-Time model and EAGLE-Hybrid procedure while scaling training length to obtain complete test artifacts.
 - The first WikiTalk attempt used the official full stage sequence and per-dataset hyperparameters. Recovery is split into partial jobs because the scheduler killed the full run before any structure score cache was written.
 - WikiTalk structure recovery uses a consolidated negative-sample matrix instead of retaining one pickle file per batch. The sampled negatives and T-PPR scoring computation remain the official EAGLE procedure; this only changes the restart/cache representation.
-- For the next WikiTalk recovery, time-model training is capped at one epoch because earlier large-graph time-stage runs repeatedly exceeded the one-hour scheduler window. This keeps the official EAGLE-Time model, score-cache generation, and EAGLE-Hybrid combination procedure.
-- The next WikiTalk hybrid-only recovery reuses the validation-selected `yita=0.008` from the previous official sweep instead of repeating that sweep, matching the existing resume path used for Reddit.
+- For the WikiTalk recovery, time-model training was capped at one epoch because earlier large-graph time-stage runs repeatedly exceeded the one-hour scheduler window. This keeps the official EAGLE-Time model, score-cache generation, and EAGLE-Hybrid combination procedure.
+- The final WikiTalk hybrid-only recovery reused the validation-selected `yita=0.008` from the previous official sweep instead of repeating that sweep, matching the existing resume path used for Reddit.

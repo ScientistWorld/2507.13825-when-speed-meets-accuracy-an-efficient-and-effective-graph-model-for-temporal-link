@@ -41,5 +41,10 @@
 - Time-only WikiTalk test metrics were AP 59.93, MRR 74.92, and HR@10 84.77.
 - Hybrid validation selected `yita=0.008`; the job timed out during hybrid test at batch 3,675 of 5,875, so the next job runs hybrid only with that selected weight.
 
+### [2026-06-13 13:30] - near_complete
+- WikiTalk EAGLE-Hybrid completed the full paper-scale 99-negative test pass and wrote `wikitalk_link_prediction` to `scoring/scores.json`.
+- Final WikiTalk hybrid metrics were AP 66.12, MRR 75.19, and HR@10 89.43, compared with the paper's AP 67.34, MRR 79.15, and HR@10 90.28.
+- `python validate.py --compare` passes with all seven target datasets scored.
+
 ## Stop Justification
-- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, has completed structure/time artifacts and is staged for final hybrid-test recovery.
+- Completed all seven main link-prediction targets in `scoring/TARGETS.md` with the paper's EAGLE-Hybrid method and validated score artifacts. The workspace is marked `near_complete` rather than `full` because additional paper rows, including all external baselines and component-only variants, were not exhaustively rerun.
