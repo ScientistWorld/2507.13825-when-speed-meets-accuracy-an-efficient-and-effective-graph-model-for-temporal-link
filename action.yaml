@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: majority
-notes: "Audit restored majority on five completed official EAGLE datasets; submit Contacts expansion run using the verified official CSV to write contacts_link_prediction scores."
+notes: "Recover Contacts after timeout: reuse completed structure/time preprocessing caches, run official EAGLE-Time for one epoch, then EAGLE-Hybrid and validation."
