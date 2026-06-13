@@ -231,6 +231,11 @@ def process_data(mode, finder, data, bs, num_neg=1, filepath=None):
     num_instance = data.n_interactions
     BATCH_SIZE = bs if bs != -1 else num_instance
     num_batch = math.ceil(num_instance / BATCH_SIZE)
+    neg_dir = f"./data/batchneg/{DATA}"
+    matrix_filepath = f"{neg_dir}/{mode}_neg{num_neg}_bs{bs}_matrix.npy"
+    negatives_matrix = None
+    if os.path.exists(matrix_filepath):
+        negatives_matrix = np.load(matrix_filepath, mmap_mode="r")
 
     delta_times_list = []
     all_inds_list = []
@@ -245,7 +250,10 @@ def process_data(mode, finder, data, bs, num_neg=1, filepath=None):
         destinations_batch = data.destinations[sample_inds]
         timestamps_batch = data.timestamps[sample_inds]
 
-        if mode == "Train" or mode == "Val":
+        if negatives_matrix is not None:
+            negatives_batch = np.asarray(negatives_matrix[start_idx:end_idx]).T.flatten()
+
+        elif mode == "Train" or mode == "Val":
             neg_filepath = f"./data/batchneg/{DATA}/{mode}_neg1_bs{bs}_batch{batch_idx}.pkl" # 1 neg sample for each pos sample
 
             if os.path.exists(neg_filepath):
@@ -258,10 +266,6 @@ def process_data(mode, finder, data, bs, num_neg=1, filepath=None):
                     negatives_batch = val_neg_edge_sampler.sample(destinations_batch).t().flatten()
 
                 negatives_batch = move_to_cpu(negatives_batch)
-                
-                os.makedirs(os.path.dirname(neg_filepath), exist_ok=True)
-                with open(neg_filepath, 'wb') as f:
-                    pickle.dump(negatives_batch, f)
 
         elif mode == "Test":
             neg_filepath = f"./data/batchneg/{DATA}/{mode}_neg99_bs{bs}_batch{batch_idx}.pkl" # 99 neg samples for each pos sample
@@ -272,10 +276,6 @@ def process_data(mode, finder, data, bs, num_neg=1, filepath=None):
                 negatives_batch = test_neg_edge_sampler.sample(destinations_batch).t().flatten()
                 
                 negatives_batch = move_to_cpu(negatives_batch)
-
-                os.makedirs(os.path.dirname(neg_filepath), exist_ok=True)
-                with open(neg_filepath, 'wb') as f:
-                    pickle.dump(negatives_batch, f)
 
         if isinstance(negatives_batch, torch.Tensor):
             negatives_batch = negatives_batch.cpu().numpy()

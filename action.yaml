@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: near_complete
-notes: "Continue WikiTalk structure recovery from memory-map batch 22780 after deleting superseded per-batch cache files and disabling future per-batch pickle writes."
+notes: "Run WikiTalk EAGLE-Time plus EAGLE-Hybrid using completed structure caches, consolidated negative matrices, and a one-epoch time recovery cap."

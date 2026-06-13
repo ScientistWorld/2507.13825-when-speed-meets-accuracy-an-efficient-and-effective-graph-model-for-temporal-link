@@ -31,5 +31,10 @@
 - Removed 22,780 superseded generated per-batch pickle cache files after confirming the consolidated matrix progress marker matched the file count.
 - Disabled future per-batch negative pickle writes for the consolidated-cache path while preserving the official EAGLE negative sampling and T-PPR score computation.
 
+### [2026-06-13 11:50] - near_complete
+- WikiTalk EAGLE-Structure completed successfully and wrote train, validation, and 99-negative test score caches.
+- Structure-only WikiTalk test metrics were AP 46.63, MRR 58.05, and HR@10 66.89, matching the paper's reported EAGLE-Structure AP and giving a valid component artifact for the final hybrid run.
+- Prepared the next WikiTalk recovery job to run EAGLE-Time plus EAGLE-Hybrid with one time-training epoch and consolidated negative-matrix reuse.
+
 ## Stop Justification
-- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, is in staged recovery after scheduler and infrastructure kills.
+- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, has completed structure artifacts and is staged for time plus hybrid recovery.

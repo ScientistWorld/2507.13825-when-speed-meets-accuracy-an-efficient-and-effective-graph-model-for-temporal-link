@@ -13,7 +13,7 @@ set -euo pipefail
 
 cd /home/user
 
-# Resume the WikiTalk structure stage from the restartable memory-mapped
-# negative cache. Evaluation is skipped because hybrid outputs do not exist
-# until structure and time caches are both present.
-EAGLE_STAGES=structure EAGLE_SKIP_EVAL=1 bash scripts/method.sh wikitalk
+# Reuse the completed WikiTalk structure caches and run the official EAGLE-Time
+# model plus EAGLE-Hybrid combination. The one-epoch cap mirrors the large-graph
+# recovery runs used when full time training exceeds the scheduler window.
+EAGLE_STAGES=time,hybrid EAGLE_MAX_EPOCHS=1 bash scripts/method.sh wikitalk
