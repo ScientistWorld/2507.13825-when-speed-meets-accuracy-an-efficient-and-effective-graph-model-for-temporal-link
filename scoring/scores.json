@@ -54,6 +54,17 @@
           "infer_peak_mem_mb": 5369.595703125
         }
       }
+    },
+    "contacts_link_prediction": {
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 56.940000000000005,
+          "mrr": 78.77,
+          "hr_at_10": 98.11,
+          "train_peak_mem_mb": 14709.85009765625,
+          "infer_peak_mem_mb": 17341.46484375
+        }
+      }
     }
   }
 }
