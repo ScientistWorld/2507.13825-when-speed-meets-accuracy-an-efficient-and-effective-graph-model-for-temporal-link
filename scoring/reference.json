@@ -56,7 +56,7 @@
     },
     "reddit_link_prediction": {
       "description": "Temporal link prediction on Reddit with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.2,
+      "weight": 0.16,
       "primary_metric": "ap",
       "metrics": {
         "ap": {"higher_is_better": true, "coefficient": 1.0},
@@ -100,7 +100,7 @@
     },
     "lastfm_link_prediction": {
       "description": "Temporal link prediction on LastFM with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.2,
+      "weight": 0.16,
       "primary_metric": "ap",
       "metrics": {
         "ap": {"higher_is_better": true, "coefficient": 1.0},
@@ -150,7 +150,7 @@
     },
     "askubuntu_link_prediction": {
       "description": "Temporal link prediction on AskUbuntu with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.2,
+      "weight": 0.16,
       "primary_metric": "ap",
       "metrics": {
         "ap": {"higher_is_better": true, "coefficient": 1.0},
@@ -200,7 +200,7 @@
     },
     "superuser_link_prediction": {
       "description": "Temporal link prediction on SuperUser with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
-      "weight": 0.2,
+      "weight": 0.16,
       "primary_metric": "ap",
       "metrics": {
         "ap": {"higher_is_better": true, "coefficient": 1.0},
@@ -245,6 +245,60 @@
           "ap": 69.47,
           "mrr": 78.85,
           "hr_at_10": 87.17
+        }
+      }
+    },
+    "contacts_link_prediction": {
+      "description": "Temporal link prediction on Contacts with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
+      "weight": 0.16,
+      "primary_metric": "ap",
+      "metrics": {
+        "ap": {"higher_is_better": true, "coefficient": 1.0},
+        "mrr": {"higher_is_better": true, "coefficient": 0.5},
+        "hr_at_10": {"higher_is_better": true, "coefficient": 0.25},
+        "train_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2},
+        "infer_peak_mem_mb": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "TGAT": {
+          "type": "baseline",
+          "ap": 42.30,
+          "mrr": 68.19,
+          "hr_at_10": 96.28,
+          "train_peak_mem_mb": 7056,
+          "infer_peak_mem_mb": 7928
+        },
+        "Zebra": {
+          "type": "baseline",
+          "ap": 44.95,
+          "mrr": 70.07,
+          "hr_at_10": 95.89,
+          "train_peak_mem_mb": 1336,
+          "infer_peak_mem_mb": 2050
+        },
+        "EAGLE_Time": {
+          "type": "proposed",
+          "ap": 14.61,
+          "mrr": 60.70,
+          "hr_at_10": 78.24,
+          "train_peak_mem_mb": 4223,
+          "infer_peak_mem_mb": 5012
+        },
+        "EAGLE_Structure": {
+          "type": "proposed",
+          "ap": 54.20,
+          "mrr": 78.51,
+          "hr_at_10": 98.18,
+          "train_peak_mem_mb": 675,
+          "infer_peak_mem_mb": 1103
+        },
+        "EAGLE_Hybrid": {
+          "type": "proposed",
+          "ap": 54.24,
+          "mrr": 78.59,
+          "hr_at_10": 98.25,
+          "train_peak_mem_mb": 4223,
+          "infer_peak_mem_mb": 5012
         }
       }
     }

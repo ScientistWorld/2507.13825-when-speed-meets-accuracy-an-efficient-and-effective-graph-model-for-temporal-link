@@ -16,6 +16,7 @@
 - The AskUbuntu expansion run completed the official EAGLE-Structure, EAGLE-Time, and EAGLE-Hybrid pipeline with validation-selected `yita=0.01`.
 - The SuperUser official CSV has been verified and downloaded.
 - The SuperUser expansion run completed the official EAGLE-Structure stage and a one-epoch EAGLE-Time plus EAGLE-Hybrid recovery, writing `superuser_link_prediction` to `scores.json`.
+- The Contacts official CSV has been verified and downloaded, and the workspace is prepared to submit the Contacts main-table run.
 
 ## Results
 
@@ -72,7 +73,7 @@ SuperUser is a scaled expansion result. Full time-model training was orphaned tw
 ## Remaining
 
 - Additional datasets from the paper remain for higher milestones: Contacts and Wikitalk.
-- Higher milestones would require running Contacts and Wikitalk and, ideally, a longer SuperUser time training run on a scheduler window that can complete it.
+- The next submitted job targets Contacts. If it completes, the remaining main link-prediction dataset will be Wikitalk, plus an optional longer SuperUser time training run on a scheduler window that can complete it.
 
 ## Issues
 
@@ -88,6 +89,7 @@ SuperUser is a scaled expansion result. Full time-model training was orphaned tw
 - The first SuperUser expansion job was orphaned by the scheduler after completing structure and reaching epoch 29 of time training.
 - The second SuperUser job reran time plus hybrid but was also orphaned after epoch 2. The next job keeps the official EAGLE computation but caps the SuperUser time model to one epoch so test score caches and hybrid scores can be produced within the scheduler window.
 - The capped SuperUser recovery completed successfully, wrote `superuser_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
+- The Contacts CSV was fetched from the official EAGLE Google Drive file id `1A7ovcQSekz44IDjV6qjIOH2gjvgYIozY` and verified by reading the CSV header.
 
 ## Deviations from Paper
 

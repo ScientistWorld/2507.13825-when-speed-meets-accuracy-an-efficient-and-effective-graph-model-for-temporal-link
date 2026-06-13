@@ -2,7 +2,7 @@
 
 ## Data
 
-Use the provided Wikipedia temporal interaction dataset and the same chronological 70/15/15 train/validation/test split. Do not add external graph data or use test interactions during training or validation.
+Use the provided temporal interaction datasets and the same chronological 70/15/15 train/validation/test split. Do not add external graph data or use test interactions during training or validation.
 
 ## Evaluation
 
@@ -14,7 +14,7 @@ Report peak training and inference memory. A higher-accuracy submission that sub
 
 ## Compliance Checklist
 
-- [ ] Uses the provided Wikipedia data only.
+- [ ] Uses the provided benchmark data only.
 - [ ] Uses the fixed chronological split.
 - [ ] Evaluates with 99 negatives per positive test edge.
 - [ ] Writes compatible outputs for `scripts/evaluate.sh`.

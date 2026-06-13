@@ -9,14 +9,14 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.180 GB for the Wikipedia, Reddit, LastFM, AskUbuntu, and SuperUser link-prediction CSVs.
-# Estimated disk usage after extraction: 0.180 GB.
+# Estimated total download size: 0.264 GB for the Wikipedia, Reddit, LastFM, AskUbuntu, SuperUser, and Contacts link-prediction CSVs.
+# Estimated disk usage after extraction: 0.264 GB.
 
 set -euo pipefail
 
 cd /home/user
 
-mkdir -p data/downloads/wikipedia data/downloads/reddit data/downloads/lastfm data/downloads/askubuntu data/downloads/superuser
+mkdir -p data/downloads/wikipedia data/downloads/reddit data/downloads/lastfm data/downloads/askubuntu data/downloads/superuser data/downloads/Contacts
 
 # Official EAGLE Google Drive folder:
 # https://drive.google.com/drive/folders/1pV3sKQyK-N5wvinwo6l7DuM26-hPBTPO
@@ -48,4 +48,10 @@ fi
 if [ ! -s data/downloads/superuser/ml_superuser.csv ]; then
   curl -L "https://drive.google.com/uc?id=11W6qWPlgxIRwcGVv3a0jIEF3x0NhfJgj" \
     -o data/downloads/superuser/ml_superuser.csv
+fi
+
+# Verified file: Contacts/ml_Contacts.csv, id 1A7ovcQSekz44IDjV6qjIOH2gjvgYIozY.
+if [ ! -s data/downloads/Contacts/ml_Contacts.csv ]; then
+  curl -L "https://drive.google.com/uc?id=1A7ovcQSekz44IDjV6qjIOH2gjvgYIozY" \
+    -o data/downloads/Contacts/ml_Contacts.csv
 fi

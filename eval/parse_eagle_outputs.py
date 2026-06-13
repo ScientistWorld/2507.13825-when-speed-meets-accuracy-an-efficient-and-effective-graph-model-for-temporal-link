@@ -45,7 +45,8 @@ def main() -> None:
     ap, mrr, hr10 = parse_last_match(HYBRID_RE, hybrid_log.read_text(), "hybrid metrics")
     mem_train, mem_infer = parse_last_match(MEM_RE, time_log.read_text(), "memory metrics")
 
-    experiment = f"{args.dataset}_link_prediction"
+    dataset_key = {"Contacts": "contacts"}.get(args.dataset, args.dataset)
+    experiment = f"{dataset_key}_link_prediction"
     if args.scores.exists():
         scores = json.loads(args.scores.read_text())
     else:
