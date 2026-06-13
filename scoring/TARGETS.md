@@ -11,3 +11,15 @@ Secondary metrics: `mrr` and `hr_at_10` (higher is better).
 Constraint metrics: `train_peak_mem_mb` and `infer_peak_mem_mb` (lower is better). These prevent improvements that discard the paper's efficiency requirement.
 
 Run with `bash scripts/reproduce.sh` or evaluate existing artifacts with `bash scripts/evaluate.sh wikipedia`.
+
+## Expansion: reddit_link_prediction
+
+Tests temporal link prediction on the Reddit dynamic graph under the same chronological split and negative-sampling protocol.
+
+Primary metric: `ap` (higher is better).
+
+Secondary metrics: `mrr` and `hr_at_10` (higher is better).
+
+Constraint metrics: `train_peak_mem_mb` and `infer_peak_mem_mb` when reproduced. The paper reports Reddit effectiveness in Table 3 but not Reddit memory in Table 4.
+
+Run with `bash scripts/method.sh reddit` or evaluate existing artifacts with `bash scripts/evaluate.sh reddit`.

@@ -24,15 +24,17 @@ These results support the paper's core claim on one main benchmark: combining te
 
 ## Remaining
 
-- Submit a CPU-only verification job to confirm the fixed evaluator succeeds cleanly under the scheduler.
-- Additional datasets from the paper remain for higher milestones.
+- Run Reddit as an additional link-prediction dataset to move beyond the minimum core claim.
+- Additional datasets from the paper remain for higher milestones after Reddit.
 
 ## Issues
 
 - The official dataset is Google Drive hosted. The core Wikipedia file was verified and downloaded with `gdown`.
 - A pre-existing `README.md` modification causes `git diff --check` to fail with an unsupported file type message; it is unrelated and not included in this work.
 - The first GPU job completed the method but exited with code 1 because the evaluator parsed a trailing sentence period as part of `memory_test`. The parser now uses a stricter numeric regex, and `python validate.py --compare` passes locally.
+- A CPU-only verification job reran `scripts/evaluate.sh wikipedia` and `python validate.py --compare` successfully under the scheduler.
 
 ## Deviations from Paper
 
 - The first reproduction targets one main dataset, Wikipedia, rather than all seven link-prediction datasets. The algorithm, split, negative sampling count, and hyperparameters follow the paper's official implementation for this dataset.
+- The next expansion targets Reddit using the paper's official preprocessed CSV and official per-dataset hyperparameters. The paper reports Reddit effectiveness but not Reddit memory in Table 4; reproduced memory will still be measured from the run artifacts.

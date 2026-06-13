@@ -28,6 +28,8 @@
 ## Data
 - [x] Verified official Wikipedia CSV URL
 - [x] Downloaded `data/downloads/wikipedia/ml_wikipedia.csv`
+- [x] Verified official Reddit CSV URL
+- [x] Downloaded `data/downloads/reddit/ml_reddit.csv`
 
 ## Milestones
 - [x] `method_runs`

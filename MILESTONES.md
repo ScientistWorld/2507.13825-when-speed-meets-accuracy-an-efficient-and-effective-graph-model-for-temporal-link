@@ -18,5 +18,10 @@
 - Measured peak memory at 610.91 MB training and 1929.07 MB inference, below the paper's reported memory constraints.
 - `python validate.py --compare` passes.
 
+### [2026-06-13 02:49] - core_claim
+- Verified the evaluator and score comparison in a CPU-only scheduler job with exit code 0.
+- Added the official Reddit preprocessed CSV and reference targets for an expansion run.
+- Updated the method wrapper to use the official per-dataset hyperparameter files.
+
 ## Stop Justification
-- Not stopped. A CPU-only verification job is being submitted to confirm the fixed evaluator exits cleanly under the scheduler.
+- Not stopped. A GPU job is being submitted for the Reddit expansion experiment.

@@ -3,3 +3,7 @@
 ## wikipedia_link_prediction
 
 Tests whether a method ranks future observed Wikipedia interactions above sampled negative destinations under the paper's main chronological link-prediction protocol. It also records peak memory usage during training and inference so the accuracy result cannot be improved by ignoring the efficiency side of the claim.
+
+## reddit_link_prediction
+
+Tests whether a method ranks future observed Reddit interactions above sampled negative destinations under the same chronological link-prediction protocol. This adds a larger and more active interaction graph, so a method must generalize beyond the single Wikipedia setting.

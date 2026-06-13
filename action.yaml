@@ -1,5 +1,5 @@
 action: submit
-gpus: 0
-test: true
+gpus: 1
+test: false
 milestone: core_claim
-notes: "Verify the fixed evaluator and score comparison cleanly from the completed EAGLE Wikipedia artifacts."
+notes: "Run the official EAGLE pipeline on Reddit with the verified preprocessed CSV and per-dataset hyperparameters to expand beyond the core Wikipedia reproduction."
