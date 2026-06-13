@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim_plus
-notes: "Reproduced EAGLE core link-prediction claim on Wikipedia and Reddit with the official algorithm and passing validation; environment is packaged for reuse."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""
