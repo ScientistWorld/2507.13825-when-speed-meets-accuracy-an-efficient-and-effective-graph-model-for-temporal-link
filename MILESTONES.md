@@ -47,4 +47,4 @@
 - `python validate.py --compare` passes with all seven target datasets scored.
 
 ## Stop Justification
-- Completed all seven main link-prediction targets in `scoring/TARGETS.md` with the paper's EAGLE-Hybrid method and validated score artifacts. The workspace is marked `near_complete` rather than `full` because additional paper rows, including all external baselines and component-only variants, were not exhaustively rerun.
+- Completed at milestone `near_complete`.
