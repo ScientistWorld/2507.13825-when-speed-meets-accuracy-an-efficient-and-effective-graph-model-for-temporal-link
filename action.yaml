@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: near_complete
-notes: "Final verification passed; docs are method-agnostic, downloads verified, evaluators reusable, and validation passes."
+notes: "Final validation passed: all seven main EAGLE link-prediction targets are scored, evaluator separation checks pass, and the remaining dirty root device artifacts are documented as external mount artifacts."
