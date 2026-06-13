@@ -32,6 +32,17 @@
           "infer_peak_mem_mb": 7127.58740234375
         }
       }
+    },
+    "askubuntu_link_prediction": {
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 65.45,
+          "mrr": 74.02,
+          "hr_at_10": 88.44,
+          "train_peak_mem_mb": 1775.40087890625,
+          "infer_peak_mem_mb": 4243.099609375
+        }
+      }
     }
   }
 }
