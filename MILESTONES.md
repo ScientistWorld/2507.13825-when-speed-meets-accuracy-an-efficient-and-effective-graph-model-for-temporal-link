@@ -12,3 +12,9 @@
 - Completed the official EAGLE-Hybrid LastFM expansion run.
 - `python validate.py --compare` passes with Wikipedia, Reddit, and LastFM reproduced scores.
 - Added verified AskUbuntu data and benchmark metadata for a fourth official dataset run.
+
+### [2026-06-13 06:18] - core_claim_plus
+- Completed the official EAGLE-Hybrid AskUbuntu expansion run.
+- `python validate.py --compare` passes with Wikipedia, Reddit, LastFM, and AskUbuntu reproduced scores.
+- AskUbuntu is documented as a mixed result because EAGLE-Time is close to the paper while EAGLE-Hybrid AP is lower than reported.
+- Added verified SuperUser data and benchmark metadata for another official dataset run.

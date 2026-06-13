@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "LastFM completed and validated; extending the official EAGLE reproduction to AskUbuntu with one GPU."
+notes: "AskUbuntu completed with mixed hybrid AP; extending the official EAGLE reproduction to SuperUser with one GPU."

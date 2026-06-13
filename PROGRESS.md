@@ -13,6 +13,8 @@
 - The final Reddit EAGLE-Hybrid test completed after vectorizing the official score-mixing implementation.
 - The LastFM expansion run completed the official EAGLE-Structure, EAGLE-Time, and EAGLE-Hybrid pipeline with validation-selected `yita=1e-6`.
 - The AskUbuntu official CSV has been verified and downloaded for the next expansion run.
+- The AskUbuntu expansion run completed the official EAGLE-Structure, EAGLE-Time, and EAGLE-Hybrid pipeline with validation-selected `yita=0.01`.
+- The SuperUser official CSV has been verified and downloaded for the next expansion run.
 
 ## Results
 
@@ -46,10 +48,20 @@ The reproduced LastFM EAGLE-Hybrid run achieved:
 
 The LastFM AP closely matches the paper and remains well above the reported TGAT, TGN, and Zebra baselines. MRR and HR@10 are lower than the paper but still support the structural-strength component of the claim on an additional official dataset.
 
+The reproduced AskUbuntu EAGLE-Hybrid run achieved:
+
+- AP: 65.45, compared with the paper's 72.80.
+- MRR: 74.02, compared with the paper's 79.82.
+- HR@10: 88.44, compared with the paper's 87.72.
+- Peak training memory: 1775.40 MB. The paper did not report AskUbuntu memory in Table 4.
+- Peak inference memory: 4243.10 MB. The paper did not report AskUbuntu memory in Table 4.
+
+AskUbuntu is a mixed result: the official EAGLE-Time component reached 72.25 AP, close to the paper's 72.58, but the validation-selected hybrid score dropped test AP to 65.45 while improving HR@10. This result is kept in `scores.json` as the actual reproduced hybrid output rather than substituted with a component score.
+
 ## Remaining
 
-- Additional datasets from the paper remain for higher milestones: Contacts, Superuser, and Wikitalk.
-- AskUbuntu has been added to the benchmark definition and downloaded from the official EAGLE Drive file. A GPU job is being submitted to run the official EAGLE pipeline on it.
+- Additional datasets from the paper remain for higher milestones: Contacts and Wikitalk.
+- SuperUser has been added to the benchmark definition and downloaded from the official EAGLE Drive file. A GPU job is being submitted to run the official EAGLE pipeline on it.
 
 ## Issues
 
@@ -61,10 +73,11 @@ The LastFM AP closely matches the paper and remains well above the reported TGAT
 - The first resume attempt still hit the one-hour timeout inside the Reddit hybrid test. The hybrid group-average delta computation has been vectorized from a Python group loop into tensor scatter operations with the same scoring formula, and test progress logging was added.
 - The vectorized Reddit retry completed successfully under the scheduler, wrote `reddit_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The LastFM expansion job completed successfully under the scheduler, wrote `lastfm_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
+- The AskUbuntu expansion job completed successfully under the scheduler, wrote `askubuntu_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 
 ## Deviations from Paper
 
 - The first reproduction targets one main dataset, Wikipedia, rather than all seven link-prediction datasets. The algorithm, split, negative sampling count, and hyperparameters follow the paper's official implementation for this dataset.
-- The expansions target Reddit, LastFM, and AskUbuntu using the paper's official preprocessed CSVs and official per-dataset hyperparameters. The paper reports their effectiveness but not their memory in Table 4; reproduced memory is still measured from the run artifacts.
+- The expansions target Reddit, LastFM, AskUbuntu, and SuperUser using the paper's official preprocessed CSVs and official per-dataset hyperparameters. The paper reports their effectiveness but not their memory in Table 4; reproduced memory is still measured from the run artifacts.
 - For the Reddit retry only, the hybrid stage uses `yita=1e-5` selected by the prior official validation search instead of repeating the same validation sweep. The standard end-to-end script still performs validation search by default.
 - The hybrid implementation was vectorized for feasibility on Reddit, but the computation is the same paper method: combine cached structural scores and temporal scores with the validated hybrid weighting formula.

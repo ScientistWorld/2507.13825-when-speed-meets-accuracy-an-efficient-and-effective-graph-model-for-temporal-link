@@ -13,5 +13,5 @@ set -euo pipefail
 
 cd /home/user
 
-bash scripts/method.sh askubuntu
+bash scripts/method.sh superuser
 python validate.py --compare

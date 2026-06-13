@@ -15,3 +15,7 @@ Tests whether a method ranks future user-song interactions in LastFM above sampl
 ## askubuntu_link_prediction
 
 Tests whether a method ranks future AskUbuntu interactions above sampled negative destinations under the paper's chronological protocol. This dataset stresses a question-answer community graph where recent interaction patterns are especially important in the paper's reported results.
+
+## superuser_link_prediction
+
+Tests whether a method ranks future SuperUser interactions above sampled negative destinations under the paper's chronological protocol. This dataset adds another question-answer community graph with different scale and temporal dynamics from AskUbuntu.
