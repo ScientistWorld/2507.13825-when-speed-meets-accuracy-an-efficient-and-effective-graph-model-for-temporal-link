@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -33,5 +33,10 @@
 - Vectorized the hybrid test's group-average time-delta computation while preserving the paper's score combination formula.
 - Kept the retry focused on cached Reddit hybrid scoring and evaluation.
 
+### [2026-06-13 05:28] - core_claim_plus
+- Completed the official EAGLE-Hybrid test on Reddit using cached official EAGLE-Structure and EAGLE-Time scores and the previously validated `yita=1e-5`.
+- Reproduced Reddit at 76.32 AP, 85.49 MRR, and 93.79 HR@10, close to the paper's 78.09 AP, 86.15 MRR, and 94.25 HR@10.
+- `scoring/scores.json` now contains both Wikipedia and Reddit link-prediction experiments, and `python validate.py --compare` passes.
+
 ## Stop Justification
-- Not stopped. A GPU job is being submitted for the Reddit expansion experiment.
+- Stopping at `core_claim_plus`: the paper's core claim has been reproduced on two official datasets with the actual EAGLE algorithm, reusable scripts, packaged environment files, and passing validation. Remaining datasets are straightforward extensions but would require additional download/run iterations.

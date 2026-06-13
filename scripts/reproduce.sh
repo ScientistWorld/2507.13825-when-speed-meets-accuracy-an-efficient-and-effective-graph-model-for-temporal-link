@@ -20,3 +20,5 @@ cd /home/user
 
 bash scripts/download.sh
 bash scripts/method.sh wikipedia
+bash scripts/method.sh reddit
+python validate.py --compare

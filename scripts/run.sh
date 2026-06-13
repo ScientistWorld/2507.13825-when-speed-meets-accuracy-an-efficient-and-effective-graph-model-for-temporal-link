@@ -13,7 +13,4 @@ set -euo pipefail
 
 cd /home/user
 
-export EAGLE_STAGES=hybrid
-export EAGLE_HYBRID_YITA=1e-5
-bash scripts/method.sh reddit
-python validate.py --compare
+bash scripts/reproduce.sh
