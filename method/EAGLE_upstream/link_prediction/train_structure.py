@@ -88,7 +88,7 @@ def cal_tppr_stats(mode, tppr_finder, data, neg_edge_sampler, filepath, DATA, bs
     BATCH_SIZE = bs if bs != -1 else num_instance
     num_batch = math.ceil(num_instance / BATCH_SIZE)
 
-    negatives_all = None
+    negative_batches = []
     torch.cuda.reset_max_memory_allocated()
 
     for batch_idx in tqdm(range(0, num_batch)):
@@ -113,16 +113,11 @@ def cal_tppr_stats(mode, tppr_finder, data, neg_edge_sampler, filepath, DATA, bs
             with open(neg_filepath, "wb") as f:
                 pickle.dump(negatives_batch, f)
         
-        if negatives_all is None:
-            negatives_all = negatives_batch
-        else:
-            negatives_all = torch.cat((negatives_all, negatives_batch), dim=0)
+        if isinstance(negatives_batch, torch.Tensor):
+            negatives_batch = negatives_batch.cpu().numpy()
+        negative_batches.append(np.asarray(negatives_batch, dtype=np.int32))
 
-
-    negatives_all = negatives_all.t().flatten() # arr[dst(1)_neg1, dst(2)_neg1, ..., dst(n_edge)_neg1, dst(1)_neg2, ...]
-    
-    if isinstance(negatives_all, torch.Tensor):
-        negatives_all = negatives_all.cpu().numpy()
+    negatives_all = np.concatenate(negative_batches, axis=0).T.reshape(-1)
 
     source_nodes = np.concatenate(
         [sources_all, destinations_all, negatives_all], dtype=np.int32

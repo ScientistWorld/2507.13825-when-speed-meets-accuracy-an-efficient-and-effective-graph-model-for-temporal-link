@@ -17,5 +17,10 @@
 - Contacts recovery completed successfully and wrote `contacts_link_prediction` to `scoring/scores.json`.
 - Reproduced six of seven main temporal link-prediction datasets and added the verified WikiTalk dataset/reference entry for the final expansion run.
 
+### [2026-06-13 10:35] - near_complete
+- The first WikiTalk run was killed by the scheduler during EAGLE-Structure negative-cache generation, before score files were written.
+- Patched the official structure implementation to concatenate cached negative batches once instead of repeatedly concatenating the growing tensor, preserving the same EAGLE computation while avoiding the large memory/time blow-up.
+- Prepared a WikiTalk structure-only recovery job that reuses the 15,419 cached train-negative batches from the failed attempt.
+
 ## Stop Justification
-- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, is staged for the next submitted job.
+- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, is in staged recovery after a scheduler kill.

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: near_complete
-notes: "Run the final main-table benchmark, WikiTalk, using official EAGLE structure, time, and hybrid stages with verified data already downloaded."
+notes: "Recover WikiTalk structure score generation after scheduler kill, reusing cached negative batches and patched single-concat memory handling."

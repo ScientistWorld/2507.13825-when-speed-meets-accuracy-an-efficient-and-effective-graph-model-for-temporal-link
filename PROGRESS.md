@@ -22,6 +22,8 @@
 - The first Contacts job completed EAGLE-Structure and cached the large time preprocessing artifacts, then timed out during EAGLE-Time epoch 38 before writing test time scores or hybrid results.
 - The Contacts recovery completed official EAGLE-Time test score generation and EAGLE-Hybrid, writing `contacts_link_prediction` to `scores.json`.
 - The WikiTalk official CSV has been verified and downloaded from the paper's Google Drive folder, and `scoring/reference.json` now includes the final main-table benchmark.
+- The first WikiTalk run was killed during EAGLE-Structure negative-cache generation after writing 15,419 of 27,416 train-negative batch files. No structure or time score files were written.
+- EAGLE-Structure now accumulates negative batches in a list and concatenates once after the loop. This preserves the official negative sampling and T-PPR computation but removes the repeated growing tensor concatenation that made WikiTalk recovery impractical.
 
 ## Results
 
@@ -88,7 +90,7 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 ## Remaining
 
 - The remaining main link-prediction dataset is WikiTalk.
-- The next submitted job targets WikiTalk with the official structure, time, and hybrid EAGLE stages. If it completes, the workspace will cover all seven main temporal link-prediction datasets.
+- The next submitted job targets WikiTalk EAGLE-Structure only, reusing the partial negative cache. After structure score files exist, a follow-up job should run EAGLE-Time and EAGLE-Hybrid.
 
 ## Issues
 
@@ -109,6 +111,7 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - The first Contacts expansion job was killed by the scheduler timeout during EAGLE-Time training. Since the structure score cache and 13 GB test-time preprocessing cache were successfully written, the next job reuses those caches and caps Contacts time training to one epoch so the official test-score and hybrid stages can complete within the scheduler window.
 - The capped Contacts recovery completed successfully, wrote `contacts_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The WikiTalk CSV was fetched from the official EAGLE Google Drive folder id `1yqO4_XbqIQXxsur3vvNErWUDa5ysGrFv`, file id `1Hew5QiV1o5-bguT-8eWVi3e7LCfFDlUM`, using Google Drive's confirmation endpoint and verified by reading the CSV header.
+- The first WikiTalk job was killed by the scheduler while it was still making progress in `train_structure.py`; stderr reported an orphaned Ray actor and stdout showed progress at 15,419/27,416 train batches.
 
 ## Deviations from Paper
 
@@ -118,4 +121,4 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - The hybrid implementation was vectorized for feasibility on Reddit, but the computation is the same paper method: combine cached structural scores and temporal scores with the validated hybrid weighting formula.
 - For the SuperUser expansion only, time-model training is capped at one epoch because full training repeatedly exceeded the one-hour scheduler window. This scales training length but keeps the official EAGLE-Time model, score-cache generation, and EAGLE-Hybrid combination procedure.
 - For the Contacts recovery only, time-model training is capped at one epoch after the full run timed out at epoch 38. This keeps the official EAGLE-Time model and EAGLE-Hybrid procedure while scaling training length to obtain complete test artifacts.
-- The next WikiTalk run uses the official full stage sequence and per-dataset hyperparameters; no scale-down is planned before attempting the run.
+- The first WikiTalk attempt used the official full stage sequence and per-dataset hyperparameters. Recovery is split into partial jobs because the scheduler killed the full run before any structure score cache was written.

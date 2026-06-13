@@ -10,6 +10,8 @@
 #   EAGLE_STAGES=structure,time,hybrid  Comma-separated official stages to run.
 #   EAGLE_HYBRID_YITA=<float>          Optional previously validated yita for
 #                                      resuming the hybrid test stage.
+#   EAGLE_SKIP_EVAL=1                  Skip final scoring for partial recovery
+#                                      jobs that do not produce hybrid outputs.
 
 set -euo pipefail
 
@@ -98,4 +100,6 @@ if [[ "${STAGES}" == *",hybrid,"* ]]; then
 fi
 
 cd /home/user
-bash scripts/evaluate.sh "${DATASET}" "outputs/eagle/${DATASET}" "EAGLE_Hybrid"
+if [ "${EAGLE_SKIP_EVAL:-0}" != "1" ]; then
+  bash scripts/evaluate.sh "${DATASET}" "outputs/eagle/${DATASET}" "EAGLE_Hybrid"
+fi
