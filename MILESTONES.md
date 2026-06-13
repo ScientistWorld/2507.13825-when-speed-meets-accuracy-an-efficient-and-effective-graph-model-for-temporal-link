@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: majority**
 
 ## Progress Log
 
@@ -26,3 +26,8 @@
 ### [2026-06-13 07:32] - core_claim_plus
 - The SuperUser recovery job was also orphaned during full time training after epoch 2.
 - Queued a scaled SuperUser recovery that preserves the official EAGLE method but caps time training to one epoch so the remaining test-cache and hybrid stages can complete.
+
+### [2026-06-13 07:59] - majority
+- Completed the capped official EAGLE-Time plus EAGLE-Hybrid SuperUser run and added `superuser_link_prediction` to `scores.json`.
+- `python validate.py --compare` passes with five official datasets scored: Wikipedia, Reddit, LastFM, AskUbuntu, and SuperUser.
+- SuperUser is documented as a scaled expansion because full time training repeatedly exceeded the scheduler window; the method computation and evaluation protocol remain the paper's.

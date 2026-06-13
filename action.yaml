@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim_plus
-notes: "Full SuperUser time training was orphaned twice under the one-hour scheduler window; retrying official time+hybrid with a one-epoch time cap."
+action: done
+milestone: majority
+notes: "Validated official EAGLE reproduction on five datasets. SuperUser is a documented one-epoch time-model expansion after full training exceeded the scheduler window."

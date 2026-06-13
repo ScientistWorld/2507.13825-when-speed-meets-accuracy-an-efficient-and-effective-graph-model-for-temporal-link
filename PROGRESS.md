@@ -14,8 +14,8 @@
 - The LastFM expansion run completed the official EAGLE-Structure, EAGLE-Time, and EAGLE-Hybrid pipeline with validation-selected `yita=1e-6`.
 - The AskUbuntu official CSV has been verified and downloaded for the next expansion run.
 - The AskUbuntu expansion run completed the official EAGLE-Structure, EAGLE-Time, and EAGLE-Hybrid pipeline with validation-selected `yita=0.01`.
-- The SuperUser official CSV has been verified and downloaded for the next expansion run.
-- The SuperUser structure stage completed on the official dataset; the follow-up job is resubmitting the remaining time and hybrid stages with a one-epoch time cap so it fits the scheduler window.
+- The SuperUser official CSV has been verified and downloaded.
+- The SuperUser expansion run completed the official EAGLE-Structure stage and a one-epoch EAGLE-Time plus EAGLE-Hybrid recovery, writing `superuser_link_prediction` to `scores.json`.
 
 ## Results
 
@@ -59,10 +59,20 @@ The reproduced AskUbuntu EAGLE-Hybrid run achieved:
 
 AskUbuntu is a mixed result: the official EAGLE-Time component reached 72.25 AP, close to the paper's 72.58, but the validation-selected hybrid score dropped test AP to 65.45 while improving HR@10. This result is kept in `scores.json` as the actual reproduced hybrid output rather than substituted with a component score.
 
+The reproduced SuperUser EAGLE-Hybrid run achieved:
+
+- AP: 60.88, compared with the paper's 69.47.
+- MRR: 70.65, compared with the paper's 78.85.
+- HR@10: 84.54, compared with the paper's 87.17.
+- Peak training memory: 2891.78 MB. The paper did not report SuperUser memory in Table 4.
+- Peak inference memory: 5369.60 MB. The paper did not report SuperUser memory in Table 4.
+
+SuperUser is a scaled expansion result. Full time-model training was orphaned twice by the scheduler, so the final run used one official EAGLE-Time epoch before producing test caches and running EAGLE-Hybrid. It is below the paper on AP and MRR but keeps HR@10 close and still uses the paper's computation rather than a surrogate.
+
 ## Remaining
 
 - Additional datasets from the paper remain for higher milestones: Contacts and Wikitalk.
-- SuperUser needs the capped time and hybrid stages to complete before it can be added to `scores.json`.
+- Higher milestones would require running Contacts and Wikitalk and, ideally, a longer SuperUser time training run on a scheduler window that can complete it.
 
 ## Issues
 
@@ -77,6 +87,7 @@ AskUbuntu is a mixed result: the official EAGLE-Time component reached 72.25 AP,
 - The AskUbuntu expansion job completed successfully under the scheduler, wrote `askubuntu_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The first SuperUser expansion job was orphaned by the scheduler after completing structure and reaching epoch 29 of time training.
 - The second SuperUser job reran time plus hybrid but was also orphaned after epoch 2. The next job keeps the official EAGLE computation but caps the SuperUser time model to one epoch so test score caches and hybrid scores can be produced within the scheduler window.
+- The capped SuperUser recovery completed successfully, wrote `superuser_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 
 ## Deviations from Paper
 
