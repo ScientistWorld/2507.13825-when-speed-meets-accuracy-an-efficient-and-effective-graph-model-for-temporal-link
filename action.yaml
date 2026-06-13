@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: near_complete
-notes: "Dataset-held-out split; 20 train metric values and 15 test metric values for EAGLE_Hybrid; AP means train 59.96 vs test 67.77, MRR 71.07 vs 77.11, HR@10 84.79 vs 89.25; memory constraints present, no nulls, no paper-agreement metrics."
+notes: "Hardened dataset download commands with curl failure/retry and size checks; tracked data/downloads placeholder for fresh clones."
