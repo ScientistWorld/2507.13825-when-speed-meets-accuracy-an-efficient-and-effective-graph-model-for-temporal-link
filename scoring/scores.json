@@ -65,6 +65,17 @@
           "infer_peak_mem_mb": 17341.46484375
         }
       }
+    },
+    "wikitalk_link_prediction": {
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 66.12,
+          "mrr": 75.19,
+          "hr_at_10": 89.42999999999999,
+          "train_peak_mem_mb": 9224.5751953125,
+          "infer_peak_mem_mb": 11664.44775390625
+        }
+      }
     }
   }
 }
