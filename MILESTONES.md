@@ -18,3 +18,7 @@
 - `python validate.py --compare` passes with Wikipedia, Reddit, LastFM, and AskUbuntu reproduced scores.
 - AskUbuntu is documented as a mixed result because EAGLE-Time is close to the paper while EAGLE-Hybrid AP is lower than reported.
 - Added verified SuperUser data and benchmark metadata for another official dataset run.
+
+### [2026-06-13 06:47] - core_claim_plus
+- The first SuperUser job completed the official structure stage but was orphaned during time training.
+- Queued a recovery job that reuses the SuperUser structure cache and runs the remaining official time and hybrid stages.

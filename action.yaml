@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "AskUbuntu completed with mixed hybrid AP; extending the official EAGLE reproduction to SuperUser with one GPU."
+notes: "SuperUser structure completed before the prior job was orphaned; retrying only the official time and hybrid stages with one GPU."

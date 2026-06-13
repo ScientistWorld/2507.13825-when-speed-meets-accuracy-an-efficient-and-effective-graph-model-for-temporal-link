@@ -15,6 +15,7 @@
 - The AskUbuntu official CSV has been verified and downloaded for the next expansion run.
 - The AskUbuntu expansion run completed the official EAGLE-Structure, EAGLE-Time, and EAGLE-Hybrid pipeline with validation-selected `yita=0.01`.
 - The SuperUser official CSV has been verified and downloaded for the next expansion run.
+- The SuperUser structure stage completed on the official dataset; the follow-up job is resubmitting only the remaining time and hybrid stages.
 
 ## Results
 
@@ -61,7 +62,7 @@ AskUbuntu is a mixed result: the official EAGLE-Time component reached 72.25 AP,
 ## Remaining
 
 - Additional datasets from the paper remain for higher milestones: Contacts and Wikitalk.
-- SuperUser has been added to the benchmark definition and downloaded from the official EAGLE Drive file. A GPU job is being submitted to run the official EAGLE pipeline on it.
+- SuperUser needs the time and hybrid stages to complete before it can be added to `scores.json`.
 
 ## Issues
 
@@ -74,6 +75,7 @@ AskUbuntu is a mixed result: the official EAGLE-Time component reached 72.25 AP,
 - The vectorized Reddit retry completed successfully under the scheduler, wrote `reddit_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The LastFM expansion job completed successfully under the scheduler, wrote `lastfm_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The AskUbuntu expansion job completed successfully under the scheduler, wrote `askubuntu_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
+- The first SuperUser expansion job was orphaned by the scheduler after completing structure and reaching epoch 29 of time training. The next job skips the already completed structure stage and reruns only time plus hybrid.
 
 ## Deviations from Paper
 

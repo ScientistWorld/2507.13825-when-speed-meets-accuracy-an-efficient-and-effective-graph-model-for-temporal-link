@@ -13,5 +13,8 @@ set -euo pipefail
 
 cd /home/user
 
-bash scripts/method.sh superuser
+# The previous SuperUser job completed the structure stage before the
+# scheduler orphaned it during time training. Reuse that structure cache and
+# rerun only the remaining official EAGLE stages.
+EAGLE_STAGES=time,hybrid bash scripts/method.sh superuser
 python validate.py --compare
