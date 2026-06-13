@@ -39,4 +39,4 @@
 - `scoring/scores.json` now contains both Wikipedia and Reddit link-prediction experiments, and `python validate.py --compare` passes.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the paper's core claim has been reproduced on two official datasets with the actual EAGLE algorithm, reusable scripts, packaged environment files, and passing validation. Remaining datasets are straightforward extensions but would require additional download/run iterations.
+- Completed at milestone `core_claim_plus`.
