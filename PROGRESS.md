@@ -15,7 +15,7 @@
 - The AskUbuntu official CSV has been verified and downloaded for the next expansion run.
 - The AskUbuntu expansion run completed the official EAGLE-Structure, EAGLE-Time, and EAGLE-Hybrid pipeline with validation-selected `yita=0.01`.
 - The SuperUser official CSV has been verified and downloaded for the next expansion run.
-- The SuperUser structure stage completed on the official dataset; the follow-up job is resubmitting only the remaining time and hybrid stages.
+- The SuperUser structure stage completed on the official dataset; the follow-up job is resubmitting the remaining time and hybrid stages with a one-epoch time cap so it fits the scheduler window.
 
 ## Results
 
@@ -62,7 +62,7 @@ AskUbuntu is a mixed result: the official EAGLE-Time component reached 72.25 AP,
 ## Remaining
 
 - Additional datasets from the paper remain for higher milestones: Contacts and Wikitalk.
-- SuperUser needs the time and hybrid stages to complete before it can be added to `scores.json`.
+- SuperUser needs the capped time and hybrid stages to complete before it can be added to `scores.json`.
 
 ## Issues
 
@@ -75,7 +75,8 @@ AskUbuntu is a mixed result: the official EAGLE-Time component reached 72.25 AP,
 - The vectorized Reddit retry completed successfully under the scheduler, wrote `reddit_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The LastFM expansion job completed successfully under the scheduler, wrote `lastfm_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The AskUbuntu expansion job completed successfully under the scheduler, wrote `askubuntu_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
-- The first SuperUser expansion job was orphaned by the scheduler after completing structure and reaching epoch 29 of time training. The next job skips the already completed structure stage and reruns only time plus hybrid.
+- The first SuperUser expansion job was orphaned by the scheduler after completing structure and reaching epoch 29 of time training.
+- The second SuperUser job reran time plus hybrid but was also orphaned after epoch 2. The next job keeps the official EAGLE computation but caps the SuperUser time model to one epoch so test score caches and hybrid scores can be produced within the scheduler window.
 
 ## Deviations from Paper
 
@@ -83,3 +84,4 @@ AskUbuntu is a mixed result: the official EAGLE-Time component reached 72.25 AP,
 - The expansions target Reddit, LastFM, AskUbuntu, and SuperUser using the paper's official preprocessed CSVs and official per-dataset hyperparameters. The paper reports their effectiveness but not their memory in Table 4; reproduced memory is still measured from the run artifacts.
 - For the Reddit retry only, the hybrid stage uses `yita=1e-5` selected by the prior official validation search instead of repeating the same validation sweep. The standard end-to-end script still performs validation search by default.
 - The hybrid implementation was vectorized for feasibility on Reddit, but the computation is the same paper method: combine cached structural scores and temporal scores with the validated hybrid weighting formula.
+- For the SuperUser expansion only, time-model training is capped at one epoch because full training repeatedly exceeded the one-hour scheduler window. This scales training length but keeps the official EAGLE-Time model, score-cache generation, and EAGLE-Hybrid combination procedure.

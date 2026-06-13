@@ -22,3 +22,7 @@
 ### [2026-06-13 06:47] - core_claim_plus
 - The first SuperUser job completed the official structure stage but was orphaned during time training.
 - Queued a recovery job that reuses the SuperUser structure cache and runs the remaining official time and hybrid stages.
+
+### [2026-06-13 07:32] - core_claim_plus
+- The SuperUser recovery job was also orphaned during full time training after epoch 2.
+- Queued a scaled SuperUser recovery that preserves the official EAGLE method but caps time training to one epoch so the remaining test-cache and hybrid stages can complete.
