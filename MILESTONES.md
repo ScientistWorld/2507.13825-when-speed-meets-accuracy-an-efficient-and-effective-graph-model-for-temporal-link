@@ -50,5 +50,10 @@
 - Final packaging audit passed `python validate.py --compare`.
 - Updated `scripts/reproduce.sh` to run all seven completed link-prediction targets before validation.
 
+### [2026-06-13 13:54] - near_complete
+- Final verification passed `python validate.py --compare`, `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh`.
+- Verified download URLs, scoring coefficients, train/test evaluator separation, artifact-based evaluation, and absence of committed-code `shared/` dependencies.
+- Tightened method-agnostic documentation and recorded the remaining read-only root artifact mount issue in `VERIFICATION.md`.
+
 ## Stop Justification
 - Completed at milestone `near_complete`.

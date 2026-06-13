@@ -12,7 +12,7 @@ Future methods should write `<outputs-dir>/metrics.json` with percentages for `a
 
 ## Efficiency
 
-Report peak training and inference memory. A higher-accuracy submission that substantially increases memory beyond the EAGLE-Hybrid reference does not satisfy the paper's core speed/efficiency claim.
+Report peak training and inference memory. A higher-accuracy submission that substantially increases memory beyond the reproduced reference does not satisfy the benchmark's core efficiency requirement.
 
 ## Compliance Checklist
 
