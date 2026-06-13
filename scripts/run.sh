@@ -13,7 +13,7 @@ set -euo pipefail
 
 cd /home/user
 
-# Reuse the completed WikiTalk structure caches and run the official EAGLE-Time
-# model plus EAGLE-Hybrid combination. The one-epoch cap mirrors the large-graph
-# recovery runs used when full time training exceeds the scheduler window.
-EAGLE_STAGES=time,hybrid EAGLE_MAX_EPOCHS=1 bash scripts/method.sh wikitalk
+# Reuse completed WikiTalk structure/time caches and the validation-selected
+# hybrid weight from the previous run. This skips the already-completed time
+# stage and validation sweep, then evaluates the final hybrid test output.
+EAGLE_STAGES=hybrid EAGLE_HYBRID_YITA=0.008 bash scripts/method.sh wikitalk

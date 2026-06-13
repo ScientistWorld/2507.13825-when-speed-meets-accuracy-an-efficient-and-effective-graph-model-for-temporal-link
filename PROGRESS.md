@@ -29,6 +29,8 @@
 - EAGLE-Structure no longer writes per-batch negative pickle files when filling the consolidated matrix. The 22,780 superseded WikiTalk batch pickle files were deleted after confirming that the progress marker matched the file count, leaving only the restartable matrix and marker.
 - The WikiTalk structure-only recovery completed successfully and wrote train, validation, and test structure score caches. The structure-only test metrics were AP 46.63, MRR 58.05, and HR@10 66.89.
 - EAGLE-Time now reuses the consolidated negative matrices written during structure preprocessing and avoids creating new per-batch negative pickle files. This keeps the time-stage cache representation compatible with the structure stage while reducing file-count pressure.
+- The WikiTalk time-plus-hybrid recovery completed one EAGLE-Time epoch and wrote the validation/test time score caches. The time-only 99-negative test metrics were AP 59.93, MRR 74.92, and HR@10 84.77.
+- The same job completed the hybrid validation sweep, selecting `yita=0.008`, then timed out during hybrid test at batch 3,675 of 5,875. The next job skips completed time training and validation and resumes by running hybrid test with the selected weight.
 
 ## Results
 
@@ -95,7 +97,7 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 ## Remaining
 
 - The remaining main link-prediction dataset is WikiTalk.
-- The next submitted job targets WikiTalk EAGLE-Time and EAGLE-Hybrid, reusing the completed structure score caches. Time training is capped to one epoch for this recovery attempt so test score caches and hybrid scores can fit the scheduler window.
+- The next submitted job targets WikiTalk EAGLE-Hybrid only, using completed structure/time caches and the validation-selected `yita=0.008`. If it finishes, `scripts/evaluate.sh` should write the final `wikitalk_link_prediction` entry to `scoring/scores.json`.
 
 ## Issues
 
@@ -121,6 +123,7 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - The second WikiTalk structure recovery was killed by infrastructure heartbeat failures (`OSError: [Errno 122] Disk quota exceeded`) after stdout reached 22,780/27,416 train batches. This was not a model divergence or data error.
 - The generated per-batch WikiTalk negative pickle cache created by earlier attempts caused unnecessary file-count pressure. The recovery path now writes only the consolidated memory-mapped negative matrix.
 - The successful WikiTalk structure recovery wrote `structure_score_cache/wikitalk/{train,val,test}_topk_100_alpha_0.5_beta_0.5_mul_wo_norm` and produced the paper-scale 99-negative test evaluation.
+- The WikiTalk time-plus-hybrid recovery timed out after one-hour scheduler limit while hybrid test was still progressing. It wrote `time_score_cache/wikitalk/{val,test}_topk_30_flag_last_lr_0.001_wd_0.0_bs_200` before timeout.
 
 ## Deviations from Paper
 
@@ -133,3 +136,4 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - The first WikiTalk attempt used the official full stage sequence and per-dataset hyperparameters. Recovery is split into partial jobs because the scheduler killed the full run before any structure score cache was written.
 - WikiTalk structure recovery uses a consolidated negative-sample matrix instead of retaining one pickle file per batch. The sampled negatives and T-PPR scoring computation remain the official EAGLE procedure; this only changes the restart/cache representation.
 - For the next WikiTalk recovery, time-model training is capped at one epoch because earlier large-graph time-stage runs repeatedly exceeded the one-hour scheduler window. This keeps the official EAGLE-Time model, score-cache generation, and EAGLE-Hybrid combination procedure.
+- The next WikiTalk hybrid-only recovery reuses the validation-selected `yita=0.008` from the previous official sweep instead of repeating that sweep, matching the existing resume path used for Reddit.

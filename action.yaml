@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: near_complete
-notes: "Run WikiTalk EAGLE-Time plus EAGLE-Hybrid using completed structure caches, consolidated negative matrices, and a one-epoch time recovery cap."
+notes: "Run WikiTalk hybrid-only recovery with completed structure/time caches and validation-selected yita=0.008, then evaluate the final output."

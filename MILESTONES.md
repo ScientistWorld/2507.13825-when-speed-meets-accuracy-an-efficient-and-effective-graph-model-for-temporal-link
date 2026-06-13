@@ -36,5 +36,10 @@
 - Structure-only WikiTalk test metrics were AP 46.63, MRR 58.05, and HR@10 66.89, matching the paper's reported EAGLE-Structure AP and giving a valid component artifact for the final hybrid run.
 - Prepared the next WikiTalk recovery job to run EAGLE-Time plus EAGLE-Hybrid with one time-training epoch and consolidated negative-matrix reuse.
 
+### [2026-06-13 13:02] - near_complete
+- WikiTalk EAGLE-Time completed one epoch and wrote validation/test time score caches.
+- Time-only WikiTalk test metrics were AP 59.93, MRR 74.92, and HR@10 84.77.
+- Hybrid validation selected `yita=0.008`; the job timed out during hybrid test at batch 3,675 of 5,875, so the next job runs hybrid only with that selected weight.
+
 ## Stop Justification
-- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, has completed structure artifacts and is staged for time plus hybrid recovery.
+- Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, has completed structure/time artifacts and is staged for final hybrid-test recovery.
