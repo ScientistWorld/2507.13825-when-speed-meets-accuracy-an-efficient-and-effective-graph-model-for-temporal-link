@@ -19,6 +19,9 @@ set -euo pipefail
 cd /home/user
 
 bash scripts/download.sh
-bash scripts/method.sh wikipedia
-bash scripts/method.sh reddit
+
+for dataset in wikipedia reddit lastfm askubuntu superuser Contacts wikitalk; do
+  bash scripts/method.sh "${dataset}"
+done
+
 python validate.py --compare

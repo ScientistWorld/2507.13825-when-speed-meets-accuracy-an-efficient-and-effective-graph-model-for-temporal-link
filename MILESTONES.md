@@ -46,5 +46,9 @@
 - Final WikiTalk hybrid metrics were AP 66.12, MRR 75.19, and HR@10 89.43, compared with the paper's AP 67.34, MRR 79.15, and HR@10 90.28.
 - `python validate.py --compare` passes with all seven target datasets scored.
 
+### [2026-06-13 13:49] - near_complete
+- Final packaging audit passed `python validate.py --compare`.
+- Updated `scripts/reproduce.sh` to run all seven completed link-prediction targets before validation.
+
 ## Stop Justification
 - Completed at milestone `near_complete`.

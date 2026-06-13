@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: near_complete
-notes: "Hardened dataset download commands with curl failure/retry and size checks; tracked data/downloads placeholder for fresh clones."
+notes: "Final packaging audit passed; reproduce.sh now covers all seven completed EAGLE link-prediction targets and validation passes."

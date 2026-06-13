@@ -8,6 +8,7 @@
 - `scripts/method.sh` runs EAGLE-Structure, EAGLE-Time, then EAGLE-Hybrid on Wikipedia and calls `scripts/evaluate.sh`.
 - `scripts/evaluate.sh` reads output logs only through `eval/parse_eagle_outputs.py` and writes `scoring/scores.json`.
 - `scripts/evaluate.sh` now also accepts a method-neutral `metrics.json` artifact in an arbitrary output directory, so future methods do not need to mimic EAGLE log filenames.
+- `scripts/reproduce.sh` now runs the full seven-dataset target suite before validating scores.
 - `python validate.py --compare` passes.
 - The official EAGLE Structure, Time, and Hybrid pipeline completed end to end on the verified Wikipedia dataset.
 - The Reddit expansion run completed official EAGLE-Structure and EAGLE-Time, wrote their score caches, and completed the official EAGLE-Hybrid validation search with best `yita=1e-5`.
@@ -108,6 +109,7 @@ WikiTalk completes the seven main temporal link-prediction targets in this gym. 
 ## Remaining
 
 - All seven main link-prediction targets in `scoring/TARGETS.md` now have reproduced EAGLE-Hybrid entries in `scoring/scores.json`.
+- `scripts/reproduce.sh` has been updated to cover all seven completed targets rather than only the initial Wikipedia/Reddit subset.
 - Higher coverage would require reproducing additional paper rows such as all EAGLE-Time, EAGLE-Structure, and external baseline results, which is outside the remaining practical budget.
 
 ## Issues
