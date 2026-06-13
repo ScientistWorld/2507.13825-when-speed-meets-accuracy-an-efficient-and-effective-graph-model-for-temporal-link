@@ -35,6 +35,7 @@ These results support the paper's core claim on one main benchmark: combining te
 - The first GPU job completed the method but exited with code 1 because the evaluator parsed a trailing sentence period as part of `memory_test`. The parser now uses a stricter numeric regex, and `python validate.py --compare` passes locally.
 - A CPU-only verification job reran `scripts/evaluate.sh wikipedia` and `python validate.py --compare` successfully under the scheduler.
 - The first Reddit expansion job hit the one-hour scheduler timeout after selecting the hybrid validation weight but before printing final hybrid test metrics. The method wrapper now supports stage selection, and `train_hybrid.py` can resume the final test with a previously validated `yita` while preserving the default paper procedure when no override is supplied.
+- The first resume attempt still hit the one-hour timeout inside the Reddit hybrid test. The hybrid group-average delta computation has been vectorized from a Python group loop into tensor scatter operations with the same scoring formula, and test progress logging was added.
 
 ## Deviations from Paper
 

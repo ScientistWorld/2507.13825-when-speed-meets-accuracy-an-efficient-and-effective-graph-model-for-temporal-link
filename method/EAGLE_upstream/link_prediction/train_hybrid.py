@@ -124,6 +124,29 @@ with open(test_time_data_filepath, 'rb') as ttdf:
     _, test_delta_times_list, test_all_inds_list, test_batch_size_list = pickle.load(ttdf)
 
 
+def compute_group_avg_delta_times(delta_times, all_inds, total_groups, time_topk):
+    delta_times = delta_times.squeeze(1)
+    all_inds = all_inds.reshape(-1).long()
+
+    max_delta_value = delta_times.max()
+    group_ids = torch.div(all_inds, time_topk, rounding_mode='floor')
+    valid_mask = (group_ids >= 0) & (group_ids < total_groups)
+    group_ids = group_ids[valid_mask]
+    delta_times = delta_times[valid_mask]
+
+    sums = torch.zeros(total_groups, dtype=delta_times.dtype, device=delta_times.device)
+    counts = torch.zeros(total_groups, dtype=delta_times.dtype, device=delta_times.device)
+    sums.scatter_add_(0, group_ids, delta_times)
+    counts.scatter_add_(0, group_ids, torch.ones_like(delta_times))
+
+    padding_counts = torch.clamp(time_topk - counts, min=0)
+    denominator = torch.maximum(counts, torch.full_like(counts, float(time_topk)))
+    avg_dts_tensor = (sums + padding_counts * max_delta_value) / denominator
+    avg_dts_tensor = avg_dts_tensor / avg_dts_tensor.mean() - 1
+
+    return avg_dts_tensor
+
+
 def mix_scores(mode, data, batch_size, time_pos_score, time_neg_score, structure_score, delta_times_list, all_inds_list, num_neg_per_pos, time_topk, yita, device, k_list):
     torch.set_grad_enabled(False)
 
@@ -152,43 +175,7 @@ def mix_scores(mode, data, batch_size, time_pos_score, time_neg_score, structure
 
 
         total_groups = (2 + num_neg_per_pos) * cur_batch_size
-        # max_delta = delta_times.max()
-
-        groups_avg_dts = []
-
-        delta_times = delta_times.squeeze(1) # [2906]
-
-        all_cur_full_ids = torch.arange(total_groups * time_topk, device=device).reshape(total_groups, time_topk)
-
-        groups_avg_dts = []
-
-        max_delta_value = delta_times.max()
-
-        for group_id in range(total_groups):
-            cur_full_ids = all_cur_full_ids[group_id]
-            
-            # check existed cur_ids in all_inds
-            mask = (all_inds.unsqueeze(1) == cur_full_ids.unsqueeze(0)) # [2906, time_topk]
-
-            matched = mask.any(dim=1) # [2906], in-True, not in-False
-
-            cur_top_ids = torch.nonzero(matched, as_tuple=False).squeeze(1) # [num_matched]
-
-            if cur_top_ids.numel() > 0:
-                group_deltas = delta_times[cur_top_ids] # [num_matched]
-            else:
-                group_deltas = torch.tensor([], dtype=delta_times.dtype, device=device)
-
-            num_matched = group_deltas.size(0)
-            if num_matched < time_topk:
-                padding = torch.full((time_topk - num_matched,), max_delta_value, dtype=delta_times.dtype, device=device)
-                group_deltas = torch.cat([group_deltas, padding], dim=0) # [time_topk]
-
-            avg_dt = group_deltas.mean()
-            groups_avg_dts.append(avg_dt)
-
-        avg_dts_tensor = torch.stack(groups_avg_dts) # [total_groups]
-        avg_dts_tensor = avg_dts_tensor / avg_dts_tensor.mean() - 1
+        avg_dts_tensor = compute_group_avg_delta_times(delta_times, all_inds, total_groups, time_topk)
 
         src_dts = avg_dts_tensor[:cur_batch_size]
         pos_dst_dts = avg_dts_tensor[cur_batch_size : 2*cur_batch_size]
@@ -218,6 +205,8 @@ def mix_scores(mode, data, batch_size, time_pos_score, time_neg_score, structure
             ap_list.append(ap)
             mrr_list.append(mrr)
             hit_list.append(hr_list)
+            if (batch_idx + 1) % 25 == 0 or (batch_idx + 1) == num_batch:
+                print(f"Test progress: {batch_idx + 1}/{num_batch} batches", flush=True)
             
     if mode == 'Val':
         ap = np.mean(ap_list)

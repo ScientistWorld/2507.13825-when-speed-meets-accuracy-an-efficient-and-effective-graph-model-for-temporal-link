@@ -28,5 +28,10 @@
 - Confirmed Reddit caches are present for structure and time scores.
 - Added stage-selective method execution and a hybrid resume option using the previously validated `yita=1e-5`, then prepared a retry for the final Reddit hybrid test.
 
+### [2026-06-13 05:00] - core_claim
+- The first Reddit hybrid resume job also reached the scheduler timeout before final test metrics.
+- Vectorized the hybrid test's group-average time-delta computation while preserving the paper's score combination formula.
+- Kept the retry focused on cached Reddit hybrid scoring and evaluation.
+
 ## Stop Justification
 - Not stopped. A GPU job is being submitted for the Reddit expansion experiment.
