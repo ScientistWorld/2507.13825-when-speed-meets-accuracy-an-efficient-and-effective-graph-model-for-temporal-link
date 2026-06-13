@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: near_complete
-notes: "Dataset-level split; 4 train experiments x 5 metrics, 3 test experiments x 5 metrics; scripts written, scores produced later."
+notes: ""
