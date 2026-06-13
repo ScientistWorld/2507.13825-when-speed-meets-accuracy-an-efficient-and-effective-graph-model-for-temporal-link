@@ -13,7 +13,7 @@ set -euo pipefail
 
 cd /home/user
 
-# Resume the WikiTalk structure stage after the scheduler killed the first
-# attempt during negative-cache generation. Evaluation is skipped because
-# hybrid outputs do not exist until structure and time caches are both present.
+# Resume the WikiTalk structure stage with a restartable memory-mapped negative
+# cache. Evaluation is skipped because hybrid outputs do not exist until
+# structure and time caches are both present.
 EAGLE_STAGES=structure EAGLE_SKIP_EVAL=1 bash scripts/method.sh wikitalk

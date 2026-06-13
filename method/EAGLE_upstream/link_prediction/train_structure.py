@@ -87,19 +87,46 @@ def cal_tppr_stats(mode, tppr_finder, data, neg_edge_sampler, filepath, DATA, bs
     num_instance = data.n_interactions
     BATCH_SIZE = bs if bs != -1 else num_instance
     num_batch = math.ceil(num_instance / BATCH_SIZE)
+    neg_dir = f"./data/batchneg/{DATA}"
+    os.makedirs(neg_dir, exist_ok=True)
+    consolidated_filepath = os.path.join(
+        neg_dir, f"{mode}_neg{num_neg}_bs{bs}_matrix.npy"
+    )
+    progress_filepath = os.path.join(
+        neg_dir, f"{mode}_neg{num_neg}_bs{bs}_matrix.progress"
+    )
 
-    negative_batches = []
+    if os.path.exists(consolidated_filepath):
+        negatives_matrix = np.load(consolidated_filepath, mmap_mode="r+")
+    else:
+        negatives_matrix = np.lib.format.open_memmap(
+            consolidated_filepath,
+            mode="w+",
+            dtype=np.int32,
+            shape=(num_instance, num_neg),
+        )
+
+    if os.path.exists(progress_filepath):
+        with open(progress_filepath, "r") as f:
+            filled_batches = int(f.read().strip() or 0)
+    else:
+        filled_batches = 0
+
     torch.cuda.reset_max_memory_allocated()
 
     for batch_idx in tqdm(range(0, num_batch)):
         start_idx = batch_idx * BATCH_SIZE
         end_idx = min(num_instance, start_idx + BATCH_SIZE)
+
+        if batch_idx < filled_batches:
+            continue
+
         sample_inds = np.array(list(range(start_idx, end_idx)))
 
         destinations_batch = data.destinations[sample_inds]
         
         neg_filepath = (
-            f"./data/batchneg/{DATA}/{mode}_neg{num_neg}_bs{bs}_batch{batch_idx}.pkl"
+            f"{neg_dir}/{mode}_neg{num_neg}_bs{bs}_batch{batch_idx}.pkl"
         )
         if os.path.exists(neg_filepath):
             with open(neg_filepath, "rb") as f:
@@ -115,9 +142,12 @@ def cal_tppr_stats(mode, tppr_finder, data, neg_edge_sampler, filepath, DATA, bs
         
         if isinstance(negatives_batch, torch.Tensor):
             negatives_batch = negatives_batch.cpu().numpy()
-        negative_batches.append(np.asarray(negatives_batch, dtype=np.int32))
+        negatives_matrix[start_idx:end_idx] = np.asarray(negatives_batch, dtype=np.int32)
+        negatives_matrix.flush()
+        with open(progress_filepath, "w") as f:
+            f.write(str(batch_idx + 1))
 
-    negatives_all = np.concatenate(negative_batches, axis=0).T.reshape(-1)
+    negatives_all = negatives_matrix.T.reshape(-1)
 
     source_nodes = np.concatenate(
         [sources_all, destinations_all, negatives_all], dtype=np.int32

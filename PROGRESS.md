@@ -24,6 +24,7 @@
 - The WikiTalk official CSV has been verified and downloaded from the paper's Google Drive folder, and `scoring/reference.json` now includes the final main-table benchmark.
 - The first WikiTalk run was killed during EAGLE-Structure negative-cache generation after writing 15,419 of 27,416 train-negative batch files. No structure or time score files were written.
 - EAGLE-Structure now accumulates negative batches in a list and concatenates once after the loop. This preserves the official negative sampling and T-PPR computation but removes the repeated growing tensor concatenation that made WikiTalk recovery impractical.
+- The first structure recovery job was also killed before scores were written and only advanced the train-negative cache to batch 15,452. The structure stage now persists a consolidated memory-mapped negative matrix with a progress marker, so future retries skip rows already materialized into the matrix.
 
 ## Results
 
@@ -90,7 +91,7 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 ## Remaining
 
 - The remaining main link-prediction dataset is WikiTalk.
-- The next submitted job targets WikiTalk EAGLE-Structure only, reusing the partial negative cache. After structure score files exist, a follow-up job should run EAGLE-Time and EAGLE-Hybrid.
+- The next submitted job targets WikiTalk EAGLE-Structure only, using the restartable memory-mapped negative matrix. After structure score files exist, a follow-up job should run EAGLE-Time and EAGLE-Hybrid.
 
 ## Issues
 
@@ -112,6 +113,7 @@ Contacts supports the effectiveness side of the paper's claim on the largest sma
 - The capped Contacts recovery completed successfully, wrote `contacts_link_prediction` to `scoring/scores.json`, and `python validate.py --compare` passes.
 - The WikiTalk CSV was fetched from the official EAGLE Google Drive folder id `1yqO4_XbqIQXxsur3vvNErWUDa5ysGrFv`, file id `1Hew5QiV1o5-bguT-8eWVi3e7LCfFDlUM`, using Google Drive's confirmation endpoint and verified by reading the CSV header.
 - The first WikiTalk job was killed by the scheduler while it was still making progress in `train_structure.py`; stderr reported an orphaned Ray actor and stdout showed progress at 15,419/27,416 train batches.
+- The first WikiTalk structure recovery did not produce readable stdout/stderr in the workspace, but the cache directory shows it advanced only from train batch 15,418 to 15,452 before exit `-9`.
 
 ## Deviations from Paper
 

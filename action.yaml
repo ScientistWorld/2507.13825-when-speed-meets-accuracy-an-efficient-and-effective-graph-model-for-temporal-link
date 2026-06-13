@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: near_complete
-notes: "Recover WikiTalk structure score generation after scheduler kill, reusing cached negative batches and patched single-concat memory handling."
+notes: "Retry WikiTalk structure recovery with restartable memory-mapped negative cache progress so scheduler kills do not force rereading all batch pickle files."

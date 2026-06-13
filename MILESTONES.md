@@ -22,5 +22,9 @@
 - Patched the official structure implementation to concatenate cached negative batches once instead of repeatedly concatenating the growing tensor, preserving the same EAGLE computation while avoiding the large memory/time blow-up.
 - Prepared a WikiTalk structure-only recovery job that reuses the 15,419 cached train-negative batches from the failed attempt.
 
+### [2026-06-13 11:03] - near_complete
+- The WikiTalk structure recovery job was killed before score files were written and advanced the train-negative cache only to batch 15,452.
+- Added a consolidated memory-mapped negative matrix and progress marker to make WikiTalk structure recovery cumulative across scheduler kills instead of rereading all per-batch pickle files on every retry.
+
 ## Stop Justification
 - Completed six of seven main link-prediction datasets. The remaining main benchmark, WikiTalk, is in staged recovery after a scheduler kill.
