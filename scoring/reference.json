@@ -7,23 +7,28 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision on the temporal link-prediction ranking task."
         },
         "mrr": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
         },
         "hr_at_10": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
         },
         "train_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
         },
         "infer_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
         }
       },
       "results": {
@@ -76,23 +81,28 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision on the temporal link-prediction ranking task."
         },
         "mrr": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
         },
         "hr_at_10": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
         },
         "train_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
         },
         "infer_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
         }
       },
       "results": {
@@ -135,23 +145,28 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision on the temporal link-prediction ranking task."
         },
         "mrr": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
         },
         "hr_at_10": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
         },
         "train_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
         },
         "infer_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
         }
       },
       "results": {
@@ -200,23 +215,28 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision on the temporal link-prediction ranking task."
         },
         "mrr": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
         },
         "hr_at_10": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
         },
         "train_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
         },
         "infer_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
         }
       },
       "results": {
@@ -265,23 +285,28 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision on the temporal link-prediction ranking task."
         },
         "mrr": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
         },
         "hr_at_10": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
         },
         "train_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
         },
         "infer_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
         }
       },
       "results": {
@@ -330,23 +355,28 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision on the temporal link-prediction ranking task."
         },
         "mrr": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
         },
         "hr_at_10": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
         },
         "train_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
         },
         "infer_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
         }
       },
       "results": {
@@ -399,23 +429,28 @@
       "metrics": {
         "ap": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Average precision on the temporal link-prediction ranking task."
         },
         "mrr": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
         },
         "hr_at_10": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
         },
         "train_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
         },
         "infer_peak_mem_mb": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
         }
       },
       "results": {

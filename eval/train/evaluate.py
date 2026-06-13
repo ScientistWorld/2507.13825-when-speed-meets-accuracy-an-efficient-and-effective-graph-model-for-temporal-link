@@ -9,18 +9,22 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
 
 
 TRAIN_DATASETS = ("wikipedia", "lastfm", "askubuntu", "Contacts")
+DATASET_ALIASES = {"contacts": "Contacts"}
 NUM = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 HYBRID_RE = re.compile(
     rf"Test:\s*ap:\s*({NUM}),\s*mrr:\s*({NUM}),\s*hr@10:\s*({NUM})"
 )
 MEM_RE = re.compile(rf"memory_train:\s*({NUM}).*memory_test:\s*({NUM})")
 LEGACY_METHOD_ALIASES = {"eagle": "EAGLE_Hybrid"}
+REQUIRED_METRICS = ("ap", "mrr", "hr_at_10", "train_peak_mem_mb", "infer_peak_mem_mb")
+PERCENT_METRICS = {"ap", "mrr", "hr_at_10"}
 
 
 def experiment_key(dataset: str) -> str:
@@ -32,7 +36,9 @@ def numeric_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     return {
         key: float(value)
         for key, value in metrics.items()
-        if isinstance(value, (int, float)) and not isinstance(value, bool)
+        if key in REQUIRED_METRICS
+        and isinstance(value, (int, float))
+        and not isinstance(value, bool)
     }
 
 
@@ -208,6 +214,33 @@ def collect_scores(
     return collected
 
 
+def validate_complete_metrics(
+    collected: dict[str, dict[str, dict[str, float]]],
+) -> dict[str, dict[str, dict[str, float]]]:
+    errors: list[str] = []
+    for experiment, results in collected.items():
+        for method, metrics in results.items():
+            missing = [metric for metric in REQUIRED_METRICS if metric not in metrics]
+            if missing:
+                errors.append(f"{experiment}.{method}: missing required metric(s) {missing}")
+                continue
+
+            for metric, value in metrics.items():
+                if not math.isfinite(value):
+                    errors.append(f"{experiment}.{method}.{metric}: must be finite")
+                elif metric in PERCENT_METRICS and not 0.0 <= value <= 100.0:
+                    errors.append(f"{experiment}.{method}.{metric}: must be a percentage in [0, 100]")
+                elif metric.endswith("_mem_mb") and value < 0.0:
+                    errors.append(f"{experiment}.{method}.{metric}: memory must be non-negative")
+
+    if errors:
+        raise RuntimeError(
+            "Train slice requires every method artifact to report effectiveness "
+            "and memory constraint metrics. " + "; ".join(errors)
+        )
+    return collected
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("dataset", nargs="?", default="all")
@@ -219,11 +252,20 @@ def main() -> None:
     if args.dataset == "all":
         datasets = TRAIN_DATASETS
     else:
-        datasets = (args.dataset,)
+        dataset = DATASET_ALIASES.get(args.dataset, args.dataset)
+        if dataset not in TRAIN_DATASETS:
+            parser.error(
+                f"'{args.dataset}' is not in the visible train slice. "
+                f"Choose one of: {', '.join(TRAIN_DATASETS)}"
+            )
+        datasets = (dataset,)
 
-    scores = {"experiments": {}}
-    for experiment, results in collect_scores(datasets, args.outputs_path, args.method_name).items():
-        scores["experiments"][experiment] = {"results": results}
+    collected = validate_complete_metrics(
+        collect_scores(datasets, args.outputs_path, args.method_name)
+    )
+    scores = {"_slice": "train", "experiments": {}}
+    for experiment, results in collected.items():
+        scores["experiments"][experiment] = {"_slice": "train", "results": results}
 
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     args.scores.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")

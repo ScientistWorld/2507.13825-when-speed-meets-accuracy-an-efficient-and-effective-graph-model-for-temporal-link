@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,8 @@ HYBRID_RE = re.compile(
 )
 MEM_RE = re.compile(rf"memory_train:\s*({NUM}).*memory_test:\s*({NUM})")
 LEGACY_METHOD_ALIASES = {"eagle": "EAGLE_Hybrid"}
+REQUIRED_METRICS = ("ap", "mrr", "hr_at_10", "train_peak_mem_mb", "infer_peak_mem_mb")
+PERCENT_METRICS = {"ap", "mrr", "hr_at_10"}
 
 
 def experiment_key(dataset: str) -> str:
@@ -32,7 +35,9 @@ def numeric_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     return {
         key: float(value)
         for key, value in metrics.items()
-        if isinstance(value, (int, float)) and not isinstance(value, bool)
+        if key in REQUIRED_METRICS
+        and isinstance(value, (int, float))
+        and not isinstance(value, bool)
     }
 
 
@@ -256,6 +261,33 @@ def require_expected_methods(
     return filtered
 
 
+def validate_complete_metrics(
+    collected: dict[str, dict[str, dict[str, float]]],
+) -> dict[str, dict[str, dict[str, float]]]:
+    errors: list[str] = []
+    for experiment, results in collected.items():
+        for method, metrics in results.items():
+            missing = [metric for metric in REQUIRED_METRICS if metric not in metrics]
+            if missing:
+                errors.append(f"{experiment}.{method}: missing required metric(s) {missing}")
+                continue
+
+            for metric, value in metrics.items():
+                if not math.isfinite(value):
+                    errors.append(f"{experiment}.{method}.{metric}: must be finite")
+                elif metric in PERCENT_METRICS and not 0.0 <= value <= 100.0:
+                    errors.append(f"{experiment}.{method}.{metric}: must be a percentage in [0, 100]")
+                elif metric.endswith("_mem_mb") and value < 0.0:
+                    errors.append(f"{experiment}.{method}.{metric}: memory must be non-negative")
+
+    if errors:
+        raise RuntimeError(
+            "Held-out test slice requires every method artifact to report "
+            "effectiveness and memory constraint metrics. " + "; ".join(errors)
+        )
+    return collected
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("dataset", nargs="?", default="all")
@@ -268,17 +300,24 @@ def main() -> None:
     if args.dataset == "all":
         datasets = TEST_DATASETS
     else:
+        if args.dataset not in TEST_DATASETS:
+            parser.error(
+                f"'{args.dataset}' is not in the held-out test slice. "
+                f"Choose one of: {', '.join(TEST_DATASETS)}"
+            )
         datasets = (args.dataset,)
 
     expected = {args.method_name} if args.method_name else expected_methods_from_train(args.train_scores)
-    collected = require_expected_methods(
-        collect_scores(datasets, args.outputs_path, args.method_name),
-        expected,
+    collected = validate_complete_metrics(
+        require_expected_methods(
+            collect_scores(datasets, args.outputs_path, args.method_name),
+            expected,
+        )
     )
 
-    scores = {"experiments": {}}
+    scores = {"_slice": "test", "experiments": {}}
     for experiment, results in collected.items():
-        scores["experiments"][experiment] = {"results": results}
+        scores["experiments"][experiment] = {"_slice": "test", "results": results}
 
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     args.scores.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")

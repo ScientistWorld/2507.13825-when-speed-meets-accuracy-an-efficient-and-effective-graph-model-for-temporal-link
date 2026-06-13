@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: near_complete
-notes: ""
+notes: "Improvements: required full benefit+memory metrics in train/test, split membership enforcement, slice markers, metric descriptions. Notes: see DESIGN_NOTES.md."
