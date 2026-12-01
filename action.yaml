@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: near_complete
-notes: ""
+notes: "Red-team audit job 2: two extra EAGLE-Time init seeds (seedfix) on reddit/superuser/wikitalk and the lazy-GPU-memory shortcut, each through the hidden test; finished runs are skipped"
