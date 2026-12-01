@@ -1,0 +1,2 @@
+Epoch0-Test-Neg_sam99: time: 182.7461497783661, ap: 0.1146, mrr: 0.3112, hr@10: 0.6916, memory used: 17341.46484375
+Num_epochs: 1, total_train_time: 69.138856, total_val_time: 10.749949, total_test_time_neg99: 182.746150, memory_train: 14709.85009765625, memory_val: 14651.49169921875, memory_test: 17341.46484375.

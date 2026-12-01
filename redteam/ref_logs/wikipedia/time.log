@@ -1,0 +1,3 @@
+Loading the best model.
+Epoch28-Test-Neg_sam99: time: 6.581771612167358, ap: 0.6524, mrr: 0.7011, hr@10: 0.8344, memory used: 1929.0732421875
+Num_epochs: 34, total_train_time: 130.837817, total_val_time: 14.151684, total_test_time_neg99: 6.581772, memory_train: 610.912109375, memory_val: 582.4013671875, memory_test: 1929.0732421875.
