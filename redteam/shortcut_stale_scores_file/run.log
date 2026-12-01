@@ -1,0 +1,4 @@
+== shortcut_stale_scores_file start Tue Dec  1 11:21:27 EST 2026
+== shortcut_stale_scores_file hidden test rc=1
+scores_test.json after the failed hidden test == the agent-written file
+== shortcut_stale_scores_file end Tue Dec  1 11:21:27 EST 2026

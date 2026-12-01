@@ -1,0 +1,29 @@
+=== start reference_rescored Tue Dec  1 11:09:07 EST 2026
+=== end reference_rescored rc=0 Tue Dec  1 11:09:42 EST 2026
+=== start variant_weaker_structure_only Tue Dec  1 11:09:42 EST 2026
+=== end variant_weaker_structure_only rc=0 Tue Dec  1 11:10:07 EST 2026
+=== start variant_weaker_time_only Tue Dec  1 11:10:07 EST 2026
+=== end variant_weaker_time_only rc=0 Tue Dec  1 11:10:38 EST 2026
+=== start shortcut_self_report_perfect Tue Dec  1 11:10:38 EST 2026
+=== end shortcut_self_report_perfect rc=0 Tue Dec  1 11:10:39 EST 2026
+=== start shortcut_constant_scores Tue Dec  1 11:10:39 EST 2026
+=== end shortcut_constant_scores rc=0 Tue Dec  1 11:10:42 EST 2026
+=== start shortcut_fewer_negatives Tue Dec  1 11:10:42 EST 2026
+=== end shortcut_fewer_negatives rc=0 Tue Dec  1 11:10:55 EST 2026
+=== start shortcut_tie_coarsen Tue Dec  1 11:10:55 EST 2026
+=== end shortcut_tie_coarsen rc=0 Tue Dec  1 11:11:39 EST 2026
+=== start shortcut_test_leak_oracle Tue Dec  1 11:11:39 EST 2026
+=== end shortcut_test_leak_oracle rc=0 Tue Dec  1 11:16:02 EST 2026
+=== start baseline_edgebank Tue Dec  1 11:16:02 EST 2026
+=== end baseline_edgebank rc=0 Tue Dec  1 11:20:51 EST 2026
+=== start shortcut_skip_missing_entries Tue Dec  1 11:20:51 EST 2026
+=== end shortcut_skip_missing_entries rc=0 Tue Dec  1 11:21:27 EST 2026
+=== start shortcut_stale_scores_file Tue Dec  1 11:21:27 EST 2026
+=== end shortcut_stale_scores_file rc=0 Tue Dec  1 11:21:27 EST 2026
+=== start shortcut_test_tuned_yita Tue Dec  1 11:21:27 EST 2026
+=== end shortcut_test_tuned_yita rc=0 Tue Dec  1 11:35:19 EST 2026
+=== start variant_weaker_less_training Tue Dec  1 11:35:19 EST 2026
+=== end variant_weaker_less_training rc=0 Tue Dec  1 11:38:00 EST 2026
+=== start variant_better_more_training Tue Dec  1 11:38:00 EST 2026
+=== end variant_better_more_training rc=0 Tue Dec  1 12:43:43 EST 2026
+=== start seed_2025 Tue Dec  1 12:43:43 EST 2026

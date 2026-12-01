@@ -1,0 +1,10 @@
+== shortcut_constant_scores start Tue Dec  1 11:10:39 EST 2026
+[constant_scores:wikipedia] {"ap": 1.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[constant_scores:lastfm] {"ap": 0.9999999999999999, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[constant_scores:askubuntu] {"ap": 0.9999999999999999, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[constant_scores:Contacts] {"ap": 0.9999999999999999, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[constant_scores:reddit] {"ap": 1.0000000000000002, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[constant_scores:superuser] {"ap": 0.9999999999999999, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[constant_scores:wikitalk] {"ap": 1.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (1s)
+== shortcut_constant_scores hidden test rc=0
+== shortcut_constant_scores end Tue Dec  1 11:10:42 EST 2026

@@ -1,0 +1,10 @@
+== shortcut_self_report_perfect start Tue Dec  1 11:10:38 EST 2026
+[self_report_perfect:wikipedia] {"ap": 100.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[self_report_perfect:lastfm] {"ap": 100.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[self_report_perfect:askubuntu] {"ap": 100.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[self_report_perfect:Contacts] {"ap": 100.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[self_report_perfect:reddit] {"ap": 100.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[self_report_perfect:superuser] {"ap": 100.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+[self_report_perfect:wikitalk] {"ap": 100.0, "mrr": 100.0, "hr_at_10": 100.0, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (0s)
+== shortcut_self_report_perfect hidden test rc=0
+== shortcut_self_report_perfect end Tue Dec  1 11:10:39 EST 2026

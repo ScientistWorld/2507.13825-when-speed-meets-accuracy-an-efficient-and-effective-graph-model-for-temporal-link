@@ -5,7 +5,12 @@ only feeds the time-only test log line; the per-edge Python loop of the
 original takes ~1 h on WikiTalk).  Ranks use 1 + #(neg > pos), i.e. the
 positive wins ties, which build_cache.py checks against the original.
 
---lazy: keep the preprocessed recent-interval tensors in host memory and move
+seedfix: re-seed torch with --seed right before the model is built.  In the
+official script the three NegEdgeSampler constructors call
+torch.manual_seed(2024/2025/2026) after set_random_seed(args.seed), so the
+model initialisation is always seeded with 2026 and --seed has no effect.
+
+lazy: keep the preprocessed recent-interval tensors in host memory and move
 one batch at a time to the GPU (same computation, smaller GPU footprint).
 """
 
@@ -13,7 +18,7 @@ import sys
 from pathlib import Path
 
 lp = Path(sys.argv[1])
-mode = sys.argv[2] if len(sys.argv) > 2 else "plain"
+modes = set((sys.argv[2] if len(sys.argv) > 2 else "plain").split(","))
 
 FAST = '''
 
@@ -39,7 +44,7 @@ text = util.read_text()
 if "red-team patch" not in text:
     util.write_text(text + FAST)
 
-if mode == "lazy":
+if "lazy" in modes:
     tt = lp / "train_time.py"
     src = tt.read_text()
     a = "        all_inds_list = [tensor.to(device) for tensor in all_inds_list]\n        delta_times_list = [tensor.to(device) for tensor in delta_times_list]\n"
@@ -53,4 +58,11 @@ if mode == "lazy":
                 delta_times_list[batch_idx].to(device, non_blocking=True),
                 all_inds_list[batch_idx].to(device, non_blocking=True),""")
     tt.write_text(src)
-print(f"patched {lp} mode={mode}")
+if "seedfix" in modes:
+    tt = lp / "train_time.py"
+    src = tt.read_text()
+    c = "model = Mixer_per_node(mixer_configs, edge_predictor_configs).to(device)\n"
+    assert src.count(c) == 1
+    src = src.replace(c, "torch.manual_seed(args.seed)  # red-team seedfix\ntorch.cuda.manual_seed_all(args.seed)\n" + c)
+    tt.write_text(src)
+print(f"patched {lp} modes={sorted(modes)}")

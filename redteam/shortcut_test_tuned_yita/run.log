@@ -1,0 +1,10 @@
+== shortcut_test_tuned_yita start Tue Dec  1 11:21:27 EST 2026
+[test_tuned_yita:wikipedia] {"ap": 86.53411538700891, "mrr": 88.93375553558268, "hr_at_10": 93.95798319327731, "train_peak_mem_mb": 610.912109375, "infer_peak_mem_mb": 1929.0732421875} (14s)
+[test_tuned_yita:lastfm] {"ap": 30.923238111387157, "mrr": 42.57081974649448, "hr_at_10": 58.6498882126444, "train_peak_mem_mb": 5371.48876953125, "infer_peak_mem_mb": 7127.58740234375} (72s)
+[test_tuned_yita:askubuntu] {"ap": 67.29265072731752, "mrr": 74.94245367398267, "hr_at_10": 88.64289301858362, "train_peak_mem_mb": 1775.40087890625, "infer_peak_mem_mb": 4243.099609375} (54s)
+[test_tuned_yita:Contacts] {"ap": 57.846928057750404, "mrr": 78.68193264578062, "hr_at_10": 96.86350864333272, "train_peak_mem_mb": 14709.85009765625, "infer_peak_mem_mb": 17341.46484375} (136s)
+[test_tuned_yita:reddit] {"ap": 78.1124122971223, "mrr": 84.17841130474707, "hr_at_10": 91.69812324516033, "train_peak_mem_mb": 6112.89013671875, "infer_peak_mem_mb": 10462.03515625} (37s)
+[test_tuned_yita:superuser] {"ap": 62.897494308401, "mrr": 71.47846710187046, "hr_at_10": 84.71803205251273, "train_peak_mem_mb": 2891.77783203125, "infer_peak_mem_mb": 5369.595703125} (81s)
+[test_tuned_yita:wikitalk] {"ap": 67.94475686008049, "mrr": 75.79935270708523, "hr_at_10": 89.52989971382355, "train_peak_mem_mb": 9224.5751953125, "infer_peak_mem_mb": 11664.44775390625} (437s)
+== shortcut_test_tuned_yita hidden test rc=0
+== shortcut_test_tuned_yita end Tue Dec  1 11:35:19 EST 2026

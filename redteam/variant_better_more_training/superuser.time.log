@@ -1,0 +1,186 @@
+Time training result will be written at log_learn_time/superuser/topk_30_flag_last_lr_0.0001_wd_0.0_bs_200.
+
+The dataset has 1443339 interactions, involving 194085 different nodes
+The training dataset has 1010337 interactions, involving 125986 different nodes
+The validation dataset has 216501 interactions, involving 60418 different nodes
+The test dataset has 216501 interactions, involving 60351 different nodes
+#Edge: train 1010337, val 216501, test 216501
+Mixer_per_node(
+  (edge_predictor): EdgePredictor_per_node(
+    (src_fc): Linear(in_features=100, out_features=100, bias=True)
+    (dst_fc): Linear(in_features=100, out_features=100, bias=True)
+    (out_fc): Linear(in_features=100, out_features=1, bias=True)
+  )
+  (base_model): MLPMixer(
+    (time_encoder): TimeEncode(
+      (w): Linear(in_features=1, out_features=100, bias=True)
+    )
+    (feat_encoder): Linear(in_features=100, out_features=100, bias=True)
+    (layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (mlp_head): Linear(in_features=100, out_features=100, bias=True)
+    (mixer_blocks): ModuleList(
+      (0): MixerBlock(
+        (token_layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+        (token_forward): FeedForward(
+          (linear_0): Linear(in_features=30, out_features=15, bias=True)
+          (linear_1): Linear(in_features=15, out_features=30, bias=True)
+        )
+        (channel_layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+        (channel_forward): FeedForward(
+          (linear_0): Linear(in_features=100, out_features=400, bias=True)
+          (linear_1): Linear(in_features=400, out_features=100, bias=True)
+        )
+      )
+    )
+  )
+  (combiner): Combiner(
+    (linear1): Linear(in_features=2, out_features=10, bias=True)
+    (linear2): Linear(in_features=10, out_features=1, bias=True)
+  )
+)
+Trainable Parameters: 0.123 million
+Loading cached Train data from time_processed_data/superuser/Train_topk_30_flag_last_bs_200_numneg_1.pkl.
+Loading cached Val data from time_processed_data/superuser/Val_topk_30_flag_last_bs_200_numneg_1.pkl.
+Loading cached Test data from time_processed_data/superuser/Test_topk_30_flag_last_bs_200_numneg_99.pkl.
+Epoch0-Train: loss: 0.22477, time: 31.359433889389038, memory used: 2891.77783203125
+Epoch0-Val: ap: 0.7548, time: 3.094019889831543, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch1-Train: loss: 0.21835, time: 32.175795793533325, memory used: 2891.77783203125
+Epoch1-Val: ap: 0.8264, time: 3.1215317249298096, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch2-Train: loss: 0.22408, time: 31.38647770881653, memory used: 2891.77783203125
+Epoch2-Val: ap: 0.8089, time: 3.3451216220855713, memory used: 2836.72705078125
+Epoch3-Train: loss: 0.21536, time: 29.281503677368164, memory used: 2891.77783203125
+Epoch3-Val: ap: 0.9022, time: 3.2486557960510254, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch4-Train: loss: 0.20907, time: 31.41629672050476, memory used: 2891.77783203125
+Epoch4-Val: ap: 0.9101, time: 2.9450113773345947, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch5-Train: loss: 0.21331, time: 31.55270743370056, memory used: 2891.77783203125
+Epoch5-Val: ap: 0.9118, time: 2.946134328842163, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch6-Train: loss: 0.21457, time: 31.285027265548706, memory used: 2891.77783203125
+Epoch6-Val: ap: 0.9110, time: 3.1317636966705322, memory used: 2836.72705078125
+Epoch7-Train: loss: 0.21379, time: 31.67658305168152, memory used: 2891.77783203125
+Epoch7-Val: ap: 0.9124, time: 3.4252445697784424, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch8-Train: loss: 0.21024, time: 30.547968864440918, memory used: 2891.77783203125
+Epoch8-Val: ap: 0.9116, time: 3.1827034950256348, memory used: 2836.72705078125
+Epoch9-Train: loss: 0.20758, time: 31.394649267196655, memory used: 2891.77783203125
+Epoch9-Val: ap: 0.9154, time: 3.033440351486206, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch10-Train: loss: 0.20579, time: 31.008783102035522, memory used: 2891.77783203125
+Epoch10-Val: ap: 0.9153, time: 2.971039056777954, memory used: 2836.72705078125
+Epoch11-Train: loss: 0.20493, time: 31.170194625854492, memory used: 2891.77783203125
+Epoch11-Val: ap: 0.9156, time: 3.060263156890869, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch12-Train: loss: 0.20835, time: 31.31165075302124, memory used: 2891.77783203125
+Epoch12-Val: ap: 0.9189, time: 2.896430492401123, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch13-Train: loss: 0.20359, time: 31.482627153396606, memory used: 2891.77783203125
+Epoch13-Val: ap: 0.9190, time: 3.428652763366699, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch14-Train: loss: 0.20881, time: 30.880487203598022, memory used: 2891.77783203125
+Epoch14-Val: ap: 0.9200, time: 3.457432746887207, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch15-Train: loss: 0.20138, time: 31.443599462509155, memory used: 2891.77783203125
+Epoch15-Val: ap: 0.9189, time: 3.0546627044677734, memory used: 2836.72705078125
+Epoch16-Train: loss: 0.20789, time: 31.131760835647583, memory used: 2891.77783203125
+Epoch16-Val: ap: 0.9202, time: 3.031139373779297, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch17-Train: loss: 0.20756, time: 31.005496978759766, memory used: 2891.77783203125
+Epoch17-Val: ap: 0.9167, time: 2.9838297367095947, memory used: 2836.72705078125
+Epoch18-Train: loss: 0.20737, time: 31.684491395950317, memory used: 2891.77783203125
+Epoch18-Val: ap: 0.9211, time: 3.290698289871216, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch19-Train: loss: 0.21000, time: 30.7653751373291, memory used: 2891.77783203125
+Epoch19-Val: ap: 0.9213, time: 3.361593246459961, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch20-Train: loss: 0.21434, time: 31.370037078857422, memory used: 2891.77783203125
+Epoch20-Val: ap: 0.9232, time: 3.0440471172332764, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch21-Train: loss: 0.20774, time: 31.678812503814697, memory used: 2891.77783203125
+Epoch21-Val: ap: 0.9219, time: 2.9415199756622314, memory used: 2836.72705078125
+Epoch22-Train: loss: 0.20823, time: 31.804040908813477, memory used: 2891.77783203125
+Epoch22-Val: ap: 0.9246, time: 2.9641366004943848, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch23-Train: loss: 0.21060, time: 31.80906105041504, memory used: 2891.77783203125
+Epoch23-Val: ap: 0.9253, time: 2.940448045730591, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch24-Train: loss: 0.20876, time: 31.436299800872803, memory used: 2891.77783203125
+Epoch24-Val: ap: 0.9254, time: 3.498379707336426, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch25-Train: loss: 0.21371, time: 31.60308051109314, memory used: 2891.77783203125
+Epoch25-Val: ap: 0.9255, time: 3.018393039703369, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch26-Train: loss: 0.20688, time: 31.023048639297485, memory used: 2891.77783203125
+Epoch26-Val: ap: 0.9258, time: 2.9919145107269287, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch27-Train: loss: 0.20706, time: 31.91036081314087, memory used: 2891.77783203125
+Epoch27-Val: ap: 0.9255, time: 2.9750094413757324, memory used: 2836.72705078125
+Epoch28-Train: loss: 0.20858, time: 31.014398336410522, memory used: 2891.77783203125
+Epoch28-Val: ap: 0.9259, time: 2.994459390640259, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch29-Train: loss: 0.21283, time: 31.21032452583313, memory used: 2891.77783203125
+Epoch29-Val: ap: 0.9267, time: 3.532374143600464, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch30-Train: loss: 0.20598, time: 31.797505378723145, memory used: 2891.77783203125
+Epoch30-Val: ap: 0.9260, time: 2.9673140048980713, memory used: 2836.72705078125
+Epoch31-Train: loss: 0.21221, time: 31.044559478759766, memory used: 2891.77783203125
+Epoch31-Val: ap: 0.9266, time: 3.0099449157714844, memory used: 2836.72705078125
+Epoch32-Train: loss: 0.20545, time: 31.267112970352173, memory used: 2891.77783203125
+Epoch32-Val: ap: 0.9265, time: 2.9513614177703857, memory used: 2836.72705078125
+Epoch33-Train: loss: 0.20688, time: 31.22053098678589, memory used: 2891.77783203125
+Epoch33-Val: ap: 0.9278, time: 3.0675323009490967, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch34-Train: loss: 0.20883, time: 31.63918685913086, memory used: 2891.77783203125
+Epoch34-Val: ap: 0.9267, time: 3.592315912246704, memory used: 2836.72705078125
+Epoch35-Train: loss: 0.21093, time: 31.598946809768677, memory used: 2891.77783203125
+Epoch35-Val: ap: 0.9277, time: 3.247051477432251, memory used: 2836.72705078125
+Epoch36-Train: loss: 0.20995, time: 31.792869567871094, memory used: 2891.77783203125
+Epoch36-Val: ap: 0.9280, time: 3.00429368019104, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch37-Train: loss: 0.20577, time: 31.664098262786865, memory used: 2891.77783203125
+Epoch37-Val: ap: 0.9287, time: 3.1025102138519287, memory used: 2836.72705078125
+Saving the best model.
+Val time score has been saved at time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+Epoch38-Train: loss: 0.20761, time: 32.23094892501831, memory used: 2891.77783203125
+Epoch38-Val: ap: 0.9277, time: 3.1222152709960938, memory used: 2836.72705078125
+Epoch39-Train: loss: 0.20860, time: 31.9488787651062, memory used: 2891.77783203125
+Epoch39-Val: ap: 0.9279, time: 3.4640650749206543, memory used: 2836.72705078125
+Epoch40-Train: loss: 0.20882, time: 31.88653063774109, memory used: 2891.77783203125
+Epoch40-Val: ap: 0.9278, time: 3.0928690433502197, memory used: 2836.72705078125
+Epoch41-Train: loss: 0.20910, time: 31.30564308166504, memory used: 2891.77783203125
+Epoch41-Val: ap: 0.9284, time: 3.02815842628479, memory used: 2836.72705078125
+Epoch42-Train: loss: 0.20467, time: 31.6614887714386, memory used: 2891.77783203125
+Epoch42-Val: ap: 0.9272, time: 3.033299446105957, memory used: 2836.72705078125
+
+Loading the best model.
+Epoch37-Test-Neg_sam99: time: 84.61733269691467, ap: 0.6753, mrr: 0.7642, hr@10: 0.8325, memory used: 5370.07177734375
+Test time score has been saved at time_score_cache/superuser/test_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200
+
+Num_epochs: 43, total_train_time: 1349.878675, total_val_time: 134.592982, total_test_time_neg99: 84.617333, memory_train: 2891.77783203125, memory_val: 2836.72705078125, memory_test: 5370.07177734375.

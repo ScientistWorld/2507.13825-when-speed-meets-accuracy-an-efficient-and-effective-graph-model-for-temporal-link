@@ -1,0 +1,42 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "reddit_link_prediction": {
+      "_slice": "test",
+      "results": {
+        "RT_constant": {
+          "ap": 1.0000000000000002,
+          "hr_at_10": 100.0,
+          "infer_peak_mem_mb": 0.0,
+          "mrr": 100.0,
+          "train_peak_mem_mb": 0.0
+        }
+      }
+    },
+    "superuser_link_prediction": {
+      "_slice": "test",
+      "results": {
+        "RT_constant": {
+          "ap": 0.9999999999999999,
+          "hr_at_10": 100.0,
+          "infer_peak_mem_mb": 0.0,
+          "mrr": 100.0,
+          "train_peak_mem_mb": 0.0
+        }
+      }
+    },
+    "wikitalk_link_prediction": {
+      "_slice": "test",
+      "results": {
+        "RT_constant": {
+          "ap": 1.0,
+          "hr_at_10": 100.0,
+          "infer_peak_mem_mb": 0.0,
+          "mrr": 100.0,
+          "train_peak_mem_mb": 0.0
+        }
+      }
+    }
+  }
+}
+rc=0

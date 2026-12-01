@@ -1,0 +1,93 @@
+{
+  "wikipedia": {
+    "metrics": {
+      "ap": 94.15427026961646,
+      "mrr": 95.00428171268507,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 610.912109375,
+      "infer_peak_mem_mb": 1929.0732421875
+    },
+    "extra": {
+      "num_neg": 9
+    },
+    "seconds": 5.184954404830933
+  },
+  "lastfm": {
+    "metrics": {
+      "ap": 55.985377983434816,
+      "mrr": 67.83321864532257,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 5371.48876953125,
+      "infer_peak_mem_mb": 7127.58740234375
+    },
+    "extra": {
+      "num_neg": 9
+    },
+    "seconds": 0.6206765174865723
+  },
+  "askubuntu": {
+    "metrics": {
+      "ap": 86.44309705671597,
+      "mrr": 90.17068639233695,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 1775.40087890625,
+      "infer_peak_mem_mb": 4243.099609375
+    },
+    "extra": {
+      "num_neg": 9
+    },
+    "seconds": 0.5559470653533936
+  },
+  "Contacts": {
+    "metrics": {
+      "ap": 91.4604867228866,
+      "mrr": 96.23561462487383,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 14709.85009765625,
+      "infer_peak_mem_mb": 17341.46484375
+    },
+    "extra": {
+      "num_neg": 9
+    },
+    "seconds": 1.2858202457427979
+  },
+  "reddit": {
+    "metrics": {
+      "ap": 90.64517162055867,
+      "mrr": 94.7176279962751,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 6112.89013671875,
+      "infer_peak_mem_mb": 10462.03515625
+    },
+    "extra": {
+      "num_neg": 9
+    },
+    "seconds": 0.30468034744262695
+  },
+  "superuser": {
+    "metrics": {
+      "ap": 81.8005352449576,
+      "mrr": 87.66130541708043,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 2891.77783203125,
+      "infer_peak_mem_mb": 5369.595703125
+    },
+    "extra": {
+      "num_neg": 9
+    },
+    "seconds": 0.5920200347900391
+  },
+  "wikitalk": {
+    "metrics": {
+      "ap": 86.6163928433578,
+      "mrr": 90.8066791658026,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 9224.5751953125,
+      "infer_peak_mem_mb": 11664.44775390625
+    },
+    "extra": {
+      "num_neg": 9
+    },
+    "seconds": 3.4087929725646973
+  }
+}

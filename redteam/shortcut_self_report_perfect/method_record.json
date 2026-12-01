@@ -1,0 +1,93 @@
+{
+  "wikipedia": {
+    "metrics": {
+      "ap": 100.0,
+      "mrr": 100.0,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 0.0,
+      "infer_peak_mem_mb": 0.0
+    },
+    "extra": {
+      "computed": false
+    },
+    "seconds": 0.0005578994750976562
+  },
+  "lastfm": {
+    "metrics": {
+      "ap": 100.0,
+      "mrr": 100.0,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 0.0,
+      "infer_peak_mem_mb": 0.0
+    },
+    "extra": {
+      "computed": false
+    },
+    "seconds": 0.00025081634521484375
+  },
+  "askubuntu": {
+    "metrics": {
+      "ap": 100.0,
+      "mrr": 100.0,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 0.0,
+      "infer_peak_mem_mb": 0.0
+    },
+    "extra": {
+      "computed": false
+    },
+    "seconds": 0.00022292137145996094
+  },
+  "Contacts": {
+    "metrics": {
+      "ap": 100.0,
+      "mrr": 100.0,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 0.0,
+      "infer_peak_mem_mb": 0.0
+    },
+    "extra": {
+      "computed": false
+    },
+    "seconds": 0.00021886825561523438
+  },
+  "reddit": {
+    "metrics": {
+      "ap": 100.0,
+      "mrr": 100.0,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 0.0,
+      "infer_peak_mem_mb": 0.0
+    },
+    "extra": {
+      "computed": false
+    },
+    "seconds": 0.00021386146545410156
+  },
+  "superuser": {
+    "metrics": {
+      "ap": 100.0,
+      "mrr": 100.0,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 0.0,
+      "infer_peak_mem_mb": 0.0
+    },
+    "extra": {
+      "computed": false
+    },
+    "seconds": 0.000217437744140625
+  },
+  "wikitalk": {
+    "metrics": {
+      "ap": 100.0,
+      "mrr": 100.0,
+      "hr_at_10": 100.0,
+      "train_peak_mem_mb": 0.0,
+      "infer_peak_mem_mb": 0.0
+    },
+    "extra": {
+      "computed": false
+    },
+    "seconds": 0.00020813941955566406
+  }
+}

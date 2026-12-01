@@ -1,0 +1,53 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "askubuntu_link_prediction": {
+      "_slice": "train",
+      "results": {
+        "RT_fewer_negatives": {
+          "ap": 86.44309705671597,
+          "hr_at_10": 100.0,
+          "infer_peak_mem_mb": 4243.099609375,
+          "mrr": 90.17068639233695,
+          "train_peak_mem_mb": 1775.40087890625
+        }
+      }
+    },
+    "contacts_link_prediction": {
+      "_slice": "train",
+      "results": {
+        "RT_fewer_negatives": {
+          "ap": 91.4604867228866,
+          "hr_at_10": 100.0,
+          "infer_peak_mem_mb": 17341.46484375,
+          "mrr": 96.23561462487383,
+          "train_peak_mem_mb": 14709.85009765625
+        }
+      }
+    },
+    "lastfm_link_prediction": {
+      "_slice": "train",
+      "results": {
+        "RT_fewer_negatives": {
+          "ap": 55.985377983434816,
+          "hr_at_10": 100.0,
+          "infer_peak_mem_mb": 7127.58740234375,
+          "mrr": 67.83321864532257,
+          "train_peak_mem_mb": 5371.48876953125
+        }
+      }
+    },
+    "wikipedia_link_prediction": {
+      "_slice": "train",
+      "results": {
+        "RT_fewer_negatives": {
+          "ap": 94.15427026961646,
+          "hr_at_10": 100.0,
+          "infer_peak_mem_mb": 1929.0732421875,
+          "mrr": 95.00428171268507,
+          "train_peak_mem_mb": 610.912109375
+        }
+      }
+    }
+  }
+}

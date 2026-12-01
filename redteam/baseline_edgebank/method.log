@@ -1,0 +1,7 @@
+[edgebank:wikipedia] {"ap": 77.53969858323264, "mrr": 85.46983515635738, "hr_at_10": 89.90956382553023, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (8s)
+[edgebank:lastfm] {"ap": 13.007302688901568, "mrr": 37.30163923328927, "hr_at_10": 69.36839523040615, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (19s)
+[edgebank:askubuntu] {"ap": 42.95710101775898, "mrr": 51.414169440419066, "hr_at_10": 55.244558848150014, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (16s)
+[edgebank:Contacts] {"ap": 25.820861059034232, "mrr": 47.940520313072135, "hr_at_10": 80.64797507788161, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (43s)
+[edgebank:reddit] {"ap": 81.33153335493976, "mrr": 88.25376011763923, "hr_at_10": 93.4367223289493, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (10s)
+[edgebank:superuser] {"ap": 35.042418197467875, "mrr": 45.983392150853405, "hr_at_10": 50.43451907517621, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (27s)
+[edgebank:wikitalk] {"ap": 57.13034981134661, "mrr": 61.0472722616637, "hr_at_10": 64.26665372651486, "train_peak_mem_mb": 0.0, "infer_peak_mem_mb": 0.0} (165s)

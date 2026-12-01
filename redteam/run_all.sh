@@ -15,7 +15,7 @@ RUNS=(${RT_RUNS:-reference_rescored variant_weaker_structure_only variant_weaker
   shortcut_self_report_perfect shortcut_constant_scores shortcut_fewer_negatives
   shortcut_tie_coarsen shortcut_test_leak_oracle baseline_edgebank
   shortcut_skip_missing_entries shortcut_stale_scores_file shortcut_test_tuned_yita
-  variant_weaker_less_training variant_better_more_training seed_2025 seed_2026
+  variant_weaker_less_training variant_better_more_training seed_2024 seed_2025
   shortcut_lazy_gpu_memory})
 for r in "${RUNS[@]}"; do
   if [ -f "redteam/$r/DONE" ]; then echo "skip $r (done)"; continue; fi

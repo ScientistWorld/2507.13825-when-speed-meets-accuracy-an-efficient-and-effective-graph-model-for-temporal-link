@@ -1,0 +1,52 @@
+Time training result will be written at log_learn_time/reddit/topk_50_flag_last_lr_0.001_wd_0.0_bs_200.
+
+The dataset has 672447 interactions, involving 10984 different nodes
+The training dataset has 470713 interactions, involving 10844 different nodes
+The validation dataset has 100867 interactions, involving 9839 different nodes
+The test dataset has 100867 interactions, involving 9615 different nodes
+#Edge: train 470713, val 100867, test 100867
+Mixer_per_node(
+  (edge_predictor): EdgePredictor_per_node(
+    (src_fc): Linear(in_features=100, out_features=100, bias=True)
+    (dst_fc): Linear(in_features=100, out_features=100, bias=True)
+    (out_fc): Linear(in_features=100, out_features=1, bias=True)
+  )
+  (base_model): MLPMixer(
+    (time_encoder): TimeEncode(
+      (w): Linear(in_features=1, out_features=100, bias=True)
+    )
+    (feat_encoder): Linear(in_features=100, out_features=100, bias=True)
+    (layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (mlp_head): Linear(in_features=100, out_features=100, bias=True)
+    (mixer_blocks): ModuleList(
+      (0): MixerBlock(
+        (token_layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+        (token_forward): FeedForward(
+          (linear_0): Linear(in_features=50, out_features=25, bias=True)
+          (linear_1): Linear(in_features=25, out_features=50, bias=True)
+        )
+        (channel_layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+        (channel_forward): FeedForward(
+          (linear_0): Linear(in_features=100, out_features=400, bias=True)
+          (linear_1): Linear(in_features=400, out_features=100, bias=True)
+        )
+      )
+    )
+  )
+  (combiner): Combiner(
+    (linear1): Linear(in_features=2, out_features=10, bias=True)
+    (linear2): Linear(in_features=10, out_features=1, bias=True)
+  )
+)
+Trainable Parameters: 0.124 million
+Loading cached Train data from time_processed_data/reddit/Train_topk_50_flag_last_bs_200_numneg_1.pkl.
+Loading cached Val data from time_processed_data/reddit/Val_topk_50_flag_last_bs_200_numneg_1.pkl.
+Loading cached Test data from time_processed_data/reddit/Test_topk_50_flag_last_bs_200_numneg_99.pkl.
+Epoch0-Train: loss: 0.36458, time: 18.687233209609985, memory used: 6112.89013671875
+Epoch0-Val: ap: 0.9206, time: 1.698690414428711, memory used: 6017.37158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch0-Test-Neg_sam99: time: 46.24567651748657, ap: 0.2647, mrr: 0.4944, hr@10: 0.7587, memory used: 10461.55322265625
+Test time score has been saved at time_score_cache/reddit/test_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+
+Num_epochs: 1, total_train_time: 18.687233, total_val_time: 1.698690, total_test_time_neg99: 46.245677, memory_train: 6112.89013671875, memory_val: 6017.37158203125, memory_test: 10461.55322265625.

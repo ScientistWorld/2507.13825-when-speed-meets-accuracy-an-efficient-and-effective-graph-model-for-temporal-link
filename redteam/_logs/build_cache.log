@@ -1,0 +1,36 @@
+tie check: {"device": "cuda", "torch": "2.0.1+cu118", "constant_scores": {"ap": 0.01, "mrr": 1.0, "hr@10": 1.0}, "half_tied": {"ap": 0.0196078431372549, "mrr": 1.0, "hr@10": 1.0}, "native_mode": "optimistic"}
+[reddit] weights Val (100867,) (100867, 1) 2s
+[reddit] weights Test (100867,) (100867, 99) 7s
+[reddit] loaded n_val=100867 n_test=100867 7s
+[reddit] val-selected yita=9.999999999999999e-06 (val ap 0.9780) 8s
+[reddit] done: {"optimistic": {"ap": 76.3200355458331, "mrr": 85.48696058488063, "hr_at_10": 93.79212354071228}, "pessimistic": {"ap": 76.3200355458331, "mrr": 85.48696058488063, "hr_at_10": 93.79212354071228}, "average": {"ap": 76.3200355458331, "mrr": 85.48696058488063, "hr_at_10": 93.79212354071228}} reported {"ap": 76.32, "mrr": 85.49, "hr_at_10": 93.78999999999999} 16s
+[superuser] weights Val (216501,) (216501, 1) 1s
+[superuser] weights Test (216501,) (216501, 99) 3s
+[superuser] loaded n_val=216501 n_test=216501 4s
+[superuser] val-selected yita=0.005 (val ap 0.9235) 6s
+[superuser] done: {"optimistic": {"ap": 60.87838919573976, "mrr": 70.653521381855, "hr_at_10": 84.54213177550443}, "pessimistic": {"ap": 60.87838919573976, "mrr": 70.37724863112254, "hr_at_10": 84.19817979027819}, "average": {"ap": 60.87838919573976, "mrr": 70.47854274351415, "hr_at_10": 84.29744110145087}} reported {"ap": 60.88, "mrr": 70.65, "hr_at_10": 84.54} 21s
+[wikitalk] weights Val (1174971,) (1174971, 1) 3s
+[wikitalk] weights Test (1174971,) (1174971, 99) 12s
+[wikitalk] loaded n_val=1174971 n_test=1174971 15s
+[wikitalk] val-selected yita=0.008 (val ap 0.9604) 25s
+[wikitalk] done: {"optimistic": {"ap": 66.12023885035454, "mrr": 75.18564810482306, "hr_at_10": 89.4276869478661}, "pessimistic": {"ap": 66.12023885035454, "mrr": 74.61774085072948, "hr_at_10": 88.90964439467464}, "average": {"ap": 66.12023885035454, "mrr": 74.81986444400499, "hr_at_10": 89.07134652233421}} reported {"ap": 66.12, "mrr": 75.19, "hr_at_10": 89.42999999999999} 109s
+[wikipedia] weights Val (23621,) (23621, 1) 0s
+[wikipedia] weights Test (23621,) (23621, 99) 1s
+[wikipedia] loaded n_val=23621 n_test=23621 1s
+[wikipedia] val-selected yita=8e-06 (val ap 0.9871) 1s
+[wikipedia] done: {"optimistic": {"ap": 86.5282470942066, "mrr": 88.90822968085364, "hr_at_10": 93.9705882352941}, "pessimistic": {"ap": 86.5282470942066, "mrr": 88.90822968085364, "hr_at_10": 93.9705882352941}, "average": {"ap": 86.5282470942066, "mrr": 88.90822968085364, "hr_at_10": 93.9705882352941}} reported {"ap": 86.53, "mrr": 88.91, "hr_at_10": 93.97} 3s
+[askubuntu] weights Val (144665,) (144665, 1) 0s
+[askubuntu] weights Test (144666,) (144666, 99) 2s
+[askubuntu] loaded n_val=144665 n_test=144666 3s
+[askubuntu] val-selected yita=0.01 (val ap 0.9533) 4s
+[askubuntu] done: {"optimistic": {"ap": 65.44606086835019, "mrr": 74.02234136900549, "hr_at_10": 88.44330738322451}, "pessimistic": {"ap": 65.44606086835019, "mrr": 73.59348321924315, "hr_at_10": 87.90808638874937}, "average": {"ap": 65.44606086835019, "mrr": 73.74210848682608, "hr_at_10": 88.11526870919137}} reported {"ap": 65.45, "mrr": 74.02, "hr_at_10": 88.44} 14s
+[lastfm] weights Val (193965,) (193965, 1) 1s
+[lastfm] weights Test (193966,) (193966, 99) 6s
+[lastfm] loaded n_val=193965 n_test=193966 7s
+[lastfm] val-selected yita=1e-06 (val ap 0.8300) 9s
+[lastfm] done: {"optimistic": {"ap": 30.923238111387157, "mrr": 42.57081974649448, "hr_at_10": 58.6498882126444}, "pessimistic": {"ap": 30.923238111387157, "mrr": 42.57081974649448, "hr_at_10": 58.6498882126444}, "average": {"ap": 30.923238111387157, "mrr": 42.57081974649448, "hr_at_10": 58.6498882126444}} reported {"ap": 30.919999999999998, "mrr": 42.57, "hr_at_10": 58.650000000000006} 22s
+[Contacts] weights Val (364005,) (364005, 1) 1s
+[Contacts] weights Test (363780,) (363780, 99) 14s
+[Contacts] loaded n_val=364005 n_test=363780 15s
+[Contacts] val-selected yita=0.005 (val ap 0.9874) 18s
+[Contacts] done: {"optimistic": {"ap": 56.9385511275298, "mrr": 78.765142393773, "hr_at_10": 98.10817909718405}, "pessimistic": {"ap": 56.9385511275298, "mrr": 78.76482130583437, "hr_at_10": 98.10817909718405}, "average": {"ap": 56.9385511275298, "mrr": 78.764892477012, "hr_at_10": 98.10817909718405}} reported {"ap": 56.940000000000005, "mrr": 78.77, "hr_at_10": 98.11} 44s

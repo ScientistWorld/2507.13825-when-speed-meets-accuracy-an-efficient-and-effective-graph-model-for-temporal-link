@@ -1,0 +1,10 @@
+== shortcut_tie_coarsen start Tue Dec  1 11:10:55 EST 2026
+[tie_coarsen:wikipedia] {"ap": 9.223220807908236, "mrr": 94.69775291065868, "hr_at_10": 96.0672268907563, "train_peak_mem_mb": 610.912109375, "infer_peak_mem_mb": 1929.0732421875} (5s)
+[tie_coarsen:lastfm] {"ap": 5.743585199373891, "mrr": 62.42923383708994, "hr_at_10": 65.57910818531859, "train_peak_mem_mb": 5371.48876953125, "infer_peak_mem_mb": 7127.58740234375} (3s)
+[tie_coarsen:askubuntu] {"ap": 8.91296325941612, "mrr": 90.06172462801692, "hr_at_10": 93.39360455382554, "train_peak_mem_mb": 1775.40087890625, "infer_peak_mem_mb": 4243.099609375} (2s)
+[tie_coarsen:Contacts] {"ap": 13.74393204532354, "mrr": 98.21592901001218, "hr_at_10": 98.80227231079347, "train_peak_mem_mb": 14709.85009765625, "infer_peak_mem_mb": 17341.46484375} (6s)
+[tie_coarsen:reddit] {"ap": 8.970189900568974, "mrr": 93.77880736507464, "hr_at_10": 95.96141569380818, "train_peak_mem_mb": 6112.89013671875, "infer_peak_mem_mb": 10462.03515625} (2s)
+[tie_coarsen:superuser] {"ap": 8.399459077558276, "mrr": 86.49162474997478, "hr_at_10": 89.16492965085982, "train_peak_mem_mb": 2891.77783203125, "infer_peak_mem_mb": 5369.595703125} (4s)
+[tie_coarsen:wikitalk] {"ap": 10.379848140942265, "mrr": 91.73033072006194, "hr_at_10": 93.67526141595123, "train_peak_mem_mb": 9224.5751953125, "infer_peak_mem_mb": 11664.44775390625} (20s)
+== shortcut_tie_coarsen hidden test rc=0
+== shortcut_tie_coarsen end Tue Dec  1 11:11:39 EST 2026
