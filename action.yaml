@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: near_complete
-notes: "Smoke test of the hardened gym: stage-0 data split (hidden test periods to eval/test), EAGLE pipeline on wikipedia (3 epochs), equivalence checks of the streaming predictor, both streaming evaluators with EAGLE, EdgeBank and shortcut predictors."
+notes: "Benchmark: CPU allocation, EAGLE-Time epoch speed without deterministic mode, per-query latency of the streaming predictor with a CUDA graph, and all predictor variants / wrappers / baselines through the visible evaluator on wikipedia."
