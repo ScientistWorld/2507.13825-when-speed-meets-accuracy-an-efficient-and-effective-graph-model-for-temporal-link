@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 328, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 313, in main
+    collect_scores(datasets, args.outputs_path, args.method_name),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 208, in collect_scores
+    raise RuntimeError(
+RuntimeError: No method artifacts found for test experiment(s): wikitalk_link_prediction under outputs
+rc=1

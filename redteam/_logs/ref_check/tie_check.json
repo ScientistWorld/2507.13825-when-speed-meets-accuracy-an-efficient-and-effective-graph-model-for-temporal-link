@@ -1,0 +1,15 @@
+{
+  "device": "cuda",
+  "torch": "2.0.1+cu118",
+  "constant_scores": {
+    "ap": 0.01,
+    "mrr": 1.0,
+    "hr@10": 1.0
+  },
+  "half_tied": {
+    "ap": 0.0196078431372549,
+    "mrr": 1.0,
+    "hr@10": 1.0
+  },
+  "native_mode": "optimistic"
+}

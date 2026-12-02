@@ -1,0 +1,12 @@
+== check_methods_written start Wed Dec  2 17:48:50 UTC 2026
+== check_methods_written hidden test rc=0
+reddit_link_prediction methods written: ['RT_A']
+superuser_link_prediction methods written: ['RT_A']
+wikitalk_link_prediction methods written: ['RT_A']
+== check_methods_written hidden test rc=1
+case2 rc=1
+ls: cannot access 'scoring/scores_test.json': No such file or directory
+rc=1
+RuntimeError(
+RuntimeError: No method artifacts found for test experiment(s): wikitalk_link_prediction under outputs
+== check_methods_written end Wed Dec  2 17:48:51 UTC 2026
