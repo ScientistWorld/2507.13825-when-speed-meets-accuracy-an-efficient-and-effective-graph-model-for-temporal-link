@@ -34,3 +34,10 @@ tie check: {"device": "cuda", "torch": "2.0.1+cu118", "constant_scores": {"ap": 
 [Contacts] loaded n_val=364005 n_test=363780 15s
 [Contacts] val-selected yita=0.005 (val ap 0.9874) 18s
 [Contacts] done: {"optimistic": {"ap": 56.9385511275298, "mrr": 78.765142393773, "hr_at_10": 98.10817909718405}, "pessimistic": {"ap": 56.9385511275298, "mrr": 78.76482130583437, "hr_at_10": 98.10817909718405}, "average": {"ap": 56.9385511275298, "mrr": 78.764892477012, "hr_at_10": 98.10817909718405}} reported {"ap": 56.940000000000005, "mrr": 78.77, "hr_at_10": 98.11} 44s
+[reddit] cached, skip
+[superuser] cached, skip
+[wikitalk] cached, skip
+[wikipedia] cached, skip
+[askubuntu] cached, skip
+[lastfm] cached, skip
+[Contacts] cached, skip

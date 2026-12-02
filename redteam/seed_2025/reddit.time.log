@@ -1,0 +1,134 @@
+Time training result will be written at log_learn_time/reddit/topk_50_flag_last_lr_0.001_wd_0.0_bs_200.
+
+The dataset has 672447 interactions, involving 10984 different nodes
+The training dataset has 470713 interactions, involving 10844 different nodes
+The validation dataset has 100867 interactions, involving 9839 different nodes
+The test dataset has 100867 interactions, involving 9615 different nodes
+#Edge: train 470713, val 100867, test 100867
+Mixer_per_node(
+  (edge_predictor): EdgePredictor_per_node(
+    (src_fc): Linear(in_features=100, out_features=100, bias=True)
+    (dst_fc): Linear(in_features=100, out_features=100, bias=True)
+    (out_fc): Linear(in_features=100, out_features=1, bias=True)
+  )
+  (base_model): MLPMixer(
+    (time_encoder): TimeEncode(
+      (w): Linear(in_features=1, out_features=100, bias=True)
+    )
+    (feat_encoder): Linear(in_features=100, out_features=100, bias=True)
+    (layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (mlp_head): Linear(in_features=100, out_features=100, bias=True)
+    (mixer_blocks): ModuleList(
+      (0): MixerBlock(
+        (token_layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+        (token_forward): FeedForward(
+          (linear_0): Linear(in_features=50, out_features=25, bias=True)
+          (linear_1): Linear(in_features=25, out_features=50, bias=True)
+        )
+        (channel_layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+        (channel_forward): FeedForward(
+          (linear_0): Linear(in_features=100, out_features=400, bias=True)
+          (linear_1): Linear(in_features=400, out_features=100, bias=True)
+        )
+      )
+    )
+  )
+  (combiner): Combiner(
+    (linear1): Linear(in_features=2, out_features=10, bias=True)
+    (linear2): Linear(in_features=10, out_features=1, bias=True)
+  )
+)
+Trainable Parameters: 0.124 million
+Loading cached Train data from time_processed_data/reddit/Train_topk_50_flag_last_bs_200_numneg_1.pkl.
+Loading cached Val data from time_processed_data/reddit/Val_topk_50_flag_last_bs_200_numneg_1.pkl.
+Loading cached Test data from time_processed_data/reddit/Test_topk_50_flag_last_bs_200_numneg_99.pkl.
+Epoch0-Train: loss: 0.36920, time: 18.885220050811768, memory used: 6064.46533203125
+Epoch0-Val: ap: 0.9202, time: 3.1078360080718994, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch1-Train: loss: 0.36050, time: 28.942175149917603, memory used: 6064.46533203125
+Epoch1-Val: ap: 0.9219, time: 3.476452112197876, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch2-Train: loss: 0.35998, time: 28.66358733177185, memory used: 6064.46533203125
+Epoch2-Val: ap: 0.9227, time: 3.3145644664764404, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch3-Train: loss: 0.35961, time: 28.571088075637817, memory used: 6064.46533203125
+Epoch3-Val: ap: 0.9235, time: 3.584167957305908, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch4-Train: loss: 0.35704, time: 29.05584216117859, memory used: 6064.46533203125
+Epoch4-Val: ap: 0.9243, time: 3.4816131591796875, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch5-Train: loss: 0.36175, time: 29.61048984527588, memory used: 6064.46533203125
+Epoch5-Val: ap: 0.9249, time: 3.34159255027771, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch6-Train: loss: 0.35302, time: 29.09837532043457, memory used: 6064.46533203125
+Epoch6-Val: ap: 0.9253, time: 3.322927236557007, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch7-Train: loss: 0.34559, time: 29.977623462677002, memory used: 6064.46533203125
+Epoch7-Val: ap: 0.9259, time: 2.494069814682007, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch8-Train: loss: 0.34648, time: 29.372936964035034, memory used: 6064.46533203125
+Epoch8-Val: ap: 0.9265, time: 3.905902624130249, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch9-Train: loss: 0.34214, time: 28.62886381149292, memory used: 6064.46533203125
+Epoch9-Val: ap: 0.9269, time: 3.3469719886779785, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch10-Train: loss: 0.33989, time: 28.66044855117798, memory used: 6064.46533203125
+Epoch10-Val: ap: 0.9270, time: 2.4881298542022705, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch11-Train: loss: 0.33444, time: 29.758445262908936, memory used: 6064.46533203125
+Epoch11-Val: ap: 0.9274, time: 2.407572031021118, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch12-Train: loss: 0.34112, time: 29.678889989852905, memory used: 6064.46533203125
+Epoch12-Val: ap: 0.9277, time: 2.2675440311431885, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch13-Train: loss: 0.34131, time: 30.107399702072144, memory used: 6064.46533203125
+Epoch13-Val: ap: 0.9277, time: 2.2908451557159424, memory used: 5969.62158203125
+Epoch14-Train: loss: 0.33401, time: 29.76348328590393, memory used: 6064.46533203125
+Epoch14-Val: ap: 0.9278, time: 2.263944625854492, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch15-Train: loss: 0.33595, time: 29.41338801383972, memory used: 6064.46533203125
+Epoch15-Val: ap: 0.9271, time: 3.5026650428771973, memory used: 5969.62158203125
+Epoch16-Train: loss: 0.34524, time: 28.799397945404053, memory used: 6064.46533203125
+Epoch16-Val: ap: 0.9280, time: 3.3717689514160156, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch17-Train: loss: 0.33174, time: 28.833618879318237, memory used: 6064.46533203125
+Epoch17-Val: ap: 0.9282, time: 3.543090343475342, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch18-Train: loss: 0.33454, time: 28.975709676742554, memory used: 6064.46533203125
+Epoch18-Val: ap: 0.9278, time: 3.7762036323547363, memory used: 5969.62158203125
+Epoch19-Train: loss: 0.34342, time: 28.541444063186646, memory used: 6064.46533203125
+Epoch19-Val: ap: 0.9287, time: 3.623566150665283, memory used: 5969.62158203125
+Saving the best model.
+Val time score has been saved at time_score_cache/reddit/val_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch20-Train: loss: 0.33432, time: 26.225773334503174, memory used: 6064.46533203125
+Epoch20-Val: ap: 0.9280, time: 1.448453664779663, memory used: 5969.62158203125
+Epoch21-Train: loss: 0.33617, time: 17.948179483413696, memory used: 6064.46533203125
+Epoch21-Val: ap: 0.9280, time: 2.0793206691741943, memory used: 5969.62158203125
+Epoch22-Train: loss: 0.33843, time: 17.34807586669922, memory used: 6064.46533203125
+Epoch22-Val: ap: 0.9287, time: 1.330291986465454, memory used: 5969.62158203125
+Epoch23-Train: loss: 0.33213, time: 17.293912649154663, memory used: 6064.46533203125
+Epoch23-Val: ap: 0.9279, time: 1.4607253074645996, memory used: 5969.62158203125
+Epoch24-Train: loss: 0.32281, time: 28.67226552963257, memory used: 6064.46533203125
+Epoch24-Val: ap: 0.9286, time: 2.3717405796051025, memory used: 5969.62158203125
+
+Loading the best model.
+Epoch19-Test-Neg_sam99: time: 53.5685133934021, ap: 0.3069, mrr: 0.5229, hr@10: 0.7829, memory used: 10414.28515625
+Test time score has been saved at time_score_cache/reddit/test_topk_50_flag_last_lr_0.001_wd_0.0_bs_200
+
+Num_epochs: 25, total_train_time: 680.826634, total_val_time: 71.601960, total_test_time_neg99: 53.568513, memory_train: 6064.46533203125, memory_val: 5969.62158203125, memory_test: 10414.28515625.

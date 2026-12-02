@@ -1,4 +1,5 @@
 name, memory.total [MiB]
-NVIDIA H100 80GB HBM3, 81559 MiB
+NVIDIA A100 80GB PCIe, 81920 MiB
+NVIDIA A100 80GB PCIe, 81920 MiB
 /home/user/redteam/run_all.sh: line 11: free: command not found
-4
+8

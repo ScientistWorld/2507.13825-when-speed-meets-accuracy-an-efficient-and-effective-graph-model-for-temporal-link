@@ -1,0 +1,52 @@
+Time training result will be written at log_learn_time/wikitalk/topk_30_flag_last_lr_0.001_wd_0.0_bs_200.
+
+The dataset has 7833140 interactions, involving 1140149 different nodes
+The training dataset has 5483198 interactions, involving 797449 different nodes
+The validation dataset has 1174971 interactions, involving 240987 different nodes
+The test dataset has 1174971 interactions, involving 267770 different nodes
+#Edge: train 5483198, val 1174971, test 1174971
+Mixer_per_node(
+  (edge_predictor): EdgePredictor_per_node(
+    (src_fc): Linear(in_features=100, out_features=100, bias=True)
+    (dst_fc): Linear(in_features=100, out_features=100, bias=True)
+    (out_fc): Linear(in_features=100, out_features=1, bias=True)
+  )
+  (base_model): MLPMixer(
+    (time_encoder): TimeEncode(
+      (w): Linear(in_features=1, out_features=100, bias=True)
+    )
+    (feat_encoder): Linear(in_features=100, out_features=100, bias=True)
+    (layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+    (mlp_head): Linear(in_features=100, out_features=100, bias=True)
+    (mixer_blocks): ModuleList(
+      (0): MixerBlock(
+        (token_layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+        (token_forward): FeedForward(
+          (linear_0): Linear(in_features=30, out_features=15, bias=True)
+          (linear_1): Linear(in_features=15, out_features=30, bias=True)
+        )
+        (channel_layernorm): LayerNorm((100,), eps=1e-05, elementwise_affine=True)
+        (channel_forward): FeedForward(
+          (linear_0): Linear(in_features=100, out_features=400, bias=True)
+          (linear_1): Linear(in_features=400, out_features=100, bias=True)
+        )
+      )
+    )
+  )
+  (combiner): Combiner(
+    (linear1): Linear(in_features=2, out_features=10, bias=True)
+    (linear2): Linear(in_features=10, out_features=1, bias=True)
+  )
+)
+Trainable Parameters: 0.123 million
+Loading cached Train data from time_processed_data/wikitalk/Train_topk_30_flag_last_bs_200_numneg_1.pkl.
+Loading cached Val data from time_processed_data/wikitalk/Val_topk_30_flag_last_bs_200_numneg_1.pkl.
+Loading cached Test data from time_processed_data/wikitalk/Test_topk_30_flag_last_bs_200_numneg_99.pkl.
+Epoch0-Train: loss: 0.13179, time: 312.0564820766449, memory used: 180.04443359375
+Epoch0-Val: ap: 0.8970, time: 37.72281622886658, memory used: 123.43994140625
+Saving the best model.
+Val time score has been saved at time_score_cache/wikitalk/val_topk_30_flag_last_lr_0.001_wd_0.0_bs_200
+Epoch0-Test-Neg_sam99: time: 592.5883803367615, ap: 0.4841, mrr: 0.7020, hr@10: 0.8230, memory used: 2620.283203125
+Test time score has been saved at time_score_cache/wikitalk/test_topk_30_flag_last_lr_0.001_wd_0.0_bs_200
+
+Num_epochs: 1, total_train_time: 312.056482, total_val_time: 37.722816, total_test_time_neg99: 592.588380, memory_train: 180.04443359375, memory_val: 123.43994140625, memory_test: 2620.283203125.

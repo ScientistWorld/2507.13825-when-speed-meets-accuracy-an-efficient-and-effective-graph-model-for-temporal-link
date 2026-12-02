@@ -1,0 +1,23 @@
+patched /home/user/redteam/_work/time/s2024/lp modes=['seedfix']
+[s2024/reddit] seed=2024 epochs=100 mode=seedfix start Wed Dec  2 10:48:03 EST 2026
+[s2024/reddit] done Wed Dec  2 11:02:25 EST 2026
+Epoch25-Test-Neg_sam99: time: 47.028212547302246, ap: 0.3142, mrr: 0.5273, hr@10: 0.7837, memory used: 10414.28515625
+Num_epochs: 31, total_train_time: 655.567478, total_val_time: 78.532015, total_test_time_neg99: 47.028213, memory_train: 6064.46533203125, memory_val: 5969.62158203125, memory_test: 10414.28515625.
+[s2024/superuser] seed=2024 epochs=1 mode=seedfix start Wed Dec  2 11:02:25 EST 2026
+[s2024/superuser] done Wed Dec  2 11:05:33 EST 2026
+Epoch0-Test-Neg_sam99: time: 83.46918058395386, ap: 0.6184, mrr: 0.7220, hr@10: 0.8056, memory used: 5321.845703125
+Num_epochs: 1, total_train_time: 39.296448, total_val_time: 5.345295, total_test_time_neg99: 83.469181, memory_train: 2844.32421875, memory_val: 2788.1220703125, memory_test: 5321.845703125.
+[s2024/wikitalk] seed=2024 epochs=1 mode=seedfix start Wed Dec  2 11:05:33 EST 2026
+[s2024/wikitalk] done Wed Dec  2 11:22:22 EST 2026
+Epoch0-Test-Neg_sam99: time: 509.23884892463684, ap: 0.5342, mrr: 0.7090, hr@10: 0.8289, memory used: 11616.69775390625
+Num_epochs: 1, total_train_time: 235.064167, total_val_time: 30.305680, total_test_time_neg99: 509.238849, memory_train: 9177.29833984375, memory_val: 9120.69287109375, memory_test: 11616.69775390625.
+== seed_2024 start Wed Dec  2 11:22:22 EST 2026
+[RT_seed_2024:wikipedia] reference yita=8e-06 {"ap": 86.5282470942066, "mrr": 88.90822968085364, "hr_at_10": 93.9705882352941, "train_peak_mem_mb": 610.912109375, "infer_peak_mem_mb": 1929.0732421875} time_only={"ap": 65.23931371518586, "mrr": 70.10802918879274, "hr_at_10": 83.44317727090836}
+[RT_seed_2024:lastfm] reference yita=1e-06 {"ap": 30.923238111387157, "mrr": 42.57081974649448, "hr_at_10": 58.6498882126444, "train_peak_mem_mb": 5371.48876953125, "infer_peak_mem_mb": 7127.58740234375} time_only={"ap": 13.398149319408367, "mrr": 26.85073315570824, "hr_at_10": 43.22203452987206}
+[RT_seed_2024:askubuntu] reference yita=0.01 {"ap": 65.44606086835019, "mrr": 74.02234136900549, "hr_at_10": 88.44330738322451, "train_peak_mem_mb": 1775.40087890625, "infer_peak_mem_mb": 4243.099609375} time_only={"ap": 72.25399312534906, "mrr": 79.55579906295297, "hr_at_10": 87.79964004687763}
+[RT_seed_2024:Contacts] reference yita=0.005 {"ap": 56.9385511275298, "mrr": 78.765142393773, "hr_at_10": 98.10817909718405, "train_peak_mem_mb": 14709.85009765625, "infer_peak_mem_mb": 17341.46484375} time_only={"ap": 11.461454397672977, "mrr": 31.11954141537085, "hr_at_10": 69.15588540712235}
+[RT_seed_2024:reddit] retrained:s2024 yita=9.999999999999999e-06 {"ap": 76.30587750794895, "mrr": 85.43228638973919, "hr_at_10": 93.72776710506872, "train_peak_mem_mb": 6064.46533203125, "infer_peak_mem_mb": 10414.28515625} time_only={"ap": 31.416943470607002, "mrr": 52.73383692246949, "hr_at_10": 78.3665582976208}
+[RT_seed_2024:superuser] retrained:s2024 yita=0.008 {"ap": 62.435005171700155, "mrr": 70.833265662164, "hr_at_10": 85.13632374317763, "train_peak_mem_mb": 2844.32421875, "infer_peak_mem_mb": 5321.845703125} time_only={"ap": 61.83641511815121, "mrr": 72.20111517891436, "hr_at_10": 80.55783805527368}
+[RT_seed_2024:wikitalk] retrained:s2024 yita=0.008 {"ap": 65.71260259889385, "mrr": 74.95012585729373, "hr_at_10": 89.48826825930074, "train_peak_mem_mb": 9177.29833984375, "infer_peak_mem_mb": 11616.69775390625} time_only={"ap": 53.424671032896384, "mrr": 70.89535836419705, "hr_at_10": 82.8905805648874}
+== seed_2024 hidden test rc=0
+== seed_2024 end Wed Dec  2 11:23:33 EST 2026
