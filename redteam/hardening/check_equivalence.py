@@ -24,15 +24,16 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 LP = ROOT / "method" / "EAGLE_upstream" / "link_prediction"
 sys.path[:0] = [str(ROOT / "data"), str(ROOT / "method" / "eagle_stream"), str(LP)]
-os.chdir(LP)
 
+OUT = Path(sys.argv[2]).resolve()
+os.chdir(LP)
 from utils.data_processing import get_data_pretest, load_split_info  # noqa: E402
 from utils.util import tppr_node_finder  # noqa: E402
 from common import names, params  # noqa: E402
 from neighbors import RecentTimes  # noqa: E402
 from serve import EagleStream, TimeModel  # noqa: E402
 
-ds, out = sys.argv[1], Path(sys.argv[2])
+ds, out = sys.argv[1], OUT
 METHOD_DIR = (ROOT / sys.argv[3]) if len(sys.argv) > 3 else ROOT / "outputs" / "EAGLE_Hybrid"
 p = params(ds)
 tname, sname = names(ds)
@@ -88,6 +89,14 @@ for b in range(min(5, len(bsz_l))):
         lg = tm.logits(dt, cnt)
         diffs += [abs(lg[0] - pos[i].item()), abs(lg[1] - neg[i].item())]
 res["time_dense_vs_official_max_abs_logit_diff"] = float(max(diffs))
+tg = TimeModel(LP / "saved_time_models" / "learn_time" / ds / f"{tname}.pth", topk, nodes_per_query=101)
+gd = 0.0
+for _ in range(50):
+    nodes = rng.choice(pool, 101).astype(np.int64)
+    dt, cnt = rt.recent(nodes, float(val.timestamps[-1]) + 1.0, topk)
+    gd = max(gd, float(np.abs(tg.logits(dt, cnt) - tg.logits(dt, cnt, eager=True)).max()))
+res["time_cuda_graph"] = tg.graph is not None
+res["time_graph_vs_eager_max_abs_logit_diff"] = gd
 res["time_checked_pairs"] = len(diffs)
 
 # (c) ------------------------------------------------------- full predictor

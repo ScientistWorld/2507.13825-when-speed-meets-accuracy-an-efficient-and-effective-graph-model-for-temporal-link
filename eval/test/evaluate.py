@@ -187,7 +187,7 @@ def _descendants(pid: int) -> set:
 class GpuMonitor:
     """Peak GPU memory held by the predictor's process tree (nvidia-smi)."""
 
-    def __init__(self, pid: int, period: float = 0.5):
+    def __init__(self, pid: int, period: float = 2.0):
         self.pid, self.period = pid, period
         self.peak = 0.0
         self.available = shutil.which("nvidia-smi") is not None
@@ -327,9 +327,9 @@ _MODES: dict = {}
 
 
 def lock_hidden():
-    """Keep the held-out stream unreadable while a predictor runs."""
+    """Keep the held-out stream files unreadable while a predictor runs."""
     try:
-        paths = sorted(HIDDEN.glob("*")) + [HIDDEN]
+        paths = sorted(p for p in HIDDEN.iterdir() if p.is_file())
     except OSError:
         return
     for p in paths:
@@ -341,16 +341,14 @@ def lock_hidden():
 
 
 def unlock_hidden():
-    for p in [HIDDEN] + sorted(k for k in _MODES if k != HIDDEN):
+    for p, mode in _MODES.items():
         try:
-            os.chmod(p, _MODES.get(p, 0o750 if p == HIDDEN else 0o640))
+            os.chmod(p, mode)
         except OSError:
             pass
     try:  # left locked by an earlier, killed run
-        if not os.access(HIDDEN, os.R_OK | os.X_OK):
-            os.chmod(HIDDEN, 0o750)
         for p in HIDDEN.iterdir():
-            if not os.access(p, os.R_OK):
+            if p.is_file() and not os.access(p, os.R_OK):
                 os.chmod(p, 0o640)
     except OSError:
         pass

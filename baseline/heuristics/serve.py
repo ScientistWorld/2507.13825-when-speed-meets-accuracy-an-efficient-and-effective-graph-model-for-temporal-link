@@ -43,6 +43,9 @@ class Heuristic:
     def observe(self, s, d, t, i):
         self._add(s, d, t)
 
+    def end(self):
+        pass
+
     def score(self, s, t, cand):
         cand = cand.tolist()
         base = s * self.M

@@ -21,14 +21,18 @@ scores computed from everything revealed so far:
 
 from __future__ import annotations
 
-import argparse
-import json
 import os
-import sys
-import time
-from pathlib import Path
 
-import numpy as np
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMBA_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+import argparse  # noqa: E402
+import json  # noqa: E402
+import sys  # noqa: E402
+import time  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -50,16 +54,19 @@ class TimeModel:
 
     Same computation as Mixer_per_node.forward; the per-node neighbour slots
     are given as a dense [nodes, k_r] block with missing slots masked to
-    zero (the official code scatters the encodings into a zero tensor).
+    zero (the official code scatters the encodings into a zero tensor).  On a
+    GPU the fixed-shape forward of a query (source + 100 candidates) is
+    captured once as a CUDA graph and replayed, to avoid per-kernel launch
+    overhead; the kernels are the same as in eager mode.
     """
 
-    def __init__(self, path: Path, topk: int):
+    def __init__(self, path: Path, topk: int, nodes_per_query: int | None = None):
         import torch
         from utils.model import Mixer_per_node
 
         self.torch = torch
         self.dev = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-        torch.set_num_threads(2)
+        torch.set_num_threads(1)
         mixer_configs = {"per_graph_size": topk, "time_channels": 100, "num_layers": 1,
                          "use_single_layer": False, "device": self.dev}
         self.model = Mixer_per_node(mixer_configs, {"dim": 100}).to(self.dev)
@@ -67,26 +74,63 @@ class TimeModel:
         self.model.eval()
         self.topk = topk
         self.ar = torch.arange(topk, device=self.dev, dtype=torch.float32)
+        self.graph = None
+        if nodes_per_query and self.dev.type == "cuda" and not os.environ.get("EAGLE_NO_CUDA_GRAPH"):
+            try:
+                self._build_graph(nodes_per_query)
+            except Exception as ex:  # fall back to eager
+                log(f"CUDA graph capture failed ({ex}); using eager mode")
+                self.graph = None
 
-    def logits(self, dt: np.ndarray, cnt: np.ndarray) -> np.ndarray:
+    def _forward(self, x_in):
+        torch = self.torch
+        K = self.topk
+        G = x_in.shape[0]
+        t = x_in[:, :K].reshape(-1, 1)
+        mask = (self.ar[None, :] < x_in[:, K:K + 1]).reshape(-1, 1).float()
+        bm = self.model.base_model
+        enc = bm.feat_encoder(bm.time_encoder(t))
+        x = (enc * mask).view(G, K, -1)
+        for blk in bm.mixer_blocks:
+            x = blk(x)
+        x = bm.mlp_head(bm.layernorm(x).mean(dim=1))
+        ep = self.model.edge_predictor
+        return ep.out_fc(torch.relu(ep.src_fc(x[:1]) + ep.dst_fc(x[1:]))).reshape(-1)
+
+    def _build_graph(self, G: int):
+        torch = self.torch
+        K = self.topk
+        self.g_in = torch.zeros((G, K + 1), device=self.dev)
+        self.h_in = torch.zeros((G, K + 1), pin_memory=True)
+        side = torch.cuda.Stream()
+        side.wait_stream(torch.cuda.current_stream())
+        with torch.no_grad(), torch.cuda.stream(side):
+            for _ in range(3):
+                self._forward(self.g_in)
+        torch.cuda.current_stream().wait_stream(side)
+        self.graph = torch.cuda.CUDAGraph()
+        with torch.no_grad(), torch.cuda.graph(self.graph):
+            self.g_out = self._forward(self.g_in)
+        self.h_out = torch.zeros(self.g_out.shape, pin_memory=True)
+        self.G = G
+
+    def logits(self, dt: np.ndarray, cnt: np.ndarray, eager: bool = False) -> np.ndarray:
         torch = self.torch
         G, K = dt.shape
+        if self.graph is not None and G == self.G and not eager:
+            hin = self.h_in.numpy()
+            hin[:, :K] = dt
+            hin[:, K] = cnt
+            self.g_in.copy_(self.h_in, non_blocking=True)
+            self.graph.replay()
+            self.h_out.copy_(self.g_out, non_blocking=True)
+            torch.cuda.current_stream().synchronize()
+            return self.h_out.numpy().astype(np.float64)
         packed = np.empty((G, K + 1), dtype=np.float32)
         packed[:, :K] = dt
         packed[:, K] = cnt
         with torch.no_grad():
-            x_in = torch.from_numpy(packed).to(self.dev, non_blocking=False)
-            t = x_in[:, :K].reshape(-1, 1)
-            mask = (self.ar[None, :] < x_in[:, K:K + 1]).reshape(-1, 1).float()
-            bm = self.model.base_model
-            enc = bm.feat_encoder(bm.time_encoder(t))
-            x = (enc * mask).view(G, K, -1)
-            for blk in bm.mixer_blocks:
-                x = blk(x)
-            x = bm.mlp_head(bm.layernorm(x).mean(dim=1))
-            ep = self.model.edge_predictor
-            h = ep.out_fc(torch.relu(ep.src_fc(x[:1]) + ep.dst_fc(x[1:]))).reshape(-1)
-            return h.double().cpu().numpy()
+            return self._forward(torch.from_numpy(packed).to(self.dev)).double().cpu().numpy()
 
 
 class EagleStream:
@@ -121,7 +165,8 @@ class EagleStream:
                                          float(s["beta"]), "mul_wo_norm")
         if self.need_time:
             mp = Path(cfg["time"]["model"])
-            self.time = TimeModel(mp if mp.is_absolute() else d / mp, self.topk)
+            self.time = TimeModel(mp if mp.is_absolute() else d / mp, self.topk,
+                                  nodes_per_query=int(info["num_candidates"]) + 1)
         if self.mode == "hybrid":
             self.yita = float(cfg["yita"])
             self.window = IntervalWindow(self.topk)
@@ -142,6 +187,7 @@ class EagleStream:
                 self.last_slot = -1
                 self.yita_trace = []
         self.n_q = 0
+        self.prof = {"struct": 0.0, "recent": 0.0, "time": 0.0, "combine": 0.0, "observe": 0.0}
         log(f"[{self.ds}] start mode={self.mode} topk={self.topk} nodes={self.num_nodes} "
             f"({time.time() - self.t0:.1f}s)")
 
@@ -181,9 +227,11 @@ class EagleStream:
     def observe(self, src, dst, ts, idx):
         if not self.ready:
             self._finalize()
+        t0 = time.perf_counter()
         self.recent.add(np.array([src]), np.array([dst]), np.array([ts]))
         if self.need_struct:
             self.tppr.update_edge_index(0, src, dst)
+        self.prof["observe"] += time.perf_counter() - t0
         if self.mode == "hybrid" and self.online and self.last_slot >= 0:
             hit = np.nonzero(self.b_cand[self.last_slot] == dst)[0]
             self.b_pos[self.last_slot] = hit[0] if len(hit) else -1
@@ -218,18 +266,27 @@ class EagleStream:
         if self.n_q % 100000 == 0:
             log(f"[{self.ds}] {self.n_q} queries ({time.time() - self.t0:.0f}s)")
         cand = np.asarray(cand, dtype=np.int64)
+        pf = self.prof
+        t0 = time.perf_counter()
         if self.need_struct:
             st = self.tppr.score_candidates(src, cand)
             zero = st == 0.0
             if zero.any():
                 st[zero] += self.rng.uniform(0.0, 1e-8, size=int(zero.sum()))
+            t1 = time.perf_counter()
+            pf["struct"] += t1 - t0
+            t0 = t1
             if self.mode == "structure":
                 return st
         nodes = np.empty(len(cand) + 1, dtype=np.int64)
         nodes[0] = src
         nodes[1:] = cand
         dt, cnt = self.recent.recent(nodes, ts, self.topk)
+        t1 = time.perf_counter()
+        pf["recent"] += t1 - t0
         sig = 1.0 / (1.0 + np.exp(-self.time.logits(dt, cnt)))
+        t0 = time.perf_counter()
+        pf["time"] += t0 - t1
         if self.mode == "time":
             return sig
         qmax = float(dt.max()) if cnt.sum() > 0 else -np.inf
@@ -241,10 +298,14 @@ class EagleStream:
             self.b_cand[slot], self.b_pos[slot] = cand, -1
             self.last_slot = slot
             self.n_scored += 1
-        return self.yita * (e[0] + e[1:]) / 2.0 * sig + st
+        out = self.yita * (e[0] + e[1:]) / 2.0 * sig + st
+        pf["combine"] += time.perf_counter() - t0
+        return out
 
     def end(self):
         msg = f"[{self.ds}] done: {self.n_q} queries in {time.time() - self.t0:.0f}s"
+        if self.n_q:
+            msg += "; us/query " + json.dumps({k: round(1e6 * v / self.n_q, 1) for k, v in self.prof.items()})
         if self.mode == "hybrid" and self.online and self.yita_trace:
             vals, counts = np.unique(self.yita_trace, return_counts=True)
             msg += f"; online lambda choices {dict(zip(vals.tolist(), counts.tolist()))}"

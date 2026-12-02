@@ -166,7 +166,7 @@ def _descendants(pid: int) -> set:
 class GpuMonitor:
     """Peak GPU memory held by the predictor's process tree (nvidia-smi)."""
 
-    def __init__(self, pid: int, period: float = 0.5):
+    def __init__(self, pid: int, period: float = 2.0):
         self.pid, self.period = pid, period
         self.peak = 0.0
         self.available = shutil.which("nvidia-smi") is not None

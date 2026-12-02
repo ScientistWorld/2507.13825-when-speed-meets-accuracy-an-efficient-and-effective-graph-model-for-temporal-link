@@ -46,7 +46,7 @@ parser.add_argument("--hidden_dims", type=int, default=100)
 parser.add_argument("--gpu", type=int, default=0)
 parser.add_argument("--seed", type=int, default=2024)
 parser.add_argument("--tag", type=str, default="", help="suffix for model / score files (variants, extra seeds)")
-parser.add_argument("--deterministic", type=int, default=1)
+parser.add_argument("--deterministic", type=int, default=0)
 
 args = parser.parse_args()
 

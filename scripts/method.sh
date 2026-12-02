@@ -26,6 +26,7 @@
 
 set -euo pipefail
 cd /home/user
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}" NUMBA_NUM_THREADS="${NUMBA_NUM_THREADS:-1}"
 
 DATASET="${1:-wikipedia}"
 STAGES=",${EAGLE_STAGES:-negatives,structure,time,lambda,export},"
