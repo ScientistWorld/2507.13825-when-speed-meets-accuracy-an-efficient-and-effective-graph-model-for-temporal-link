@@ -1,20 +1,30 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Register a simple streaming baseline as a method folder under outputs/.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh edgebank   # memorisation of past pairs
+#   bash scripts/baseline.sh recency    # most recently active candidate
+#   bash scripts/baseline.sh combo      # edgebank, then candidate recency
+#
+# Each writes outputs/<Name>/predictor.json; scripts/evaluate_train.sh and
+# scripts/evaluate_test.sh then score it like any other method.  No training.
 
-set -e
-
+set -euo pipefail
 cd /home/user
 
-# TODO: run baseline
+RULE="${1:?usage: bash scripts/baseline.sh edgebank|recency|combo}"
+case "${RULE}" in
+  edgebank) NAME=EdgeBank ;;
+  recency) NAME=CandidateRecency ;;
+  combo) NAME=EdgeBank_Recency ;;
+  *) echo "unknown baseline ${RULE}" >&2; exit 1 ;;
+esac
+OUT="${BASELINE_OUTPUTS:-outputs}/${NAME}"
+mkdir -p "${OUT}"
+cat > "${OUT}/predictor.json" <<JSON
+{
+  "command": ["{python}", "baseline/heuristics/serve.py", "--rule", "${RULE}"],
+  "description": "hand-written streaming baseline (${RULE})"
+}
+JSON
+echo "registered ${OUT}"

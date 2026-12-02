@@ -165,3 +165,59 @@ def get_data_transductive(dataset_name, use_validation=False):
     )
 
     return full_data, train_data, val_data, test_data, n_total_unique_nodes, n_edges
+
+
+# ---------------------------------------------------------------------------
+# Gym loader: the method only ever sees the pre-test part of each stream.
+#
+# The chronological 70/15/15 split points are fixed once in data/splits.json
+# (computed with the official np.quantile rule on the full stream) and stored
+# as row counts, so that datasets whose test period is held out of data/
+# (the hidden-test datasets) split exactly as in the official code.
+# ---------------------------------------------------------------------------
+def _splits_file():
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.normpath(os.path.join(here, "..", "..", "..", "..", "data", "splits.json"))
+
+
+def load_split_info(dataset_name):
+    import json
+    with open(_splits_file(), "r") as f:
+        return json.load(f)["datasets"][dataset_name]
+
+
+def get_data_pretest(dataset_name):
+    """Return (full_data, train_data, val_data, max_node_id).
+
+    ``full_data`` is the train+validation stream (everything before the test
+    period); test interactions are never loaded.  ``max_node_id`` is the
+    largest node id of the whole dataset, so per-node arrays can be sized for
+    nodes that first appear later in the stream.
+    """
+    info = load_split_info(dataset_name)
+    n_train, n_val = int(info["n_train"]), int(info["n_val"])
+    n_pre = n_train + n_val
+    graph_df = pd.read_csv(f"../data/{dataset_name}/ml_{dataset_name}.csv", nrows=n_pre)
+    if len(graph_df) != n_pre:
+        raise RuntimeError(f"{dataset_name}: expected {n_pre} pre-test rows, found {len(graph_df)}")
+
+    sources = graph_df.u.values
+    destinations = graph_df.i.values
+    edge_idxs = graph_df.idx.values
+    labels = graph_df.label.values
+    timestamps = graph_df.ts.values.astype(np.float64)
+    if np.any(np.diff(timestamps) < 0):
+        raise RuntimeError(f"{dataset_name}: interactions are not in chronological order")
+    if n_train and timestamps[n_train - 1] > float(info["val_time"]):
+        raise RuntimeError(f"{dataset_name}: train rows exceed the validation boundary")
+
+    random.seed(2024)
+    full_data = Data(sources, destinations, timestamps, edge_idxs, labels)
+    tr = slice(0, n_train)
+    va = slice(n_train, n_pre)
+    train_data = Data(sources[tr], destinations[tr], timestamps[tr], edge_idxs[tr], labels[tr])
+    val_data = Data(sources[va], destinations[va], timestamps[va], edge_idxs[va], labels[va])
+    print(f"{dataset_name}: pre-test stream {n_pre} interactions "
+          f"(train {n_train}, val {n_val}); test period held out")
+    return full_data, train_data, val_data, int(info["max_node_id"])

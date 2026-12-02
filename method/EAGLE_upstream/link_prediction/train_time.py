@@ -1,4 +1,8 @@
 import argparse
+import os
+# Gym: deterministic cuBLAS workspaces (must be set before CUDA starts).
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+import json
 import time
 import math
 import os
@@ -13,8 +17,8 @@ import numba as nb
 from numba import typed
 from numba.experimental import jitclass
 
-from utils.util import set_random_seed, compute_metrics, print_model_info, EarlyStopMonitor, NegEdgeSampler
-from utils.data_processing import get_data_transductive
+from utils.util import set_random_seed, compute_metrics, print_model_info, EarlyStopMonitor, NegEdgeSampler, load_or_build_negatives
+from utils.data_processing import get_data_pretest
 from utils.model import Mixer_per_node
 
 import warnings
@@ -41,6 +45,8 @@ parser.add_argument("--hidden_dims", type=int, default=100)
 
 parser.add_argument("--gpu", type=int, default=0)
 parser.add_argument("--seed", type=int, default=2024)
+parser.add_argument("--tag", type=str, default="", help="suffix for model / score files (variants, extra seeds)")
+parser.add_argument("--deterministic", type=int, default=1)
 
 args = parser.parse_args()
 
@@ -61,6 +67,7 @@ filename = (
     + "_bs_"
     + str(args.batch_size)
 )
+run_name = filename + args.tag
 
 def get_neighbor_finder(data):
     max_node_idx = max(data.sources.max(), data.destinations.max())
@@ -178,25 +185,25 @@ print(
     f"Time training result will be written at log_learn_time/{DATA}/{filename}.\n"
 )
 
-best_checkpoint_path = f"saved_checkpoints/{time.time()}.pth"
+best_checkpoint_path = f"saved_checkpoints/{time.time()}_{os.getpid()}.pth"
 Path(f"saved_checkpoints").mkdir(parents=True, exist_ok=True)
 Path(f"saved_time_models/learn_time/{DATA}").mkdir(parents=True, exist_ok=True)
 Path(f"time_processed_data/{DATA}").mkdir(parents=True, exist_ok=True)
-best_model_name = filename
+best_model_name = run_name
 best_model_path = f"saved_time_models/learn_time/{DATA}/{best_model_name}.pth"
 
 
-full_data, train_data, val_data, test_data, n_nodes, n_edges = get_data_transductive(
-    DATA, use_validation=True
-)
+full_data, train_data, val_data, max_node_id = get_data_pretest(DATA)
 n_train = train_data.n_interactions
 n_val = val_data.n_interactions
-n_test = test_data.n_interactions
-print(f"#Edge: train {n_train}, val {n_val}, test {n_test}")
+print(f"#Edge: train {n_train}, val {n_val} (test period held out)")
 
 train_neg_edge_sampler = NegEdgeSampler(destinations=train_data.destinations, full_destinations=train_data.destinations, num_neg=1, device=device, seed=2024)
 val_neg_edge_sampler = NegEdgeSampler(destinations=val_data.destinations, full_destinations=full_data.destinations, num_neg=1, device=device, seed=2025)
-test_neg_edge_sampler = NegEdgeSampler(destinations=test_data.destinations, full_destinations=full_data.destinations, num_neg=99, device=device, seed=2026)
+neg_matrices = {
+    "Train": load_or_build_negatives(DATA, "Train", train_data, train_neg_edge_sampler, args.batch_size, 1),
+    "Val": load_or_build_negatives(DATA, "Val", val_data, val_neg_edge_sampler, args.batch_size, 1),
+}
 
 
 finder = get_neighbor_finder(full_data)
@@ -215,6 +222,11 @@ mixer_configs = {
 }
 
 
+# Gym seed fix: the official script's --seed never reached the model (the
+# samplers re-seeded the global generator), so re-seed right before building.
+set_random_seed(args.seed)
+if args.deterministic:
+    torch.use_deterministic_algorithms(True, warn_only=True)
 model = Mixer_per_node(mixer_configs, edge_predictor_configs).to(device)
 
 print_model_info(model)
@@ -231,11 +243,7 @@ def process_data(mode, finder, data, bs, num_neg=1, filepath=None):
     num_instance = data.n_interactions
     BATCH_SIZE = bs if bs != -1 else num_instance
     num_batch = math.ceil(num_instance / BATCH_SIZE)
-    neg_dir = f"./data/batchneg/{DATA}"
-    matrix_filepath = f"{neg_dir}/{mode}_neg{num_neg}_bs{bs}_matrix.npy"
-    negatives_matrix = None
-    if os.path.exists(matrix_filepath):
-        negatives_matrix = np.load(matrix_filepath, mmap_mode="r")
+    negatives_matrix = neg_matrices[mode]
 
     delta_times_list = []
     all_inds_list = []
@@ -244,41 +252,11 @@ def process_data(mode, finder, data, bs, num_neg=1, filepath=None):
     for batch_idx in tqdm(range(0, num_batch)):
         start_idx = batch_idx * BATCH_SIZE
         end_idx = min(num_instance, start_idx + BATCH_SIZE)
-        sample_inds = np.array(list(range(start_idx, end_idx)))
 
-        sources_batch = data.sources[sample_inds]
-        destinations_batch = data.destinations[sample_inds]
-        timestamps_batch = data.timestamps[sample_inds]
-
-        if negatives_matrix is not None:
-            negatives_batch = np.asarray(negatives_matrix[start_idx:end_idx]).T.flatten()
-
-        elif mode == "Train" or mode == "Val":
-            neg_filepath = f"./data/batchneg/{DATA}/{mode}_neg1_bs{bs}_batch{batch_idx}.pkl" # 1 neg sample for each pos sample
-
-            if os.path.exists(neg_filepath):
-                with open(neg_filepath, "rb") as f:
-                    negatives_batch = (pickle.load(f)).t().flatten()
-            else:
-                if mode == "Train":
-                    negatives_batch = train_neg_edge_sampler.sample(destinations_batch).t().flatten() # arr[dst(1)_neg1, dst(2)_neg1, ..., dst(n_edge)_neg1, dst(1)_neg2, ...]
-                elif mode == "Val":
-                    negatives_batch = val_neg_edge_sampler.sample(destinations_batch).t().flatten()
-
-                negatives_batch = move_to_cpu(negatives_batch)
-
-        elif mode == "Test":
-            neg_filepath = f"./data/batchneg/{DATA}/{mode}_neg99_bs{bs}_batch{batch_idx}.pkl" # 99 neg samples for each pos sample
-            if os.path.exists(neg_filepath):
-                with open(neg_filepath, "rb") as f:
-                    negatives_batch = (pickle.load(f)).t().flatten()
-            else:
-                negatives_batch = test_neg_edge_sampler.sample(destinations_batch).t().flatten()
-                
-                negatives_batch = move_to_cpu(negatives_batch)
-
-        if isinstance(negatives_batch, torch.Tensor):
-            negatives_batch = negatives_batch.cpu().numpy()
+        sources_batch = data.sources[start_idx:end_idx]
+        destinations_batch = data.destinations[start_idx:end_idx]
+        timestamps_batch = data.timestamps[start_idx:end_idx]
+        negatives_batch = np.asarray(negatives_matrix[start_idx:end_idx]).T.flatten()
 
         source_nodes = np.concatenate(
             [sources_batch, destinations_batch, negatives_batch], dtype=np.int32
@@ -289,27 +267,28 @@ def process_data(mode, finder, data, bs, num_neg=1, filepath=None):
             source_nodes, timestamps, args.topk, args.topk_sample_flag
         )
         delta_times = delta_times[:total_edges]
-        delta_times = torch.from_numpy(delta_times).to(device).unsqueeze(-1)
+        delta_times = torch.from_numpy(delta_times).unsqueeze(-1)
 
-        all_inds = []
-        for i, n_ngh in enumerate(n_neighbors):
-            all_inds.extend([(args.topk * i + j) for j in range(n_ngh)])
-
-        all_inds = torch.tensor(all_inds, device=device)
+        # same indices as the official per-node Python loop
+        # all_inds = [topk * i + j for i, n in enumerate(n_neighbors) for j in range(n)]
+        n_neighbors = np.asarray(n_neighbors, dtype=np.int64)
+        starts = np.repeat(np.arange(len(n_neighbors), dtype=np.int64) * args.topk, n_neighbors)
+        offsets = np.arange(int(n_neighbors.sum()), dtype=np.int64) - np.repeat(
+            np.cumsum(n_neighbors) - n_neighbors, n_neighbors)
+        all_inds = torch.from_numpy(starts + offsets)
         batch_size = len(n_neighbors)
-
-        delta_times = move_to_cpu(delta_times)
-        all_inds = move_to_cpu(all_inds)
 
         delta_times_list.append(delta_times)
         all_inds_list.append(all_inds)
         batch_size_list.append(batch_size)
 
     if filepath:
-        with open(filepath, "wb") as f:
+        tmp = filepath + f".tmp{os.getpid()}"
+        with open(tmp, "wb") as f:
             pickle.dump(
                 (num_batch, delta_times_list, all_inds_list, batch_size_list), f
             )
+        os.replace(tmp, filepath)
     print(f"Processed data has been saved at {filepath}.")
 
     return num_batch, delta_times_list, all_inds_list, batch_size_list
@@ -462,7 +441,6 @@ test_bs = args.batch_size
 
 train_filepath = f"time_processed_data/{DATA}/Train_topk_{args.topk}_flag_{args.topk_sample_flag}_bs_{train_bs}_numneg_1.pkl"
 val_filepath = f"time_processed_data/{DATA}/Val_topk_{args.topk}_flag_{args.topk_sample_flag}_bs_{val_bs}_numneg_1.pkl"
-test_filepath = f"time_processed_data/{DATA}/Test_topk_{args.topk}_flag_{args.topk_sample_flag}_bs_{test_bs}_numneg_99.pkl"
 
 train_num_batch, train_delta_times_list, train_all_inds_list, train_batch_size_list = (
     process_time_data(
@@ -479,24 +457,14 @@ val_num_batch, val_delta_times_list, val_all_inds_list, val_batch_size_list = (
         "Val", finder, val_data, batch_size=val_bs, num_neg=1, filepath=val_filepath
     )
 )
-test_num_batch, test_delta_times_list, test_all_inds_list, test_batch_size_list = (
-    process_time_data(
-        "Test",
-        finder,
-        test_data,
-        batch_size=test_bs,
-        num_neg=99,
-        filepath=test_filepath,
-    )
-)
 
 
 num_epo = 0
 t_train = 0.0
 t_val = 0.0
 f = f"log_learn_time/{DATA}/{filename}"
-val_time_score_filepath = f"time_score_cache/{DATA}/val_{filename}"
-test_time_score_filepath = f"time_score_cache/{DATA}/test_{filename}"
+val_time_score_filepath = f"time_score_cache/{DATA}/val_{run_name}"
+early_stopped = False
 for epoch in range(args.num_epochs):
     num_epo += 1
 
@@ -537,6 +505,7 @@ for epoch in range(args.num_epochs):
             model.load_state_dict(model_parameters)
             print("\nLoading the best model.")
             model.eval()
+            early_stopped = True
             break
         else:
             if epoch == early_stopper.best_epoch:
@@ -554,32 +523,27 @@ if os.path.exists(best_model_path):
     os.remove(best_model_path)
 os.rename(best_checkpoint_path, best_model_path)
 
-with torch.no_grad():
-    _, t_test, test_all_pos_score, test_all_neg_score, mem_test = run(
-        model,
-        "Test",
-        early_stopper.best_epoch,
-        None,
-        None,
-        f,
-        num_neg=99,
-        num_batch=test_num_batch,
-        delta_times_list=test_delta_times_list,
-        all_inds_list=test_all_inds_list,
-        batch_size_list=test_batch_size_list,
-    )
-    test_time_score = test_all_pos_score, test_all_neg_score
-    test_time_score = move_to_cpu(test_time_score)
-    os.makedirs(os.path.dirname(test_time_score_filepath), exist_ok=True)
-    with open(test_time_score_filepath, "wb") as tf:
-        pickle.dump(test_time_score, tf)
-    print(f"Test time score has been saved at {test_time_score_filepath}")
-
-    print(
-        f"\nNum_epochs: {num_epo}, total_train_time: {t_train:4f}, total_val_time: {t_val:4f}, total_test_time_neg99: {t_test:4f}, memory_train: {mem_train}, memory_val: {mem_val}, memory_test: {mem_test}."
-    )
-
-with open(f, "a") as log_file:
-    log_file.write(
-        f"Num_epochs: {num_epo}, total_train_time: {t_train:4f}, total_val_time: {t_val:4f}, total_test_time_neg99: {t_test:4f}, memory_train: {mem_train}, memory_val: {mem_val}, memory_test: {mem_test}."
-    )
+# Gym: no test stage here.  The held-out test period is scored by the
+# streaming predictor (method/eagle_stream/serve.py) from the best model.
+summary = {
+    "dataset": DATA,
+    "run_name": run_name,
+    "seed": args.seed,
+    "epochs_run": num_epo,
+    "best_epoch": int(early_stopper.best_epoch),
+    "best_val_ap": float(early_stopper.last_best) if early_stopper.last_best is not None else None,
+    "early_stopped": early_stopped,
+    "max_epochs": args.num_epochs,
+    "patience": args.patience,
+    "total_train_time_s": t_train,
+    "total_val_time_s": t_val,
+    "memory_train_mb": mem_train,
+    "memory_val_mb": mem_val,
+    "model_path": best_model_path,
+    "val_score_path": val_time_score_filepath,
+}
+print(f"\nNum_epochs: {num_epo}, total_train_time: {t_train:4f}, total_val_time: {t_val:4f}, memory_train: {mem_train}, memory_val: {mem_val}.")
+with open(f + args.tag, "a") as log_file:
+    log_file.write(json.dumps(summary) + "\n")
+with open(f"log_learn_time/{DATA}/{run_name}.summary.json", "w") as sf:
+    json.dump(summary, sf, indent=2)

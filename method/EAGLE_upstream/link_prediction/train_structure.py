@@ -11,8 +11,10 @@ import numpy as np
 from sklearn.metrics import average_precision_score
 from tqdm import tqdm
 
-from utils.util import set_random_seed, compute_metrics, tppr_node_finder, NegEdgeSampler
-from utils.data_processing import get_data_transductive
+import json
+
+from utils.util import set_random_seed, compute_metrics, tppr_node_finder, NegEdgeSampler, load_or_build_negatives
+from utils.data_processing import get_data_pretest
 
 import warnings
 warnings.filterwarnings("ignore")
@@ -79,68 +81,14 @@ def move_to_cpu(obj):
         return obj
 
 
-def cal_tppr_stats(mode, tppr_finder, data, neg_edge_sampler, filepath, DATA, bs, num_neg):
+def cal_tppr_stats(mode, tppr_finder, data, negatives_matrix, filepath, DATA, bs, num_neg):
+    # Gym: negatives are the split's cached matrix (load_or_build_negatives),
+    # identical to the ones the time module trains / validates on.
     sources_all = data.sources
     destinations_all = data.destinations
     timestamps_all = data.timestamps
 
-    num_instance = data.n_interactions
-    BATCH_SIZE = bs if bs != -1 else num_instance
-    num_batch = math.ceil(num_instance / BATCH_SIZE)
-    neg_dir = f"./data/batchneg/{DATA}"
-    os.makedirs(neg_dir, exist_ok=True)
-    consolidated_filepath = os.path.join(
-        neg_dir, f"{mode}_neg{num_neg}_bs{bs}_matrix.npy"
-    )
-    progress_filepath = os.path.join(
-        neg_dir, f"{mode}_neg{num_neg}_bs{bs}_matrix.progress"
-    )
-
-    if os.path.exists(consolidated_filepath):
-        negatives_matrix = np.load(consolidated_filepath, mmap_mode="r+")
-    else:
-        negatives_matrix = np.lib.format.open_memmap(
-            consolidated_filepath,
-            mode="w+",
-            dtype=np.int32,
-            shape=(num_instance, num_neg),
-        )
-
-    if os.path.exists(progress_filepath):
-        with open(progress_filepath, "r") as f:
-            filled_batches = int(f.read().strip() or 0)
-    else:
-        filled_batches = 0
-
     torch.cuda.reset_max_memory_allocated()
-
-    for batch_idx in tqdm(range(0, num_batch)):
-        start_idx = batch_idx * BATCH_SIZE
-        end_idx = min(num_instance, start_idx + BATCH_SIZE)
-
-        if batch_idx < filled_batches:
-            continue
-
-        sample_inds = np.array(list(range(start_idx, end_idx)))
-
-        destinations_batch = data.destinations[sample_inds]
-        
-        neg_filepath = (
-            f"{neg_dir}/{mode}_neg{num_neg}_bs{bs}_batch{batch_idx}.pkl"
-        )
-        if os.path.exists(neg_filepath):
-            with open(neg_filepath, "rb") as f:
-                negatives_batch = pickle.load(f)
-        else:
-            negatives_batch = neg_edge_sampler.sample(destinations_batch)
-            negatives_batch = move_to_cpu(negatives_batch)
-        
-        if isinstance(negatives_batch, torch.Tensor):
-            negatives_batch = negatives_batch.cpu().numpy()
-        negatives_matrix[start_idx:end_idx] = np.asarray(negatives_batch, dtype=np.int32)
-        negatives_matrix.flush()
-        with open(progress_filepath, "w") as f:
-            f.write(str(batch_idx + 1))
 
     negatives_all = negatives_matrix.T.reshape(-1)
 
@@ -171,77 +119,6 @@ def cal_tppr_stats(mode, tppr_finder, data, neg_edge_sampler, filepath, DATA, bs
     return data, t_cal_tppr_score, allocated_memory
 
 
-def get_cached_tppr_status(
-    finder,
-    DATA,
-    train_data,
-    val_data,
-    test_data,
-    train_neg_edge_sampler,
-    val_neg_edge_sampler,
-    test_neg_edge_sampler,
-    filename,
-):
-    train_file = os.path.join(f"structure_score_cache/{DATA}/train_{filename}")
-    if not os.path.exists(train_file):
-        train_stats, t_cal_train_tppr, mem_train = cal_tppr_stats(
-            "Train",
-            finder,
-            train_data,
-            train_neg_edge_sampler,
-            train_file,
-            DATA,
-            train_bs,
-            num_neg=1,
-        )
-    else:
-        f = open(train_file, "rb")
-        train_stats = pickle.load(f)
-        t_cal_train_tppr = train_stats[3]
-        mem_train = train_stats[4]
-        print(f"Loading Train TPPR data from {train_file}")
-
-    val_file = os.path.join(f"structure_score_cache/{DATA}/val_{filename}")
-    if not os.path.exists(val_file):
-        val_stats, t_cal_val_tppr, mem_val = cal_tppr_stats(
-            "Val",
-            finder,
-            val_data,
-            val_neg_edge_sampler,
-            val_file,
-            DATA,
-            val_bs,
-            num_neg=1,
-        )
-    else:
-        f = open(val_file, "rb")
-        val_stats = pickle.load(f)
-        t_cal_val_tppr = val_stats[3]
-        mem_val = val_stats[4]
-        print(f"Loading Val TPPR data from {val_file}")
-
-    test_file = os.path.join(f"structure_score_cache/{DATA}/test_{filename}")
-    if not os.path.exists(test_file):
-        test_stats, t_cal_test_tppr, mem_test = cal_tppr_stats(
-            "Test",
-            finder,
-            test_data,
-            test_neg_edge_sampler,
-            test_file,
-            DATA,
-            test_bs,
-            num_neg=99,
-        )
-    else:
-        f = open(test_file, "rb")
-        test_stats = pickle.load(f)
-        t_cal_test_tppr = test_stats[3]
-        mem_test = test_stats[4]
-        print(f"Loading Test TPPR data from {test_file}")
-
-    return val_stats, test_stats, t_cal_train_tppr, t_cal_val_tppr, t_cal_test_tppr, mem_train, mem_val, mem_test
-
-
 def get_scores(data, tppr_stats, cached_neg_samples):
     tppr_scores = tppr_stats[2]
     num_instance = data.n_interactions
@@ -262,13 +139,15 @@ def get_scores(data, tppr_stats, cached_neg_samples):
     return pos_score_structure, neg_score_structure
 
 
-full_data, train_data, val_data, test_data, n_nodes, n_edges = get_data_transductive(
-    DATA, use_validation=True
-)
+# --------------------------------------------------------------------------
+# Gym flow: only the pre-test stream (train + validation) is processed here.
+# The T-PPR state reached at the end of validation is exported, so the
+# streaming predictor can continue from it on the held-out test period.
+# --------------------------------------------------------------------------
+full_data, train_data, val_data, max_node_id = get_data_pretest(DATA)
 n_train = train_data.n_interactions
 n_val = val_data.n_interactions
-n_test = test_data.n_interactions
-print(f"#Edge: train {n_train}, val {n_val}, test {n_test}")
+print(f"#Edge: train {n_train}, val {n_val}")
 
 train_neg_edge_sampler = NegEdgeSampler(
     destinations=train_data.destinations,
@@ -284,16 +163,11 @@ val_neg_edge_sampler = NegEdgeSampler(
     device=device,
     seed=2025,
 )
-test_neg_edge_sampler = NegEdgeSampler(
-    destinations=test_data.destinations,
-    full_destinations=full_data.destinations,
-    num_neg=99,
-    device=device,
-    seed=2026,
-)
+train_negs = load_or_build_negatives(DATA, "Train", train_data, train_neg_edge_sampler, train_bs, 1)
+val_negs = load_or_build_negatives(DATA, "Val", val_data, val_neg_edge_sampler, val_bs, 1)
 
 tppr_finder = tppr_node_finder(
-    n_nodes + 1, args.topk, args.alpha, args.beta, args.sim
+    max_node_id + 1, args.topk, args.alpha, args.beta, args.sim
 )
 tppr_finder.reset_tppr()
 
@@ -308,70 +182,56 @@ cache_filename = (
     + args.sim
 )
 
-val_stats, test_stats, t_train, t_val, t_test, mem_train, mem_val, mem_test = get_cached_tppr_status(
-    tppr_finder,
-    DATA,
-    train_data,
-    val_data,
-    test_data,
-    train_neg_edge_sampler,
-    val_neg_edge_sampler,
-    test_neg_edge_sampler,
-    cache_filename,
+train_file = f"structure_score_cache/{DATA}/train_{cache_filename}"
+val_file = f"structure_score_cache/{DATA}/val_{cache_filename}"
+state_file = f"structure_score_cache/{DATA}/state_{cache_filename}.npz"
+
+# The T-PPR state is sequential: train and validation are always recomputed
+# together (the official code could resume validation from an empty state
+# when only the train cache existed).
+t0 = time.time()
+train_stats, t_train, mem_train = cal_tppr_stats(
+    "Train", tppr_finder, train_data, train_negs, train_file, DATA, train_bs, num_neg=1
 )
+val_stats, t_val, mem_val = cal_tppr_stats(
+    "Val", tppr_finder, val_data, val_negs, val_file, DATA, val_bs, num_neg=1
+)
+print(f"T-PPR over the pre-test stream: {time.time() - t0:.1f}s")
+
+# Export the state after the last pre-test event, with a fingerprint of the
+# stream it summarises (checked by the streaming predictor before reuse).
+sizes = tppr_finder.state_sizes()
+offsets = np.zeros(len(sizes) + 1, dtype=np.int64)
+np.cumsum(sizes, out=offsets[1:])
+keys = np.zeros(int(offsets[-1]), dtype=np.int64)
+vals = np.zeros(int(offsets[-1]), dtype=np.float64)
+tppr_finder.export_state(offsets, keys, vals)
+fingerprint = {
+    "n": int(full_data.n_interactions),
+    "sum_src": int(np.asarray(full_data.sources, dtype=np.int64).sum()),
+    "sum_dst": int(np.asarray(full_data.destinations, dtype=np.int64).sum()),
+    "sum_ts": float(np.asarray(full_data.timestamps, dtype=np.float64).sum()),
+    "last_ts": float(full_data.timestamps[-1]),
+}
+tmp_state = state_file + f".tmp{os.getpid()}.npz"
+np.savez(tmp_state, offsets=offsets, keys=keys, vals=vals,
+         norm=np.asarray(tppr_finder.norm_list[0]).copy(),
+         num_nodes=np.int64(max_node_id + 1),
+         fingerprint=json.dumps(fingerprint))
+os.replace(tmp_state, state_file)
+print(f"T-PPR state ({int(offsets[-1])} entries) saved at {state_file}")
 
 with torch.no_grad():
     pos_score_val, neg_score_val = get_scores(
         val_data, val_stats, cached_neg_samples=1
     )
-    with torch.no_grad():
-        y_pred = (
-            torch.cat([pos_score_val, neg_score_val], dim=0)
-            .cpu()
-            .detach()
-        )
-        y_true = (
-            torch.cat(
-                [
-                    torch.ones_like(pos_score_val),
-                    torch.zeros_like(neg_score_val),
-                ],
-                dim=0,
-            )
-            .cpu()
-            .detach()
-        )
-        val_ap = average_precision_score(y_true, y_pred)
-    print(f"Val: ap: {val_ap:.4f}")
-    sys.stdout.flush()
+    y_pred = torch.cat([pos_score_val, neg_score_val], dim=0).cpu().detach()
+    y_true = torch.cat(
+        [torch.ones_like(pos_score_val), torch.zeros_like(neg_score_val)], dim=0
+    ).cpu().detach()
+    val_ap = average_precision_score(y_true, y_pred)
+print(f"Val: ap: {val_ap:.4f}")
+sys.stdout.flush()
 
-    pos_score_test, neg_score_test = get_scores(
-        test_data, test_stats, cached_neg_samples=99
-    )
-    
-    k_list = [10]
-    test_ap, test_mrr, test_hr_list = compute_metrics(
-        pos_score_test, neg_score_test, device, k_list=k_list
-    )
-
-    print(
-        f"Test: ap: {test_ap:.4f}, mrr: {test_mrr:.4f}, "
-        + ", ".join(
-            [f"hr@{k}: {hr:.4f}" for k, hr in zip(k_list, test_hr_list)]
-        )
-    )
-
-    with open(filepath, "a") as log_file:
-        log_file.write(
-            f"Val ap = {val_ap:.4f}\n"
-        )
-        log_file.write(
-            f"Test ap = {test_ap:.4f}, Test mrr = {test_mrr:.4f}, "
-            + ", ".join(
-                [f"hr@{k} = {hr:.4f}" for k, hr in zip(k_list, test_hr_list)]
-            )
-        )
-    
-    print(f"Results have been save at {filename}!")
-        
-    sys.stdout.flush()
+with open(filepath, "a") as log_file:
+    log_file.write(f"Val ap = {val_ap:.4f}\n")

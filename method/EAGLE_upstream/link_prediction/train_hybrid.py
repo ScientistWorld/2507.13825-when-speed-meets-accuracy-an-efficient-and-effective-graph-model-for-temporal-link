@@ -1,3 +1,10 @@
+"""OFFICIAL hybrid script, kept for reference only.
+
+In this gym the test period is never available to the training code, so this
+script's test stage cannot run.  The hybrid weight is selected on validation by
+method/eagle_stream/select_lambda.py and the test period is scored by the
+streaming predictor method/eagle_stream/serve.py.
+"""
 import argparse
 import json
 import math
