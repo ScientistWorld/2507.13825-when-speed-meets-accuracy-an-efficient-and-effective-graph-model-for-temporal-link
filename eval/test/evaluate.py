@@ -184,40 +184,124 @@ def _descendants(pid: int) -> set:
     return out
 
 
-class GpuMonitor:
-    """Peak GPU memory held by the predictor's process tree (nvidia-smi)."""
+class _Nvml:
+    """Minimal NVML binding (one initialisation, cheap per-process queries)."""
 
-    def __init__(self, pid: int, period: float = 2.0):
-        self.pid, self.period = pid, period
+    def __init__(self):
+        import ctypes
+        self.ct = ctypes
+        lib = ctypes.CDLL("libnvidia-ml.so.1")
+        if lib.nvmlInit_v2() != 0:
+            raise RuntimeError("nvmlInit failed")
+        n = ctypes.c_uint()
+        if lib.nvmlDeviceGetCount_v2(ctypes.byref(n)) != 0:
+            raise RuntimeError("nvmlDeviceGetCount failed")
+        self.handles = []
+        for i in range(n.value):
+            h = ctypes.c_void_p()
+            if lib.nvmlDeviceGetHandleByIndex_v2(i, ctypes.byref(h)) == 0:
+                self.handles.append(h)
+
+        class Info(ctypes.Structure):  # nvmlProcessInfo_v2_t (= v3 layout)
+            _fields_ = [("pid", ctypes.c_uint), ("usedGpuMemory", ctypes.c_ulonglong),
+                        ("gpuInstanceId", ctypes.c_uint), ("computeInstanceId", ctypes.c_uint)]
+
+        self.Info = Info
+        self.fn = getattr(lib, "nvmlDeviceGetComputeRunningProcesses_v3", None) or \
+            getattr(lib, "nvmlDeviceGetComputeRunningProcesses_v2")
+        self.lib = lib
+
+    def used_mb(self) -> dict:
+        ct = self.ct
+        out: dict = {}
+        for h in self.handles:
+            cnt = ct.c_uint(64)
+            arr = (self.Info * 64)()
+            if self.fn(h, ct.byref(cnt), arr) != 0:
+                continue
+            for i in range(min(cnt.value, 64)):
+                mem = arr[i].usedGpuMemory
+                if mem < (1 << 62):  # NVML_VALUE_NOT_AVAILABLE is all ones
+                    out[arr[i].pid] = out.get(arr[i].pid, 0.0) + mem / 2 ** 20
+        return out
+
+
+_NVML = None
+
+
+def _nvml():
+    global _NVML
+    if _NVML is None:
+        try:
+            _NVML = _Nvml()
+        except Exception:
+            _NVML = False
+    return _NVML
+
+
+class GpuMonitor:
+    """Peak GPU memory held by the predictor's process tree.
+
+    Uses NVML (sampled every second); without NVML it falls back to
+    nvidia-smi, which stalls GPU work while it runs and is therefore sampled
+    only 15 s after launch and then every 60 s.  A last sample is taken after
+    the final answer (caching allocators keep their peak reserved).
+    """
+
+    def __init__(self, pid: int):
+        self.pid = pid
+        self.nv = _nvml()
+        self.smi = shutil.which("nvidia-smi") is not None
+        self.available = bool(self.nv) or self.smi
+        self.first, self.period = (1.0, 1.0) if self.nv else (15.0, 60.0)
         self.peak = 0.0
-        self.available = shutil.which("nvidia-smi") is not None
         self.samples = 0
+        self._pids, self._pids_t = {pid}, 0.0
         self._stop = threading.Event()
         self._t = threading.Thread(target=self._run, daemon=True)
 
-    def _sample(self) -> None:
-        try:
-            out = subprocess.run(
-                ["nvidia-smi", "--query-compute-apps=pid,used_memory", "--format=csv,noheader,nounits"],
-                capture_output=True, text=True, timeout=30).stdout
-        except Exception:
+    def _tree(self) -> set:
+        if time.time() - self._pids_t > 20:
+            self._pids, self._pids_t = _descendants(self.pid), time.time()
+        return self._pids
+
+    def sample(self) -> None:
+        if not self.available:
             return
-        pids = _descendants(self.pid)
-        used = 0.0
-        for line in out.strip().splitlines():
-            parts = [x.strip() for x in line.split(",")]
-            if len(parts) == 2 and parts[0].isdigit() and int(parts[0]) in pids:
-                try:
-                    used += float(parts[1])
-                except ValueError:
-                    pass
+        used = {}
+        if self.nv:
+            try:
+                used = self.nv.used_mb()
+            except Exception:
+                used = {}
+        else:
+            try:
+                out = subprocess.run(
+                    ["nvidia-smi", "--query-compute-apps=pid,used_memory", "--format=csv,noheader,nounits"],
+                    capture_output=True, text=True, timeout=60).stdout
+            except Exception:
+                return
+            for line in out.strip().splitlines():
+                parts = [x.strip() for x in line.split(",")]
+                if len(parts) == 2 and parts[0].isdigit():
+                    try:
+                        used[int(parts[0])] = used.get(int(parts[0]), 0.0) + float(parts[1])
+                    except ValueError:
+                        pass
+        pids = self._tree()
+        if any(p not in pids for p in used) and time.time() - self._pids_t > 5:
+            self._pids_t = 0.0  # a new child may have started using the GPU
+            pids = self._tree()
         self.samples += 1
-        self.peak = max(self.peak, used)
+        self.peak = max(self.peak, sum(v for p, v in used.items() if p in pids))
 
     def _run(self):
-        while not self._stop.is_set():
-            self._sample()
-            self._stop.wait(self.period)
+        if self._stop.wait(self.first):
+            return
+        while True:
+            self.sample()
+            if self._stop.wait(self.period):
+                return
 
     def start(self):
         if self.available:
@@ -228,8 +312,7 @@ class GpuMonitor:
         if not self.available:
             return None
         self._stop.set()
-        self._t.join(timeout=60)
-        self._sample()
+        self._t.join(timeout=120)
         return self.peak
 
 
@@ -300,6 +383,7 @@ def run_session(method_dir: Path, spec: dict, D: dict, cand: np.ndarray, log_pat
             if len(buf) != want:
                 raise ProtocolError(f"query {i}: truncated answer")
             scores[i] = np.frombuffer(buf, dtype="<f8")
+        mon.sample()  # predictor still alive, all queries answered
         wf.write(b"Z")
         wf.flush()
         if select.select([rf], [], [], 60)[0]:

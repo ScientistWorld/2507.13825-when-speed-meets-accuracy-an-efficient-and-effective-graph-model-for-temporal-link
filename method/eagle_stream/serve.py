@@ -65,7 +65,10 @@ class TimeModel:
         from utils.model import Mixer_per_node
 
         self.torch = torch
-        self.dev = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+        gpu = int(os.environ.get("EAGLE_STREAM_GPU", "0"))
+        self.dev = torch.device(f"cuda:{gpu}" if torch.cuda.is_available() else "cpu")
+        if self.dev.type == "cuda":
+            torch.cuda.set_device(self.dev)
         torch.set_num_threads(1)
         mixer_configs = {"per_graph_size": topk, "time_channels": 100, "num_layers": 1,
                          "use_single_layer": False, "device": self.dev}
