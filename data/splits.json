@@ -1,0 +1,82 @@
+{
+  "_doc": "Write data/splits.json: the fixed chronological 70/15/15 split of every dataset.",
+  "datasets": {
+    "wikipedia": {
+      "val_time": 1862652.1,
+      "test_time": 2218288.5999999996,
+      "n_rows": 157474,
+      "n_train": 110232,
+      "n_val": 23621,
+      "n_test": 23621,
+      "max_node_id": 9227,
+      "hidden_test": false,
+      "visible_rows": 157474
+    },
+    "reddit": {
+      "val_time": 1882469.2648,
+      "test_time": 2261813.6575999996,
+      "n_rows": 672447,
+      "n_train": 470713,
+      "n_val": 100867,
+      "n_test": 100867,
+      "max_node_id": 10984,
+      "hidden_test": false,
+      "visible_rows": 672447
+    },
+    "lastfm": {
+      "val_time": 103764807.2,
+      "test_time": 120235472.99999999,
+      "n_rows": 1293103,
+      "n_train": 905172,
+      "n_val": 193965,
+      "n_test": 193966,
+      "max_node_id": 1980,
+      "hidden_test": false,
+      "visible_rows": 1293103
+    },
+    "askubuntu": {
+      "val_time": 1419681103.8,
+      "test_time": 1438661857.6,
+      "n_rows": 964437,
+      "n_train": 675106,
+      "n_val": 144665,
+      "n_test": 144666,
+      "max_node_id": 159316,
+      "hidden_test": false,
+      "visible_rows": 964437
+    },
+    "superuser": {
+      "val_time": 1401847646.4,
+      "test_time": 1431633708.2,
+      "n_rows": 1443339,
+      "n_train": 1010337,
+      "n_val": 216501,
+      "n_test": 216501,
+      "max_node_id": 194085,
+      "hidden_test": true,
+      "visible_rows": 1226838
+    },
+    "Contacts": {
+      "val_time": 1625100.0,
+      "test_time": 2047800.0,
+      "n_rows": 2426279,
+      "n_train": 1698494,
+      "n_val": 364005,
+      "n_test": 363780,
+      "max_node_id": 692,
+      "hidden_test": true,
+      "visible_rows": 2062499
+    },
+    "wikitalk": {
+      "val_time": 1181194917.0,
+      "test_time": 1190643406.6,
+      "n_rows": 7833140,
+      "n_train": 5483198,
+      "n_val": 1174971,
+      "n_test": 1174971,
+      "max_node_id": 1140149,
+      "hidden_test": true,
+      "visible_rows": 6658169
+    }
+  }
+}

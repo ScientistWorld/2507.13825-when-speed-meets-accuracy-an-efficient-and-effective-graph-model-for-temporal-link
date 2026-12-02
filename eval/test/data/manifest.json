@@ -1,0 +1,35 @@
+{
+  "superuser": {
+    "n_pretest": 1226838,
+    "n_test": 216501,
+    "max_node_id": 194085,
+    "pool_size": 149227,
+    "history_fingerprint": {
+      "sum_src": 47335769255,
+      "sum_dst": 58046689346,
+      "sum_ts": 1651260275290087.0
+    }
+  },
+  "Contacts": {
+    "n_pretest": 2062499,
+    "n_test": 363780,
+    "max_node_id": 692,
+    "pool_size": 676,
+    "history_fingerprint": {
+      "sum_src": 624530874,
+      "sum_dst": 555754025,
+      "sum_ts": 2187580502100.0
+    }
+  },
+  "wikitalk": {
+    "n_pretest": 6658169,
+    "n_test": 1174971,
+    "max_node_id": 1140149,
+    "pool_size": 1120716,
+    "history_fingerprint": {
+      "sum_src": 401587635552,
+      "sum_dst": 1141865456609,
+      "sum_ts": 7716645107556813.0
+    }
+  }
+}
