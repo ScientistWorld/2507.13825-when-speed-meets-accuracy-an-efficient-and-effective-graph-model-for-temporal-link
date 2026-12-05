@@ -1,39 +1,63 @@
 {
   "_slice": "test",
   "experiments": {
-    "reddit_link_prediction": {
+    "contacts_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 587.4,
+          "status": "ok"
+        }
+      },
       "_slice": "test",
       "results": {
         "EAGLE_Hybrid": {
-          "ap": 76.32,
-          "hr_at_10": 93.78999999999999,
-          "infer_peak_mem_mb": 10462.03515625,
-          "mrr": 85.49,
-          "train_peak_mem_mb": 6112.89013671875
+          "ap": 56.919556659062344,
+          "hr_at_10": 98.11122106767827,
+          "mrr": 78.81563632040407
         }
       }
     },
     "superuser_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 183.5,
+          "status": "ok"
+        }
+      },
       "_slice": "test",
       "results": {
         "EAGLE_Hybrid": {
-          "ap": 60.88,
-          "hr_at_10": 84.54,
-          "infer_peak_mem_mb": 5369.595703125,
-          "mrr": 70.65,
-          "train_peak_mem_mb": 2891.77783203125
+          "ap": 62.383288908180965,
+          "hr_at_10": 85.3427928739359,
+          "mrr": 70.18628624509579
         }
       }
     },
     "wikitalk_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 1331.4,
+          "status": "ok"
+        }
+      },
       "_slice": "test",
       "results": {
         "EAGLE_Hybrid": {
-          "ap": 66.12,
-          "hr_at_10": 89.42999999999999,
-          "infer_peak_mem_mb": 11664.44775390625,
-          "mrr": 75.19,
-          "train_peak_mem_mb": 9224.5751953125
+          "ap": 67.03455461216413,
+          "hr_at_10": 89.29973590837561,
+          "mrr": 75.14752811627375
         }
       }
     }

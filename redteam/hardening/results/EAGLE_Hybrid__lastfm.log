@@ -1,0 +1,4 @@
+[lastfm] start mode=hybrid topk=20 nodes=1981 (10.3s)
+[lastfm] T-PPR state loaded (190800 entries, 0.7s)
+[lastfm] 100000 queries (132s)
+[lastfm] done: 193966 queries in 220s; us/query {"struct": 533.0, "recent": 17.5, "time": 401.1, "combine": 31.4, "observe": 67.4}

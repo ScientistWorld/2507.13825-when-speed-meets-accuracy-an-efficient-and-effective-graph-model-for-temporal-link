@@ -1,0 +1,45 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "contacts_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid_s2025": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 748.1,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "EAGLE_Hybrid_s2025": {
+          "ap": 56.270050073386955,
+          "hr_at_10": 98.16345043707736,
+          "mrr": 78.46413491992307
+        }
+      }
+    },
+    "superuser_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid_s2025": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 258.6,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "EAGLE_Hybrid_s2025": {
+          "ap": 62.63233766473996,
+          "hr_at_10": 85.24902887284586,
+          "mrr": 70.69229989670015
+        }
+      }
+    }
+  }
+}

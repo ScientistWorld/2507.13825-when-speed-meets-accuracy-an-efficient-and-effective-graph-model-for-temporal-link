@@ -2,50 +2,82 @@
   "_slice": "train",
   "experiments": {
     "askubuntu_link_prediction": {
-      "_slice": "train",
-      "results": {
+      "_diagnostics": {
         "EAGLE_Hybrid": {
-          "ap": 65.45,
-          "hr_at_10": 88.44,
-          "infer_peak_mem_mb": 4243.099609375,
-          "mrr": 74.02,
-          "train_peak_mem_mb": 1775.40087890625
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 144666,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 196.9,
+          "status": "ok"
         }
-      }
-    },
-    "contacts_link_prediction": {
+      },
       "_slice": "train",
       "results": {
         "EAGLE_Hybrid": {
-          "ap": 56.940000000000005,
-          "hr_at_10": 98.11,
-          "infer_peak_mem_mb": 17341.46484375,
-          "mrr": 78.77,
-          "train_peak_mem_mb": 14709.85009765625
+          "ap": 66.92878661910945,
+          "hr_at_10": 88.60063871262079,
+          "mrr": 74.31971449481772
         }
       }
     },
     "lastfm_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 193966,
+          "peak_gpu_mem_mb": 1004.0,
+          "returncode": 0,
+          "seconds": 222.4,
+          "status": "ok"
+        }
+      },
       "_slice": "train",
       "results": {
         "EAGLE_Hybrid": {
-          "ap": 30.919999999999998,
-          "hr_at_10": 58.650000000000006,
-          "infer_peak_mem_mb": 7127.58740234375,
-          "mrr": 42.57,
-          "train_peak_mem_mb": 5371.48876953125
+          "ap": 30.94899495475456,
+          "hr_at_10": 58.58294752688615,
+          "mrr": 42.61532335004763
+        }
+      }
+    },
+    "reddit_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 100867,
+          "peak_gpu_mem_mb": 1022.0,
+          "returncode": 0,
+          "seconds": 193.4,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 76.32255308332725,
+          "hr_at_10": 93.69466723507193,
+          "mrr": 85.47120800879173
         }
       }
     },
     "wikipedia_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 23621,
+          "peak_gpu_mem_mb": 1004.0,
+          "returncode": 0,
+          "seconds": 68.8,
+          "status": "ok"
+        }
+      },
       "_slice": "train",
       "results": {
         "EAGLE_Hybrid": {
-          "ap": 86.53,
-          "hr_at_10": 93.97,
-          "infer_peak_mem_mb": 1929.0732421875,
-          "mrr": 88.91,
-          "train_peak_mem_mb": 610.912109375
+          "ap": 86.53345422372271,
+          "hr_at_10": 93.67088607594937,
+          "mrr": 88.83855190243217
         }
       }
     }

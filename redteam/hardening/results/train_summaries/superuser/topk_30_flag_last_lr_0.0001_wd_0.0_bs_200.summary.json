@@ -1,0 +1,17 @@
+{
+  "dataset": "superuser",
+  "run_name": "topk_30_flag_last_lr_0.0001_wd_0.0_bs_200",
+  "seed": 2024,
+  "epochs_run": 32,
+  "best_epoch": 26,
+  "best_val_ap": 0.9539947640592218,
+  "early_stopped": true,
+  "max_epochs": 100,
+  "patience": 5,
+  "total_train_time_s": 1082.1809644699097,
+  "total_val_time_s": 107.82306098937988,
+  "memory_train_mb": 837.66455078125,
+  "memory_val_mb": 782.0029296875,
+  "model_path": "saved_time_models/learn_time/superuser/topk_30_flag_last_lr_0.0001_wd_0.0_bs_200.pth",
+  "val_score_path": "time_score_cache/superuser/val_topk_30_flag_last_lr_0.0001_wd_0.0_bs_200"
+}

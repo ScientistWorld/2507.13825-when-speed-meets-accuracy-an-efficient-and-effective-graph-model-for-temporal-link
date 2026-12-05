@@ -1,0 +1,17 @@
+{
+  "dataset": "wikipedia",
+  "run_name": "topk_15_flag_last_lr_0.001_wd_5e-05_bs_200",
+  "seed": 2024,
+  "epochs_run": 36,
+  "best_epoch": 30,
+  "best_val_ap": 0.9695501556289756,
+  "early_stopped": true,
+  "max_epochs": 100,
+  "patience": 5,
+  "total_train_time_s": 121.36518502235413,
+  "total_val_time_s": 10.951386213302612,
+  "memory_train_mb": 194.1171875,
+  "memory_val_mb": 165.7431640625,
+  "model_path": "saved_time_models/learn_time/wikipedia/topk_15_flag_last_lr_0.001_wd_5e-05_bs_200.pth",
+  "val_score_path": "time_score_cache/wikipedia/val_topk_15_flag_last_lr_0.001_wd_5e-05_bs_200"
+}

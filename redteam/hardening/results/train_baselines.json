@@ -1,0 +1,189 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "askubuntu_link_prediction": {
+      "_diagnostics": {
+        "CandidateRecency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 144666,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 5.6,
+          "status": "ok"
+        },
+        "EdgeBank": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 144666,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 6.8,
+          "status": "ok"
+        },
+        "EdgeBank_Recency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 144666,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 8.3,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "CandidateRecency": {
+          "ap": 68.21993949797913,
+          "hr_at_10": 81.1130466039014,
+          "mrr": 73.27143940883126
+        },
+        "EdgeBank": {
+          "ap": 42.10110276855523,
+          "hr_at_10": 50.54332047613123,
+          "mrr": 50.005482247329965
+        },
+        "EdgeBank_Recency": {
+          "ap": 56.6115222635887,
+          "hr_at_10": 81.50083640938436,
+          "mrr": 70.89077091528223
+        }
+      }
+    },
+    "lastfm_link_prediction": {
+      "_diagnostics": {
+        "CandidateRecency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 193966,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 6.9,
+          "status": "ok"
+        },
+        "EdgeBank": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 193966,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 15.6,
+          "status": "ok"
+        },
+        "EdgeBank_Recency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 193966,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 17.8,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "CandidateRecency": {
+          "ap": 6.377828278015773,
+          "hr_at_10": 36.402771619768416,
+          "mrr": 18.995506773243147
+        },
+        "EdgeBank": {
+          "ap": 12.047579902589591,
+          "hr_at_10": 69.22244104636896,
+          "mrr": 36.66209545354972
+        },
+        "EdgeBank_Recency": {
+          "ap": 11.795997183772394,
+          "hr_at_10": 69.20594330965221,
+          "mrr": 36.2876316633562
+        }
+      }
+    },
+    "reddit_link_prediction": {
+      "_diagnostics": {
+        "CandidateRecency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 100867,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 3.9,
+          "status": "ok"
+        },
+        "EdgeBank": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 100867,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 4.1,
+          "status": "ok"
+        },
+        "EdgeBank_Recency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 100867,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 5.3,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "CandidateRecency": {
+          "ap": 13.023380510801594,
+          "hr_at_10": 67.84181149434404,
+          "mrr": 35.633113812464146
+        },
+        "EdgeBank": {
+          "ap": 81.10800626839253,
+          "hr_at_10": 92.84106794095194,
+          "mrr": 88.16370453713854
+        },
+        "EdgeBank_Recency": {
+          "ap": 81.75241070166663,
+          "hr_at_10": 94.91012918000932,
+          "mrr": 88.75391288240293
+        }
+      }
+    },
+    "wikipedia_link_prediction": {
+      "_diagnostics": {
+        "CandidateRecency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 23621,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 1.3,
+          "status": "ok"
+        },
+        "EdgeBank": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 23621,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 1.3,
+          "status": "ok"
+        },
+        "EdgeBank_Recency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 23621,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 1.5,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "CandidateRecency": {
+          "ap": 22.66652786038832,
+          "hr_at_10": 76.9865797383684,
+          "mrr": 49.06473490601671
+        },
+        "EdgeBank": {
+          "ap": 77.25020562646961,
+          "hr_at_10": 88.88700732399137,
+          "mrr": 85.17130951419853
+        },
+        "EdgeBank_Recency": {
+          "ap": 78.75279224395668,
+          "hr_at_10": 93.30256974725879,
+          "mrr": 86.97128058625316
+        }
+      }
+    }
+  }
+}

@@ -37,7 +37,7 @@ def main():
     ap.add_argument("--method-dir", required=True)
     ap.add_argument("--tag", default="", help="time-model tag (seed / variant runs)")
     ap.add_argument("--mode", default="hybrid", choices=["hybrid", "structure", "time"])
-    ap.add_argument("--lambda-mode", default="fixed", choices=["fixed", "online"])
+    ap.add_argument("--lambda-mode", default="fixed", choices=["fixed", "online", "online_select"])
     ap.add_argument("--lambda-json", default=None)
     ap.add_argument("--state-from", default=None,
                     help="reuse another method folder's T-PPR state instead of copying it")
@@ -75,8 +75,10 @@ def main():
         cfg["yita"] = float(sel["yita"])
         cfg["val_ap_at_yita"] = sel.get("val_ap")
         cfg["yita_grid"] = sel["grid"]
-        if a.lambda_mode == "online":
-            cfg["online"] = {"window": 5000, "every": 1000, "criterion": "mrr"}
+        if a.lambda_mode in ("online", "online_select"):
+            cfg["lambda_mode"] = "online"
+            cfg["online"] = {"window": 5000, "every": 1000, "criterion": "mrr",
+                             "components": a.lambda_mode == "online_select"}
     summ = LP / "log_learn_time" / ds / f"{tname}{a.tag}.summary.json"
     if a.mode != "structure" and summ.exists():
         cfg["time_training"] = json.loads(summ.read_text())

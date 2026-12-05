@@ -1,0 +1,4 @@
+[askubuntu] start mode=hybrid topk=30 nodes=159317 (10.0s)
+[askubuntu] T-PPR state loaded (6399160 entries, 1.1s)
+[askubuntu] 100000 queries (152s)
+[askubuntu] done: 144666 queries in 195s; us/query {"struct": 361.3, "recent": 40.4, "time": 763.5, "combine": 32.2, "observe": 41.8}

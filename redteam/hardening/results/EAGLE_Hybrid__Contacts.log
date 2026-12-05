@@ -1,0 +1,6 @@
+[Contacts] start mode=hybrid topk=30 nodes=693 (11.1s)
+[Contacts] T-PPR state loaded (68800 entries, 0.7s)
+[Contacts] 100000 queries (172s)
+[Contacts] 200000 queries (292s)
+[Contacts] 300000 queries (481s)
+[Contacts] done: 363780 queries in 585s; us/query {"struct": 559.1, "recent": 30.6, "time": 872.1, "combine": 33.2, "observe": 48.5}

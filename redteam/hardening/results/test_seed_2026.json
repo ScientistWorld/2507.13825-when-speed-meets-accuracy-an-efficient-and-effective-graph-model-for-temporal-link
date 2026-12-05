@@ -1,0 +1,25 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "superuser_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid_s2026": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 415.4,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "EAGLE_Hybrid_s2026": {
+          "ap": 63.00287064024233,
+          "hr_at_10": 85.15203163033888,
+          "mrr": 70.60413868793404
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[superuser] start mode=hybrid topk=30 nodes=194086 (10.2s)
+[superuser] T-PPR state loaded (7695925 entries, 1.3s)
+[superuser] 100000 queries (92s)
+[superuser] 200000 queries (169s)
+[superuser] done: 216501 queries in 181s; us/query {"struct": 348.3, "recent": 42.2, "time": 299.1, "combine": 30.8, "observe": 37.3}

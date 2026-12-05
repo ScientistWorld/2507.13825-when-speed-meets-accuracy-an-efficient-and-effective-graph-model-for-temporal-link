@@ -189,6 +189,9 @@ class EagleStream:
                 self.n_revealed = 0
                 self.last_slot = -1
                 self.yita_trace = []
+                # optionally also consider the two component scores alone
+                self.components = bool(o.get("components", False))
+                self.choice = "hybrid"
         self.n_q = 0
         self.prof = {"struct": 0.0, "recent": 0.0, "time": 0.0, "combine": 0.0, "observe": 0.0}
         log(f"[{self.ds}] start mode={self.mode} topk={self.topk} nodes={self.num_nodes} "
@@ -250,17 +253,25 @@ class EagleStream:
         sig, st, e0, ec, pos = self.b_sig[ok], self.b_st[ok], self.b_e0[ok], self.b_ec[ok], self.b_pos[ok]
         w = (e0[:, None] + ec) / 2 * sig
         r = np.arange(len(pos))
-        best, best_y = -1.0, self.yita
-        for y in self.grid:
-            S = y * w + st
+
+        def mrr_of(S):
             sp = S[r, pos]
             gt = (S > sp[:, None]).sum(1)
             eq = (S == sp[:, None]).sum(1) - 1
-            mrr = float(np.mean(1.0 / (1.0 + gt + 0.5 * eq)))
-            if mrr > best:
-                best, best_y = mrr, float(y)
-        self.yita = best_y
-        self.yita_trace.append(best_y)
+            return float(np.mean(1.0 / (1.0 + gt + 0.5 * eq)))
+
+        best, best_y, best_c = -1.0, self.yita, "hybrid"
+        for y in self.grid:
+            m = mrr_of(y * w + st)
+            if m > best:
+                best, best_y, best_c = m, float(y), "hybrid"
+        if self.components:
+            for c, S in (("time", sig), ("structure", st)):
+                m = mrr_of(S)
+                if m > best:
+                    best, best_c = m, c
+        self.yita, self.choice = best_y, best_c
+        self.yita_trace.append(best_y if best_c == "hybrid" else best_c)
 
     def score(self, src, ts, cand):
         if not self.ready:
@@ -301,6 +312,9 @@ class EagleStream:
             self.b_cand[slot], self.b_pos[slot] = cand, -1
             self.last_slot = slot
             self.n_scored += 1
+            if self.choice != "hybrid":
+                pf["combine"] += time.perf_counter() - t0
+                return sig if self.choice == "time" else st
         out = self.yita * (e[0] + e[1:]) / 2.0 * sig + st
         pf["combine"] += time.perf_counter() - t0
         return out

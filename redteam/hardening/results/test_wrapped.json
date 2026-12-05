@@ -1,0 +1,38 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "superuser_link_prediction": {
+      "_diagnostics": {
+        "SC_coarsen": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 178.8,
+          "status": "ok"
+        },
+        "SC_oracle": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 166.7,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "SC_coarsen": {
+          "ap": 7.764292633293686,
+          "hr_at_10": 85.3427928739359,
+          "mrr": 16.13351415468486
+        },
+        "SC_oracle": {
+          "ap": 62.383288908180965,
+          "hr_at_10": 85.3427928739359,
+          "mrr": 70.18628624509579
+        }
+      }
+    }
+  }
+}

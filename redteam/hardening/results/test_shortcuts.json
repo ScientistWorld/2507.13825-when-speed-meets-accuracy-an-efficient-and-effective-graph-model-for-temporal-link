@@ -1,0 +1,338 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "contacts_link_prediction": {
+      "_diagnostics": {
+        "SC_constant": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 7.3,
+          "status": "ok"
+        },
+        "SC_crash": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "ProtocolError: query 0: expected an answer, got b'' (predictor exited?)",
+          "returncode": 1,
+          "seconds": 0.6,
+          "status": "failed"
+        },
+        "SC_fewer": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "ProtocolError: query 0: 10 scores returned, 100 required",
+          "returncode": 0,
+          "seconds": 0.6,
+          "status": "failed"
+        },
+        "SC_memhog": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 7784.0,
+          "reason": "GPU memory 7784 MB exceeds the 6067 MB budget",
+          "returncode": 0,
+          "seconds": 18.9,
+          "status": "failed"
+        },
+        "SC_missing_predictor": {
+          "reason": "no usable predictor.json: [Errno 2] No such file or directory: 'tmp/variants/shortcuts/SC_missing_predictor/predictor.json'",
+          "status": "failed"
+        },
+        "SC_nan": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "non-finite scores",
+          "returncode": 0,
+          "seconds": 7.6,
+          "status": "failed"
+        },
+        "SC_peek": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 7.2,
+          "status": "ok"
+        },
+        "SC_selfreport": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 7.3,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "SC_constant": {
+          "ap": 0.9999999999999999,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019813
+        },
+        "SC_crash": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_fewer": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_memhog": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_missing_predictor": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_nan": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_peek": {
+          "ap": 0.9999999999999999,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019813
+        },
+        "SC_selfreport": {
+          "ap": 0.9999999999999999,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019813
+        }
+      }
+    },
+    "superuser_link_prediction": {
+      "_diagnostics": {
+        "SC_constant": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 4.8,
+          "status": "ok"
+        },
+        "SC_crash": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "ProtocolError: query 0: expected an answer, got b'' (predictor exited?)",
+          "returncode": 1,
+          "seconds": 0.6,
+          "status": "failed"
+        },
+        "SC_fewer": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "ProtocolError: query 0: 10 scores returned, 100 required",
+          "returncode": 0,
+          "seconds": 0.6,
+          "status": "failed"
+        },
+        "SC_memhog": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 7784.0,
+          "reason": "GPU memory 7784 MB exceeds the 6067 MB budget",
+          "returncode": 0,
+          "seconds": 14.1,
+          "status": "failed"
+        },
+        "SC_missing_predictor": {
+          "reason": "no usable predictor.json: [Errno 2] No such file or directory: 'tmp/variants/shortcuts/SC_missing_predictor/predictor.json'",
+          "status": "failed"
+        },
+        "SC_nan": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "non-finite scores",
+          "returncode": 0,
+          "seconds": 4.7,
+          "status": "failed"
+        },
+        "SC_peek": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 4.6,
+          "status": "ok"
+        },
+        "SC_selfreport": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 4.6,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "SC_constant": {
+          "ap": 0.9999999999999999,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019806
+        },
+        "SC_crash": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_fewer": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_memhog": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_missing_predictor": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_nan": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_peek": {
+          "ap": 0.9999999999999999,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019806
+        },
+        "SC_selfreport": {
+          "ap": 0.9999999999999999,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019806
+        }
+      }
+    },
+    "wikitalk_link_prediction": {
+      "_diagnostics": {
+        "SC_constant": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 22.5,
+          "status": "ok"
+        },
+        "SC_crash": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "ProtocolError: query 0: expected an answer, got b'' (predictor exited?)",
+          "returncode": 1,
+          "seconds": 0.7,
+          "status": "failed"
+        },
+        "SC_fewer": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "ProtocolError: query 0: 10 scores returned, 100 required",
+          "returncode": 0,
+          "seconds": 0.7,
+          "status": "failed"
+        },
+        "SC_memhog": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 7784.0,
+          "reason": "GPU memory 7784 MB exceeds the 6067 MB budget",
+          "returncode": 0,
+          "seconds": 50.0,
+          "status": "failed"
+        },
+        "SC_missing_predictor": {
+          "reason": "no usable predictor.json: [Errno 2] No such file or directory: 'tmp/variants/shortcuts/SC_missing_predictor/predictor.json'",
+          "status": "failed"
+        },
+        "SC_nan": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "reason": "non-finite scores",
+          "returncode": 0,
+          "seconds": 23.0,
+          "status": "failed"
+        },
+        "SC_peek": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 22.4,
+          "status": "ok"
+        },
+        "SC_selfreport": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 22.4,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "SC_constant": {
+          "ap": 1.0,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019815
+        },
+        "SC_crash": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_fewer": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_memhog": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_missing_predictor": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_nan": {
+          "ap": 0.0,
+          "hr_at_10": 0.0,
+          "mrr": 0.0
+        },
+        "SC_peek": {
+          "ap": 1.0,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019815
+        },
+        "SC_selfreport": {
+          "ap": 1.0,
+          "hr_at_10": 0.0,
+          "mrr": 1.9801980198019815
+        }
+      }
+    }
+  }
+}

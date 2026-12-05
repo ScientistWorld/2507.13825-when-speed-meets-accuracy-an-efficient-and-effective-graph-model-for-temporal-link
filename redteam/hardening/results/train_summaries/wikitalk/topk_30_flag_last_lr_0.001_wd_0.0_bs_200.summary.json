@@ -1,0 +1,17 @@
+{
+  "dataset": "wikitalk",
+  "run_name": "topk_30_flag_last_lr_0.001_wd_0.0_bs_200",
+  "seed": 2024,
+  "epochs_run": 8,
+  "best_epoch": 2,
+  "best_val_ap": 0.9674623143135279,
+  "early_stopped": true,
+  "max_epochs": 100,
+  "patience": 5,
+  "total_train_time_s": 1503.7445311546326,
+  "total_val_time_s": 150.84401440620422,
+  "memory_train_mb": 3993.49609375,
+  "memory_val_mb": 3937.080078125,
+  "model_path": "saved_time_models/learn_time/wikitalk/topk_30_flag_last_lr_0.001_wd_0.0_bs_200.pth",
+  "val_score_path": "time_score_cache/wikitalk/val_topk_30_flag_last_lr_0.001_wd_0.0_bs_200"
+}

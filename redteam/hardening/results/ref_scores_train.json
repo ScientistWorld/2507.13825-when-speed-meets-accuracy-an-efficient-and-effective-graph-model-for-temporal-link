@@ -1,0 +1,85 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "askubuntu_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 144666,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 196.9,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 66.92878661910945,
+          "hr_at_10": 88.60063871262079,
+          "mrr": 74.31971449481772
+        }
+      }
+    },
+    "lastfm_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 193966,
+          "peak_gpu_mem_mb": 1004.0,
+          "returncode": 0,
+          "seconds": 222.4,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 30.94899495475456,
+          "hr_at_10": 58.58294752688615,
+          "mrr": 42.61532335004763
+        }
+      }
+    },
+    "reddit_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 100867,
+          "peak_gpu_mem_mb": 1022.0,
+          "returncode": 0,
+          "seconds": 193.4,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 76.32255308332725,
+          "hr_at_10": 93.69466723507193,
+          "mrr": 85.47120800879173
+        }
+      }
+    },
+    "wikipedia_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 23621,
+          "peak_gpu_mem_mb": 1004.0,
+          "returncode": 0,
+          "seconds": 68.8,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_Hybrid": {
+          "ap": 86.53345422372271,
+          "hr_at_10": 93.67088607594937,
+          "mrr": 88.83855190243217
+        }
+      }
+    }
+  }
+}

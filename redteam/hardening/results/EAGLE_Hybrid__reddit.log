@@ -1,0 +1,4 @@
+[reddit] start mode=hybrid topk=50 nodes=10985 (10.2s)
+[reddit] T-PPR state loaded (1094308 entries, 0.7s)
+[reddit] 100000 queries (191s)
+[reddit] done: 100867 queries in 191s; us/query {"struct": 524.6, "recent": 71.8, "time": 1045.2, "combine": 35.5, "observe": 81.8}

@@ -1,0 +1,143 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "contacts_link_prediction": {
+      "_diagnostics": {
+        "CandidateRecency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 12.5,
+          "status": "ok"
+        },
+        "EdgeBank": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 38.5,
+          "status": "ok"
+        },
+        "EdgeBank_Recency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 42.0,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "CandidateRecency": {
+          "ap": 4.7173832458572855,
+          "hr_at_10": 41.272747264830386,
+          "mrr": 12.120316963729968
+        },
+        "EdgeBank": {
+          "ap": 25.806494576663248,
+          "hr_at_10": 80.62620264995327,
+          "mrr": 47.980118196662545
+        },
+        "EdgeBank_Recency": {
+          "ap": 27.719329537818343,
+          "hr_at_10": 82.66039914233878,
+          "mrr": 50.865000432783106
+        }
+      }
+    },
+    "superuser_link_prediction": {
+      "_diagnostics": {
+        "CandidateRecency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 8.0,
+          "status": "ok"
+        },
+        "EdgeBank": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 10.2,
+          "status": "ok"
+        },
+        "EdgeBank_Recency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 12.2,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "CandidateRecency": {
+          "ap": 65.49415955274878,
+          "hr_at_10": 79.59870855099976,
+          "mrr": 71.08559115836103
+        },
+        "EdgeBank": {
+          "ap": 34.26917655020904,
+          "hr_at_10": 45.40025219283052,
+          "mrr": 44.458640738694214
+        },
+        "EdgeBank_Recency": {
+          "ap": 47.93869652229326,
+          "hr_at_10": 79.82549734181367,
+          "mrr": 67.75450635952282
+        }
+      }
+    },
+    "wikitalk_link_prediction": {
+      "_diagnostics": {
+        "CandidateRecency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 42.4,
+          "status": "ok"
+        },
+        "EdgeBank": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 61.4,
+          "status": "ok"
+        },
+        "EdgeBank_Recency": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 0.0,
+          "returncode": 0,
+          "seconds": 73.4,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "CandidateRecency": {
+          "ap": 63.02028260755376,
+          "hr_at_10": 78.23359044606207,
+          "mrr": 69.13660291275825
+        },
+        "EdgeBank": {
+          "ap": 56.31996221994668,
+          "hr_at_10": 60.61545348778821,
+          "mrr": 59.95077155800933
+        },
+        "EdgeBank_Recency": {
+          "ap": 65.75446243304383,
+          "hr_at_10": 78.93786314726066,
+          "mrr": 72.68111746720838
+        }
+      }
+    }
+  }
+}
