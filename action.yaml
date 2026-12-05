@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
-test: true
+gpus: 2
+test: false
 milestone: near_complete
-notes: "Benchmark: CPU allocation, EAGLE-Time epoch speed without deterministic mode, per-query latency of the streaming predictor with a CUDA graph, and all predictor variants / wrappers / baselines through the visible evaluator on wikipedia."
+notes: "Follow-up: better variant (online choice among hybrid weights and component scores from revealed outcomes) through hidden + visible evaluators; wikitalk seed runs 2025 and 2026 for the noise estimate."
