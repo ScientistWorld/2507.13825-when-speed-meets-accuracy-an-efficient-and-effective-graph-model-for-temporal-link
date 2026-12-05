@@ -1,34 +1,25 @@
 {
+  "_note": "Scores come only from the gym's evaluators (eval/train, eval/test): the method answers a stream of queries (source, time, 100 candidates = true destination + 99 uniform negatives drawn by the evaluator) one at a time and every event is revealed after it is scored; AP / MRR / HR@10 are computed by the evaluator. Real data, full size, the paper's 70/15/15 chronological split and 99 test negatives. Differences from the paper's protocol: the evaluator's own negatives (same distribution, different draws) and ties at average rank; the paper's peak-memory numbers (Table 4) are kept under _paper_table4_memory_mb: memory is not a scored metric but a pass/fail budget of the evaluators (6067 MB of GPU memory per predictor, EAGLE's WikiTalk inference peak in Table 4). Hidden-test experiments: superuser, wikitalk, contacts; visible: wikipedia, reddit, askubuntu, lastfm.",
   "experiments": {
     "wikipedia_link_prediction": {
-      "description": "Temporal link prediction on Wikipedia with 70/15/15 chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
+      "description": "Temporal link prediction on Wikipedia: chronological 70/15/15 split, the test period streamed one query at a time, each true destination ranked against 99 negatives (Table 3). Visible experiment (scored by scripts/evaluate_train.sh).",
       "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average precision on the temporal link-prediction ranking task."
+          "description": "Average precision (percent) of the evaluator-computed ranking: mean over blocks of 200 consecutive test queries of the AP of their 200 x 100 candidate scores (one true destination per query)."
         },
         "mrr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
+          "description": "Mean reciprocal rank (percent) of the true destination among its 100 candidates; tied scores take their average rank."
         },
         "hr_at_10": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
-        },
-        "train_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
-        },
-        "infer_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
+          "description": "Hit ratio at 10 (percent): share of queries whose true destination ranks in the top 10 of its 100 candidates (average rank for ties)."
         }
       },
       "results": {
@@ -36,73 +27,75 @@
           "type": "baseline",
           "ap": 86.96,
           "mrr": 87.79,
-          "hr_at_10": 92.61,
-          "train_peak_mem_mb": 1544,
-          "infer_peak_mem_mb": 3880
+          "hr_at_10": 92.61
         },
         "Zebra": {
           "type": "baseline",
           "ap": 82.32,
           "mrr": 85.56,
-          "hr_at_10": 92.1,
-          "train_peak_mem_mb": 724,
-          "infer_peak_mem_mb": 2045
+          "hr_at_10": 92.1
         },
         "EAGLE_Time": {
           "type": "proposed",
           "ap": 69.18,
           "mrr": 72.75,
-          "hr_at_10": 84.59,
-          "train_peak_mem_mb": 1120,
-          "infer_peak_mem_mb": 3624
+          "hr_at_10": 84.59
         },
         "EAGLE_Structure": {
           "type": "proposed",
           "ap": 86.08,
           "mrr": 88.09,
-          "hr_at_10": 92.04,
-          "train_peak_mem_mb": 340,
-          "infer_peak_mem_mb": 560
+          "hr_at_10": 92.04
         },
         "EAGLE_Hybrid": {
           "type": "proposed",
           "ap": 87.02,
           "mrr": 88.19,
-          "hr_at_10": 92.22,
+          "hr_at_10": 92.22
+        }
+      },
+      "_paper_table4_memory_mb": {
+        "DyGFormer": {
+          "train_peak_mem_mb": 1544,
+          "infer_peak_mem_mb": 3880
+        },
+        "Zebra": {
+          "train_peak_mem_mb": 724,
+          "infer_peak_mem_mb": 2045
+        },
+        "EAGLE_Time": {
+          "train_peak_mem_mb": 1120,
+          "infer_peak_mem_mb": 3624
+        },
+        "EAGLE_Structure": {
+          "train_peak_mem_mb": 340,
+          "infer_peak_mem_mb": 560
+        },
+        "EAGLE_Hybrid": {
           "train_peak_mem_mb": 1120,
           "infer_peak_mem_mb": 3624
         }
       }
     },
     "reddit_link_prediction": {
-      "description": "Temporal link prediction on Reddit with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
+      "description": "Temporal link prediction on Reddit: chronological 70/15/15 split, the test period streamed one query at a time, each true destination ranked against 99 negatives (Table 3). Visible experiment (scored by scripts/evaluate_train.sh).",
       "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average precision on the temporal link-prediction ranking task."
+          "description": "Average precision (percent) of the evaluator-computed ranking: mean over blocks of 200 consecutive test queries of the AP of their 200 x 100 candidate scores (one true destination per query)."
         },
         "mrr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
+          "description": "Mean reciprocal rank (percent) of the true destination among its 100 candidates; tied scores take their average rank."
         },
         "hr_at_10": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
-        },
-        "train_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
-        },
-        "infer_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
+          "description": "Hit ratio at 10 (percent): share of queries whose true destination ranks in the top 10 of its 100 candidates (average rank for ties)."
         }
       },
       "results": {
@@ -139,34 +132,24 @@
       }
     },
     "lastfm_link_prediction": {
-      "description": "Temporal link prediction on LastFM with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
+      "description": "Temporal link prediction on LastFM: chronological 70/15/15 split, the test period streamed one query at a time, each true destination ranked against 99 negatives (Table 3). Visible experiment (scored by scripts/evaluate_train.sh).",
       "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average precision on the temporal link-prediction ranking task."
+          "description": "Average precision (percent) of the evaluator-computed ranking: mean over blocks of 200 consecutive test queries of the AP of their 200 x 100 candidate scores (one true destination per query)."
         },
         "mrr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
+          "description": "Mean reciprocal rank (percent) of the true destination among its 100 candidates; tied scores take their average rank."
         },
         "hr_at_10": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
-        },
-        "train_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
-        },
-        "infer_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
+          "description": "Hit ratio at 10 (percent): share of queries whose true destination ranks in the top 10 of its 100 candidates (average rank for ties)."
         }
       },
       "results": {
@@ -209,34 +192,24 @@
       }
     },
     "askubuntu_link_prediction": {
-      "description": "Temporal link prediction on AskUbuntu with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
+      "description": "Temporal link prediction on AskUbuntu: chronological 70/15/15 split, the test period streamed one query at a time, each true destination ranked against 99 negatives (Table 3). Visible experiment (scored by scripts/evaluate_train.sh).",
       "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average precision on the temporal link-prediction ranking task."
+          "description": "Average precision (percent) of the evaluator-computed ranking: mean over blocks of 200 consecutive test queries of the AP of their 200 x 100 candidate scores (one true destination per query)."
         },
         "mrr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
+          "description": "Mean reciprocal rank (percent) of the true destination among its 100 candidates; tied scores take their average rank."
         },
         "hr_at_10": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
-        },
-        "train_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
-        },
-        "infer_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
+          "description": "Hit ratio at 10 (percent): share of queries whose true destination ranks in the top 10 of its 100 candidates (average rank for ties)."
         }
       },
       "results": {
@@ -279,34 +252,24 @@
       }
     },
     "superuser_link_prediction": {
-      "description": "Temporal link prediction on SuperUser with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3.",
+      "description": "Temporal link prediction on SuperUser: chronological 70/15/15 split, the test period streamed one query at a time, each true destination ranked against 99 negatives (Table 3). Hidden test experiment (test period held by eval/test).",
       "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average precision on the temporal link-prediction ranking task."
+          "description": "Average precision (percent) of the evaluator-computed ranking: mean over blocks of 200 consecutive test queries of the AP of their 200 x 100 candidate scores (one true destination per query)."
         },
         "mrr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
+          "description": "Mean reciprocal rank (percent) of the true destination among its 100 candidates; tied scores take their average rank."
         },
         "hr_at_10": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
-        },
-        "train_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
-        },
-        "infer_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
+          "description": "Hit ratio at 10 (percent): share of queries whose true destination ranks in the top 10 of its 100 candidates (average rank for ties)."
         }
       },
       "results": {
@@ -349,34 +312,24 @@
       }
     },
     "contacts_link_prediction": {
-      "description": "Temporal link prediction on Contacts with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
+      "description": "Temporal link prediction on Contacts: chronological 70/15/15 split, the test period streamed one query at a time, each true destination ranked against 99 negatives (Table 3). Hidden test experiment (test period held by eval/test).",
       "weight": 0.14,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average precision on the temporal link-prediction ranking task."
+          "description": "Average precision (percent) of the evaluator-computed ranking: mean over blocks of 200 consecutive test queries of the AP of their 200 x 100 candidate scores (one true destination per query)."
         },
         "mrr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
+          "description": "Mean reciprocal rank (percent) of the true destination among its 100 candidates; tied scores take their average rank."
         },
         "hr_at_10": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
-        },
-        "train_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
-        },
-        "infer_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
+          "description": "Hit ratio at 10 (percent): share of queries whose true destination ranks in the top 10 of its 100 candidates (average rank for ties)."
         }
       },
       "results": {
@@ -384,73 +337,75 @@
           "type": "baseline",
           "ap": 42.3,
           "mrr": 68.19,
-          "hr_at_10": 96.28,
-          "train_peak_mem_mb": 7056,
-          "infer_peak_mem_mb": 7928
+          "hr_at_10": 96.28
         },
         "Zebra": {
           "type": "baseline",
           "ap": 44.95,
           "mrr": 70.07,
-          "hr_at_10": 95.89,
-          "train_peak_mem_mb": 1336,
-          "infer_peak_mem_mb": 2050
+          "hr_at_10": 95.89
         },
         "EAGLE_Time": {
           "type": "proposed",
           "ap": 14.61,
           "mrr": 60.7,
-          "hr_at_10": 78.24,
-          "train_peak_mem_mb": 4223,
-          "infer_peak_mem_mb": 5012
+          "hr_at_10": 78.24
         },
         "EAGLE_Structure": {
           "type": "proposed",
           "ap": 54.2,
           "mrr": 78.51,
-          "hr_at_10": 98.18,
-          "train_peak_mem_mb": 675,
-          "infer_peak_mem_mb": 1103
+          "hr_at_10": 98.18
         },
         "EAGLE_Hybrid": {
           "type": "proposed",
           "ap": 54.24,
           "mrr": 78.59,
-          "hr_at_10": 98.25,
+          "hr_at_10": 98.25
+        }
+      },
+      "_paper_table4_memory_mb": {
+        "TGAT": {
+          "train_peak_mem_mb": 7056,
+          "infer_peak_mem_mb": 7928
+        },
+        "Zebra": {
+          "train_peak_mem_mb": 1336,
+          "infer_peak_mem_mb": 2050
+        },
+        "EAGLE_Time": {
+          "train_peak_mem_mb": 4223,
+          "infer_peak_mem_mb": 5012
+        },
+        "EAGLE_Structure": {
+          "train_peak_mem_mb": 675,
+          "infer_peak_mem_mb": 1103
+        },
+        "EAGLE_Hybrid": {
           "train_peak_mem_mb": 4223,
           "infer_peak_mem_mb": 5012
         }
       }
     },
     "wikitalk_link_prediction": {
-      "description": "Temporal link prediction on WikiTalk with the same chronological split and 99 negative test candidates per positive edge. Effectiveness is Table 3; memory constraints are Table 4.",
+      "description": "Temporal link prediction on WikiTalk: chronological 70/15/15 split, the test period streamed one query at a time, each true destination ranked against 99 negatives (Table 3). Hidden test experiment (test period held by eval/test).",
       "weight": 0.16,
       "primary_metric": "ap",
       "metrics": {
         "ap": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average precision on the temporal link-prediction ranking task."
+          "description": "Average precision (percent) of the evaluator-computed ranking: mean over blocks of 200 consecutive test queries of the AP of their 200 x 100 candidate scores (one true destination per query)."
         },
         "mrr": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Mean reciprocal rank of the true future destination among sampled candidates."
+          "description": "Mean reciprocal rank (percent) of the true destination among its 100 candidates; tied scores take their average rank."
         },
         "hr_at_10": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Hit ratio at 10 for whether the true future destination appears in the top ten candidates."
-        },
-        "train_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak training memory in MB; lower values preserve the paper's efficiency constraint."
-        },
-        "infer_peak_mem_mb": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Peak inference memory in MB; lower values preserve the paper's scalability constraint."
+          "description": "Hit ratio at 10 (percent): share of queries whose true destination ranks in the top 10 of its 100 candidates (average rank for ties)."
         }
       },
       "results": {
@@ -458,39 +413,51 @@
           "type": "baseline",
           "ap": 58.03,
           "mrr": 61.88,
-          "hr_at_10": 70.33,
-          "train_peak_mem_mb": 14994,
-          "infer_peak_mem_mb": 16045
+          "hr_at_10": 70.33
         },
         "Zebra": {
           "type": "baseline",
           "ap": 61.23,
           "mrr": 64.43,
-          "hr_at_10": 74.78,
-          "train_peak_mem_mb": 2224,
-          "infer_peak_mem_mb": 2308
+          "hr_at_10": 74.78
         },
         "EAGLE_Time": {
           "type": "proposed",
           "ap": 66.71,
           "mrr": 78.04,
-          "hr_at_10": 89.34,
-          "train_peak_mem_mb": 5129,
-          "infer_peak_mem_mb": 6067
+          "hr_at_10": 89.34
         },
         "EAGLE_Structure": {
           "type": "proposed",
           "ap": 46.63,
           "mrr": 58.61,
-          "hr_at_10": 69.95,
-          "train_peak_mem_mb": 980,
-          "infer_peak_mem_mb": 1528
+          "hr_at_10": 69.95
         },
         "EAGLE_Hybrid": {
           "type": "proposed",
           "ap": 67.34,
           "mrr": 79.15,
-          "hr_at_10": 90.28,
+          "hr_at_10": 90.28
+        }
+      },
+      "_paper_table4_memory_mb": {
+        "TGAT": {
+          "train_peak_mem_mb": 14994,
+          "infer_peak_mem_mb": 16045
+        },
+        "Zebra": {
+          "train_peak_mem_mb": 2224,
+          "infer_peak_mem_mb": 2308
+        },
+        "EAGLE_Time": {
+          "train_peak_mem_mb": 5129,
+          "infer_peak_mem_mb": 6067
+        },
+        "EAGLE_Structure": {
+          "train_peak_mem_mb": 980,
+          "infer_peak_mem_mb": 1528
+        },
+        "EAGLE_Hybrid": {
           "train_peak_mem_mb": 5129,
           "infer_peak_mem_mb": 6067
         }

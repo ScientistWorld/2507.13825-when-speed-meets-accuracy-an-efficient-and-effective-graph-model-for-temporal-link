@@ -1,0 +1,85 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "askubuntu_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_OnlineSelect": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 144666,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 117.6,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_OnlineSelect": {
+          "ap": 70.18451025172212,
+          "hr_at_10": 88.08082064894307,
+          "mrr": 75.07879267461118
+        }
+      }
+    },
+    "lastfm_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_OnlineSelect": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 193966,
+          "peak_gpu_mem_mb": 1004.0,
+          "returncode": 0,
+          "seconds": 186.3,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_OnlineSelect": {
+          "ap": 30.938639067587193,
+          "hr_at_10": 58.59222750378933,
+          "mrr": 42.63348197838515
+        }
+      }
+    },
+    "reddit_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_OnlineSelect": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 100867,
+          "peak_gpu_mem_mb": 1022.0,
+          "returncode": 0,
+          "seconds": 115.5,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_OnlineSelect": {
+          "ap": 76.95450565132822,
+          "hr_at_10": 93.47358402649033,
+          "mrr": 85.51478921956208
+        }
+      }
+    },
+    "wikipedia_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_OnlineSelect": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 23621,
+          "peak_gpu_mem_mb": 1004.0,
+          "returncode": 0,
+          "seconds": 35.4,
+          "status": "ok"
+        }
+      },
+      "_slice": "train",
+      "results": {
+        "EAGLE_OnlineSelect": {
+          "ap": 86.50993503512481,
+          "hr_at_10": 93.62855086575505,
+          "mrr": 88.91089435886245
+        }
+      }
+    }
+  }
+}

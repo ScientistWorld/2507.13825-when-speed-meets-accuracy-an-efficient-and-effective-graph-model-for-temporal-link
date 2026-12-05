@@ -1,29 +1,45 @@
 # Experiment Overview
 
-## wikipedia_link_prediction
+All experiments measure the same thing on a different interaction stream: when the test period of a
+dynamic graph is replayed one interaction at a time, how well does a method rank the destination that is
+actually observed next, among 100 candidates, using only what happened before? The metrics are average
+precision (primary), mean reciprocal rank and hit ratio at 10, all computed by the evaluator. Every run
+must also stay within a fixed GPU-memory budget, so accuracy cannot be bought with a heavyweight predictor.
 
-Tests whether a method ranks future observed Wikipedia interactions above sampled negative destinations under the chronological link-prediction protocol. It also records peak memory usage during training and inference so the accuracy result cannot be improved by ignoring the efficiency side of the benchmark.
+## Hidden test (ranked)
 
-## reddit_link_prediction
+### superuser_link_prediction
 
-Tests whether a method ranks future observed Reddit interactions above sampled negative destinations under the same chronological link-prediction protocol. This adds a larger and more active interaction graph, so a method must generalize beyond the single Wikipedia setting.
+A question-answer community stream spanning years, with 216k test interactions. Who a user talks to next
+depends heavily on very recent activity, and the right balance between recency and long-term structure is
+not obvious from validation.
 
-## lastfm_link_prediction
+### wikitalk_link_prediction
 
-Tests whether a method ranks future user-song interactions in LastFM above sampled negative destinations under the chronological protocol. This dataset stresses a bipartite recommendation-style graph with different score ranges from the social-interaction datasets.
+The largest stream (7.8M interactions, 1.17M test queries, 1.1M nodes): contributors writing on each
+other's talk pages. Tests whether a method scales to a large, sparse graph and uses both recent activity
+and longer-term structure.
 
-## askubuntu_link_prediction
+### contacts_link_prediction
 
-Tests whether a method ranks future AskUbuntu interactions above sampled negative destinations under the chronological protocol. This dataset stresses a question-answer community graph with dense repeated interactions.
+A dense physical-proximity stream (692 people, 2.4M interactions). Long-term structure dominates and recent
+activity alone is a poor predictor; tests whether a method captures repeated structural patterns.
 
-## superuser_link_prediction
+## Visible (feedback while developing)
 
-Tests whether a method ranks future SuperUser interactions above sampled negative destinations under the chronological protocol. This dataset adds another question-answer community graph with different scale and temporal dynamics from AskUbuntu.
+### wikipedia_link_prediction
 
-## contacts_link_prediction
+User-page edits; a small bipartite stream where structure is very informative.
 
-Tests whether a method ranks future physical-proximity Contacts interactions above sampled negative destinations under the chronological protocol. It also records memory usage, since this is one of the datasets where full efficiency constraints are part of the benchmark.
+### reddit_link_prediction
 
-## wikitalk_link_prediction
+User-subreddit posts; a larger bipartite stream with strong repetition of past pairs.
 
-Tests whether a method ranks future WikiTalk page-edit interactions above sampled negative destinations under the chronological protocol. It also records memory usage, since this is the largest graph in the benchmark and a scalability setting.
+### askubuntu_link_prediction
+
+A question-answer stream of the same kind as SuperUser; recency matters a lot.
+
+### lastfm_link_prediction
+
+User-song listening; a dense bipartite stream where all scores are low and there is much room above the
+reference.

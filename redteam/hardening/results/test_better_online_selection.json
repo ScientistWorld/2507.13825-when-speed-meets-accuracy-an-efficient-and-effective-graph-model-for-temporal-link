@@ -1,0 +1,65 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "contacts_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_OnlineSelect": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 363780,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 349.3,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "EAGLE_OnlineSelect": {
+          "ap": 57.679348289095635,
+          "hr_at_10": 97.76513277255484,
+          "mrr": 79.03730529517348
+        }
+      }
+    },
+    "superuser_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_OnlineSelect": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 216501,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 175.1,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "EAGLE_OnlineSelect": {
+          "ap": 65.95881288348686,
+          "hr_at_10": 84.3053842707424,
+          "mrr": 71.2481763373765
+        }
+      }
+    },
+    "wikitalk_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_OnlineSelect": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 1252.8,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "EAGLE_OnlineSelect": {
+          "ap": 67.72358895045724,
+          "hr_at_10": 89.27854389597701,
+          "mrr": 75.22738224368865
+        }
+      }
+    }
+  }
+}

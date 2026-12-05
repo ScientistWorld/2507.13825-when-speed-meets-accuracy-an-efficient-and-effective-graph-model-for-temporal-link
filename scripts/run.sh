@@ -1,8 +1,16 @@
 #!/bin/bash
-# Job script (hardening iteration).  Current job: full hardening run of the
-# gym (redteam/hardening/job2.sh: better variant, wikitalk seeds).
-set -uo pipefail
+# Job script: reproduce the reference end to end inside the container (no
+# internet; data/downloads must already hold the files scripts/download.sh
+# fetches).  Trains EAGLE on all seven datasets with the paper's settings,
+# then scores it with the visible and hidden evaluators.
+#
+# The hardening checks of this iteration are in redteam/hardening/
+# (job.sh, job2.sh; results in redteam/hardening/results/).
+set -euo pipefail
 cd /home/user
-nvidia-smi --query-gpu=name,memory.total --format=csv || true
-nproc || true
-bash redteam/hardening/job2.sh 2>&1 | tee -a logs/hardening_job2_run.log
+for dataset in wikipedia reddit lastfm askubuntu superuser Contacts wikitalk; do
+  EAGLE_PARALLEL=1 bash scripts/method.sh "${dataset}"
+done
+bash scripts/evaluate_train.sh
+bash scripts/evaluate.sh
+bash scripts/evaluate_test.sh

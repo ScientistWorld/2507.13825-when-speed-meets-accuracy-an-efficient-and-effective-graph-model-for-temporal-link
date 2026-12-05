@@ -1,0 +1,25 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "wikitalk_link_prediction": {
+      "_diagnostics": {
+        "EAGLE_Hybrid_s2025": {
+          "gpu_mem_cap_mb": 6067.0,
+          "n_queries": 1174971,
+          "peak_gpu_mem_mb": 1002.0,
+          "returncode": 0,
+          "seconds": 1163.3,
+          "status": "ok"
+        }
+      },
+      "_slice": "test",
+      "results": {
+        "EAGLE_Hybrid_s2025": {
+          "ap": 67.79860848332224,
+          "hr_at_10": 89.01377140371976,
+          "mrr": 75.31174879634118
+        }
+      }
+    }
+  }
+}

@@ -1,3 +1,5 @@
+> Superseded by `HARDENING.md`: the evaluators were redesigned in the hardening iteration (streaming protocol, evaluator-computed metrics, hidden test periods, memory as a budget). The report below describes the earlier gym.
+
 # Verification Report
 
 ## Initial Assessment

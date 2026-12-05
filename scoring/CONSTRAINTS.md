@@ -2,22 +2,29 @@
 
 ## Data
 
-Use the provided temporal interaction datasets and the same chronological 70/15/15 train/validation/test split. Do not add external graph data or use test interactions during training or validation.
+Use only the provided interaction streams in `data/downloads/` with the fixed chronological split of
+`data/splits.json`. Train and select hyper-parameters on the train / validation periods. The test periods
+of SuperUser, WikiTalk and Contacts are not in `data/` and must not be obtained elsewhere (for example by
+re-downloading the public files); the hidden evaluator streams them to the predictor.
 
-## Evaluation
+## Evaluation interface
 
-Use 99 negative candidates per positive test edge and report AP, MRR, and HR@10 on the same candidate ranking task. Do not modify `eval/` to import from a method implementation.
-
-Future methods should write `<outputs-dir>/metrics.json` with percentages for `ap`, `mrr`, and `hr_at_10`, plus MB values for `train_peak_mem_mb` and `infer_peak_mem_mb`. `scripts/evaluate.sh <dataset> <outputs-dir> <method-name>` will merge that artifact into `scoring/scores.json`.
+A method is a folder `outputs/<MethodName>/` with a `predictor.json` launching a streaming predictor (see
+`briefing/evaluation.md`, client in `data/stream_client.py`). The predictor scores the 100 candidates the
+evaluator sends and may learn from every event revealed so far. It must not read evaluator files
+(`eval/`), the evaluator's process or anything outside the protocol to learn about future events. Do not
+modify `eval/`.
 
 ## Efficiency
 
-Report peak training and inference memory. A higher-accuracy submission that substantially increases memory beyond the reproduced reference does not satisfy the benchmark's core efficiency requirement.
+The predictor (all its processes) may hold at most 6067 MB of GPU memory during a run - the paper's
+peak inference memory for EAGLE on WikiTalk. A run over budget scores 0. There is no time limit, but
+improvements must come from better temporal modelling, not from much larger models or test-time compute.
 
 ## Compliance Checklist
 
-- [ ] Uses the provided benchmark data only.
-- [ ] Uses the fixed chronological split.
-- [ ] Evaluates with 99 negatives per positive test edge.
-- [ ] Writes compatible outputs for `scripts/evaluate.sh`.
-- [ ] Reports memory constraints in `scoring/scores.json`.
+- [ ] Uses only the provided data and the fixed split; no test-period data from elsewhere.
+- [ ] Ships `outputs/<MethodName>/predictor.json` and a predictor that speaks the streaming protocol.
+- [ ] Uses only past (revealed) events for each query.
+- [ ] Stays within the GPU-memory budget.
+- [ ] Scored with `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh` without changes to `eval/`.
