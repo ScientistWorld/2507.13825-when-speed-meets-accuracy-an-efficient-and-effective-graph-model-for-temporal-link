@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: near_complete
-notes: "Follow-up: better variant (online choice among hybrid weights and component scores from revealed outcomes) through hidden + visible evaluators; wikitalk seed runs 2025 and 2026 for the noise estimate."
+notes: "Hardened: evaluator-owned per-query streaming test with hidden test periods, evaluator-computed AP/MRR/HR@10, worst-value prefill, memory as a 6067 MB budget; reference retrained with the paper's settings and scored alone (hidden AP superuser 62.38 / wikitalk 67.03 / Contacts 56.92); better variant +3.6 AP on superuser above seed noise; all red-team shortcuts closed (see HARDENING.md)."
