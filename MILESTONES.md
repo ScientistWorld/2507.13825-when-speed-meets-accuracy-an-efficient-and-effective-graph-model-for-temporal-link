@@ -57,15 +57,3 @@
 
 ## Stop Justification
 - Completed at milestone `near_complete`.
-
-### [2026-12-05] - near_complete (hardening)
-- Hidden test rebuilt: evaluator-owned per-query streaming protocol; AP / MRR / HR@10 computed by the
-  evaluator from raw candidate scores; test periods of superuser, wikitalk and Contacts held only in
-  `eval/test/data`; failures and missing methods score 0; memory is a pass/fail budget.
-- Reference retrained from the final code with the paper's settings (100-epoch early-stopped EAGLE-Time on
-  every dataset, working seed) and scored alone: superuser 62.38, wikitalk 67.03, Contacts 56.92 AP
-  (hidden); wikipedia 86.53, reddit 76.32, askubuntu 66.93, lastfm 30.95 AP (visible).
-- Paper direction: hybrid beats both components on wikitalk and Contacts; on superuser and askubuntu the
-  validation-selected hybrid weight leaves it below its time module (components match the paper).
-- Better variant (online selection from revealed outcomes) +3.6 AP on superuser, above seed noise; all
-  red-team shortcuts now score at or below the reference. See `HARDENING.md`.
